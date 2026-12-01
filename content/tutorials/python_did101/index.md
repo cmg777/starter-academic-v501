@@ -17,6 +17,10 @@ links:
   icon_pack: fab
   name: "Podcast"
   url: https://open.spotify.com/episode/7dxl297Eflm60F76p88MoF
+- icon: spotify
+  icon_pack: fab
+  name: "Podcast (日本語)"
+  url: https://open.spotify.com/episode/1hsu1Yw9N3pSycb5yymZea
 - icon: youtube
   icon_pack: fab
   name: "Video overview"
