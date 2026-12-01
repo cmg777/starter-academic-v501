@@ -21,6 +21,10 @@ links:
   icon_pack: fab
   name: "Podcast (日本語)"
   url: https://open.spotify.com/episode/1IbRJCmXLn8lH6l1ngkxII
+- icon: youtube
+  icon_pack: fab
+  name: "Video Overview"
+  url: https://youtu.be/JrYIzuxAohY
 - icon: chalkboard-teacher
   icon_pack: fas
   name: "Slides (HTML)"
