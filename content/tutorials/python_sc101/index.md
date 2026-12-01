@@ -13,6 +13,14 @@ image:
   placement: 3
   preview_only: false
 links:
+- icon: spotify
+  icon_pack: fab
+  name: "Podcast (English)"
+  url: https://open.spotify.com/episode/5fHRdZBpraS0DFnQjhp2dy
+- icon: spotify
+  icon_pack: fab
+  name: "Podcast (日本語)"
+  url: https://open.spotify.com/episode/1IbRJCmXLn8lH6l1ngkxII
 - icon: chalkboard-teacher
   icon_pack: fas
   name: "Slides (HTML)"
@@ -78,6 +86,10 @@ title: "Introduction to the Synthetic Control Method in Python with mlsynth"
 toc: true
 diagram: true
 ---
+
+<div style="background:#0e1545; border-radius:12px; padding:8px;">
+<iframe title="English podcast: Synthetic Control in Python" style="border-radius:8px" src="https://open.spotify.com/embed/episode/5fHRdZBpraS0DFnQjhp2dy?utm_source=generator&theme=0" width="100%" height="152" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+</div>
 
 ## Abstract
 
@@ -2494,7 +2506,7 @@ The solver recovers 0.334 for Utah, 0.235 for Nevada, 0.202 for Montana, 0.161 f
 
 1. [Abadie, A., Diamond, A., and Hainmueller, J. (2010). Synthetic Control Methods for Comparative Case Studies: Estimating the Effect of California's Tobacco Control Program. *Journal of the American Statistical Association*, 105(490), 493–505.](https://doi.org/10.1198/jasa.2009.ap08746)
 2. [Abadie, A., and Gardeazabal, J. (2003). The Economic Costs of Conflict: A Case Study of the Basque Country. *American Economic Review*, 93(1), 113–132.](https://doi.org/10.1257/000282803321455188)
-3. Greathouse, J. mlsynth: synthetic control estimators in Python. [GitHub repository](https://github.com/jgreathouse9/mlsynth) and [documentation](https://mlsynth.readthedocs.io).
+3. Greathouse, J. [mlsynth: Synthetic control estimators in Python](https://github.com/jgreathouse9/mlsynth) [Python package and source code]. [Documentation](https://mlsynth.readthedocs.io).
 4. Yan, G., and Chen, Q. (2023). synth2: Synthetic Control Method with Placebo Tests, Robustness Test, and Visualization. *The Stata Journal*, 23(3), 597–624. [https://doi.org/10.1177/1536867X231195278](https://doi.org/10.1177/1536867X231195278)
 5. [QuaRCS Lab. Open data repository: smoking_sc.dta, tobacco sales in 39 US states, 1970–2000.](https://github.com/quarcs-lab/data-open/raw/master/isds/smoking_sc.dta)
 6. [Becker, M., and Klößner, S. (2018). Fast and Reliable Computation of Generalized Synthetic Controls. *Econometrics and Statistics*, 5, 1–19.](https://doi.org/10.1016/j.ecosta.2017.08.002)
