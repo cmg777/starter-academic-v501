@@ -1268,6 +1268,13 @@ This tutorial uses simulated data designed to illustrate DiD mechanics cleanly. 
 - **Few treated clusters:** Only 10 schools are treated. With effects of realistic size, cluster-robust inference becomes fragile, and CRV3 or the wild cluster bootstrap should be preferred over CRV1 (MacKinnon, Nielsen & Webb, 2023).
 
 
+
+### 14.3 Further learning: modern DiD in Python
+
+[**diff-diff**](https://github.com/igerber/diff-diff) is a Python package for difference-in-differences that includes the Callaway–Sant’Anna group-time estimator for staggered adoption, Synthetic DiD, and Honest DiD for sensitivity analysis. The schools in our example all start tutoring at the same time, so the package’s [Staggered DiD tutorial](https://diff-diff.readthedocs.io/en/stable/tutorials/02_staggered_did.html) is a better next step for studying rollout in waves.
+
+**Try it:** Run the tutorial’s TWFE and Callaway–Sant’Anna examples. Pick an adoption cohort and a post-treatment period, identify which units serve as controls, and explain how the group-time effects are combined into an overall estimate. Before comparing the numbers, check whether the two methods are estimating the same quantity.
+
 ## 15. Summary and Takeaways
 
 1. **DiD removes common time trends.** The naive approach overstated the effect by 10.88 GPA points, which is exactly the secular trend captured by the comparison group.
@@ -1409,3 +1416,4 @@ An estimate is significant at 5% only if it exceeds about 2.03 standard errors: 
 10. Gardner, J. (2022). Two-stage differences in differences. Working paper.
 11. Roth, J. (2022). Pretest with caution: Event-study estimates after testing for parallel trends. *American Economic Review: Insights*, 4(3), 305–322.
 12. MacKinnon, J.G., Nielsen, M.Ø. & Webb, M.D. (2023). Cluster-robust inference: A guide to empirical practice. *Journal of Econometrics*, 232(2), 272–299.
+13. Gerber, I. (2026). [diff-diff: Difference-in-Differences Causal Inference for Python](https://github.com/igerber/diff-diff) [Python package].
