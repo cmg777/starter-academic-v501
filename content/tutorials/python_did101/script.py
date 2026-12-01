@@ -694,17 +694,28 @@ ci_hi_plot = ci_hi_plot[sort_idx]
 pvals_plot = pvals_plot[sort_idx]
 
 fig, ax = plt.subplots(figsize=(10, 6))
-ax.fill_between(time_plot, ci_lo_plot, ci_hi_plot, alpha=0.2, color=STEEL_BLUE)
-ax.plot(time_plot, coefs_plot, color=TEAL, marker="o", markersize=8,
-        linewidth=2, zorder=5)
+# Draw pointwise 95% intervals only for estimated coefficients.
+estimated = time_plot != ref_time
+ax.plot(time_plot, coefs_plot, color=TEAL, linewidth=1.4, alpha=0.65, zorder=3)
+intervals = ax.errorbar(
+    time_plot[estimated], coefs_plot[estimated],
+    yerr=[coefs_plot[estimated] - ci_lo_plot[estimated],
+          ci_hi_plot[estimated] - coefs_plot[estimated]],
+    fmt="o", markersize=6, color=TEAL, ecolor=STEEL_BLUE,
+    elinewidth=1.6, capsize=4, capthick=1.6, zorder=5,
+    label="Estimate and pointwise 95% CI",
+)
+ax.plot(ref_time, 0, marker="o", markersize=6, markerfacecolor=ax.get_facecolor(),
+        markeredgecolor=TEAL, markeredgewidth=1.5, linestyle="none", zorder=6,
+        label="Reference period (normalized to zero)")
 ax.axhline(y=0, color=LIGHT_TEXT, linewidth=0.8, alpha=0.5)
 ax.axvline(x=-0.5, color="#ff6b6b", linestyle="--", linewidth=1.5, alpha=0.7,
            label="Treatment onset")
 
 # Annotate pre-treatment and post-treatment regions
-ax.text(-2.5, max(coefs_plot) * 0.85, "Pre-treatment\n(should be ≈ 0)",
+ax.text(-2.5, max(coefs_plot) * 0.73, "Pre-treatment\n(should be ≈ 0)",
         fontsize=11, color=LIGHT_TEXT, ha="center", style="italic")
-ax.text(1.5, max(coefs_plot) * 0.85, "Post-treatment\n(causal effect)",
+ax.text(1.5, max(coefs_plot) * 0.73, "Post-treatment\n(causal effect)",
         fontsize=11, color=WARM_ORANGE, ha="center", style="italic")
 
 ax.set_xlabel("Periods Relative to Treatment", fontsize=12)
@@ -714,7 +725,7 @@ ax.set_title("Event Study: Dynamic Treatment Effects",
 ax.set_xticks(time_plot.astype(int))
 ax.legend(loc="upper left", fontsize=11)
 plt.tight_layout()
-plt.savefig("did101_event_study.png", **SAVE_KWARGS)
+plt.savefig("did101_event_study.png", **dict(SAVE_KWARGS, pad_inches=0.15))
 plt.close()
 print("Saved: did101_event_study.png")
 

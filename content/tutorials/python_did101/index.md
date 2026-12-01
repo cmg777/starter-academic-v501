@@ -1158,7 +1158,9 @@ The `i(timeToTreat, ref=-1)` syntax instructs PyFixest to create an indicator va
 
 The event-study plot is the signature visualization for DiD designs. Pre-treatment coefficients near zero are consistent with parallel trends, and post-treatment coefficients reveal the dynamic treatment effect:
 
-![Event study plot showing coefficients at each period relative to treatment. Pre-treatment coefficients (t = -4 to -2) hover near zero with confidence intervals that include zero, supporting parallel trends. Post-treatment coefficients (t = 0 to 3) jump to approximately 25 and remain stable.](did101_event_study.png)
+![Event study plot showing coefficients at each period relative to treatment. Pre-treatment coefficients (t = -4 to -2) hover near zero with capped pointwise confidence intervals that include zero. Post-treatment coefficients (t = 0 to 3) jump to approximately 25 and remain stable.](did101_event_study.png)
+
+Each capped bar shows the **pointwise 95% confidence interval** for one estimated coefficient, not a continuous or simultaneous band. The hollow marker at $t = -1$ is the normalized reference period, so it has no interval. The plot uses Matplotlib's native [`Axes.errorbar()`](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.errorbar.html) with asymmetric limits taken from the fitted model.
 
 The plot shows the classic event-study pattern:
 
