@@ -94,6 +94,11 @@ url_slides: ""
 url_video: ""
 toc: true
 diagram: true
+links:
+- icon: clipboard-check
+  icon_pack: fas
+  name: "Quiz"
+  url: quiz/index.html
 ---
 
 <div style="background:#0e1545; border-radius:12px; padding:8px;">
@@ -985,6 +990,8 @@ In causal-inference terms, the within estimators target an average union effect 
 - **Data insight.** Almost all the variation in the data is between workers (union 93.9%, age 97.4%, schooling 100%). Only 6.1% of the union variance is within workers, and only 73 workers switch status. This thin slice explains why the FE standard error (0.081) is 2.7 times larger than the RE standard error (0.030).
 - **Limitation.** With T = 2 and 73 switchers, the FE estimate is imprecise and fragile. The textbook Hausman test rejects RE (p = 0.018), but it assumes classical errors, and the robust Mundlak tests are only borderline (p = 0.072 and p = 0.106). Moreover, when all five waves are used, two-way FE falls to 0.040 (Exercise 6), so the 0.21 estimate is specific to the 2010 to 2012 window.
 - **Next step.** A natural extension uses all five waves of the panel (2010 to 2018), which gives T = 5 and a within share of 16.1% for union status. With T > 2, the choice between FD and FE becomes a substantive decision, because FD is more efficient when the errors follow a random walk and FE is more efficient when they are serially uncorrelated. Event-study designs also become possible.
+
+**Test your understanding.** The [tutorial quiz](quiz/index.html) checks the ideas of this post in two modes. Practice mode gives feedback on every answer right away, so it works well as a first review of the estimators. Exam mode uses a different set of 30 questions under a 45-minute countdown, and a score of 80 percent earns a printable certificate. The exercises below then take the same ideas back into code.
 
 ## 21. Exercises
 

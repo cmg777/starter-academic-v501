@@ -60,3 +60,7 @@ POLS, Between, First-Differences (FDFE), Within / Fixed Effects (FE), Dummy-Vari
 - `pandas` -- Data manipulation, read_stata() for .dta files
 - `numpy` -- Numerical operations
 - `matplotlib` -- Figure generation with dark theme styling
+
+## Companions
+
+- **Quiz** (`quiz/index.html`): Practice and Exam self-assessment, built by the `write-quiz` skill from `.claude/skills/write-quiz/banks/python_panel_intro.json`.

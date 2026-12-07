@@ -92,6 +92,11 @@ url_slides: ""
 url_video: ""
 toc: true
 diagram: true
+links:
+- icon: clipboard-check
+  icon_pack: fas
+  name: "Quiz"
+  url: quiz/index.html
 ---
 
 <div style="background:#0e1545; border-radius:12px; padding:8px;">
@@ -1146,6 +1151,8 @@ For a practitioner — say, the marketing director of the fast-food chain — th
 - [High-Dimensional Fixed Effects Regression: An Introduction in Python](/tutorials/python_pyfixest/) — `pyfixest`, the Python software that applies FWL to thousands of fixed effects.
 - [Introduction to Causal Inference: Double Machine Learning](/tutorials/python_doubleml/) — FWL with machine-learning residualization and cross-fitting, the fix for the nonlinear case in Exercise 7.
 - [Introduction to Causal Inference: The DoWhy Approach with the Lalonde Dataset](/tutorials/python_dowhy/) — the full identify-estimate-refute workflow on real data, where the no-unmeasured-confounding assumption has to be argued.
+
+**Test your understanding.** The [tutorial quiz](quiz/index.html) checks the ideas of this post in two modes. Practice mode gives feedback on every answer right away, so it works well as a first review of the theorem. Exam mode uses a different set of 30 questions under a 45-minute countdown, and a score of 80 percent earns a printable certificate. The exercises below then take the same ideas back into code.
 
 ## 22. Exercises
 
