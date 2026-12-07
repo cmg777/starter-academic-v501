@@ -37,6 +37,10 @@ links:
   icon_pack: fas
   name: "Web app"
   url: web_app/index.html
+- icon: clipboard-check
+  icon_pack: fas
+  name: "Quiz"
+  url: quiz/index.html
 - icon: code
   icon_pack: fas
   name: "Python script"
@@ -2320,6 +2324,8 @@ The six points below condense the tutorial into its main results and lessons. Ea
 4. **The result survives most robustness checks.** Leave-one-out estimates range from −19.29 to −17.52, but a fake start in 1985 produces gaps about one third as large as the real effect.
 5. **The mlsynth library reproduces the Stata benchmark closely.** The weights agree within 0.002, and the rounded Stata weights reproduce the Stata ATT exactly. The predictor weights V differ, because they are not identified.
 6. **Permutation inference has hard limits, and complementary tools exist.** With 39 states, no in-space placebo p-value can fall below 0.026. One next step is the use of prediction intervals, which mlsynth offers through `inference="scpi"` and which the [prediction interval tutorial](/tutorials/python_scpi/) teaches with the `scpi_pkg` package. Another is the leave-two-out refinement of the placebo test, available as `inference="lto"`, whose p-values move on a finer grid (Lei and Sudijono 2025). Further steps are conformal inference (Chernozhukov, Wüthrich, and Zhu 2021) and models of spillovers, such as the [Bayesian spatial synthetic control](/tutorials/python_sc_bayes_spatial/).
+
+**Test your understanding.** The [tutorial quiz](quiz/index.html) checks the ideas of this post in two modes. Practice mode gives feedback on every answer right away, so it works well as a first review of the method. Exam mode uses a different set of 30 questions under a 45-minute countdown, and a score of 80 percent earns a printable certificate. The exercises below then take the same ideas back into code.
 
 ## 17. Exercises
 

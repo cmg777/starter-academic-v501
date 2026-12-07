@@ -19,6 +19,10 @@ The run reproduces the Stata benchmark closely. All 96 checks pass, including th
 - [ ] Companions (notebook, Quarto bundle, cheat sheets, data dictionary, web app, slides, AhaSlides): next phase.
 - [ ] Infographic (`infographic_instructions.md`): next phase.
 
+## Companions
+
+- **Quiz** (`quiz/index.html`): Practice and Exam self-assessment, built by the `write-quiz` skill from `.claude/skills/write-quiz/banks/python_sc101.json`.
+
 ## Generated figures
 
 | # | File | Description |
