@@ -444,6 +444,35 @@ def cue_hints(bank: dict) -> list[str]:
     return list(dict.fromkeys(hints))
 
 
+# The focus sounds player is part of every quiz (user decision, 2026-12-07). The builder refuses a page
+# without it, so a template edit cannot drop it silently. Sounds are synthesized in the browser: there
+# are no audio files to ship or lose.
+FOCUS_STYLES = ("bells", "piano", "lofi", "arp", "kalimba", "ocean", "fire", "rain")
+FOCUS_DEFAULT_STYLE = "bells"
+
+
+def check_focus_player(html: str) -> list[str]:
+    problems = []
+    for needle, what in (('id="focus-toggle"', "header button"), ('id="bar-focus"', "quiz bar button"),
+                         ('id="focus-panel"', "panel"), ('id="focus-play"', "Play button"),
+                         ('id="focus-volume"', "volume slider"), ("var FocusStyles", "sound library"),
+                         ("window.quizFocus", "player"), ("quizFocus.quizEnded()", "fade-out when a quiz ends")):
+        if needle not in html:
+            problems.append(f"missing the {what} ({needle})")
+    found = tuple(re.findall(r'data-style="([a-z]+)"', html))
+    if found != FOCUS_STYLES:
+        problems.append(f"sound choices are {found}, expected {FOCUS_STYLES}")
+    for style in FOCUS_STYLES:
+        if not re.search(r"\bS\.%s = \{" % style, html):
+            problems.append(f"the sound library has no style {style!r}")
+    if not re.search(r'data-style="%s" aria-pressed="true"' % FOCUS_DEFAULT_STYLE, html) or \
+            'style: "%s"' % FOCUS_DEFAULT_STYLE not in html:
+        problems.append(f"the default sound is not {FOCUS_DEFAULT_STYLE}")
+    if not re.search(r'data-intensity="off" aria-pressed="true"', html) or 'intensity: "off"' not in html:
+        problems.append("the pulse does not default to Off")
+    return problems
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Validate a quiz bank and build the quiz page.")
     parser.add_argument("slug", help="tutorial folder name, e.g. python_sc101")
@@ -508,6 +537,12 @@ def main() -> int:
 
     if not html.lstrip().lower().startswith("<!doctype html"):
         print("ERROR: the page must start with <!doctype html> (Hugo parses .html bundle resources)", file=sys.stderr)
+        return 1
+    focus_problems = check_focus_player(html)
+    if focus_problems:
+        for problem in focus_problems:
+            print(f"ERROR: focus sounds player: {problem}", file=sys.stderr)
+        print("The focus sounds player is required in every quiz (see SKILL.md, Focus sounds).", file=sys.stderr)
         return 1
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(html, encoding="utf-8")

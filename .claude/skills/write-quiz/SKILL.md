@@ -1,6 +1,6 @@
 ---
 name: write-quiz
-description: Write, check and publish the interactive self-assessment quiz of a tutorial on carlos-mendez.org (content/tutorials/<slug>). It reads the tutorial index.md and its canonical outputs (*_results.json, CSVs), sizes the quiz with a content-unit formula (learning objectives + thematic sections + learn cards → 20–30 questions per set, 1.5 min each, pass at 80%), and writes a Practice set (may adapt the Predict-first, Misconception and Proof cards and the Exercises) and a separate Exam set (new items on the method and the key results) of single-answer, select-all and true/false questions with feedback on every option. Scope is concepts, interpretation of the key results and small calculations; no code-reading items; Stata parts only lightly. Every number and claim is verified by a fact-check script, two adversarial reviewer rounds run, a validator checks cues, leaks and the writing rules, and the page quiz/index.html (site palette, dark only, countdown, Exam certificate at 80%, key hidden below 80%, print-to-PDF, Google Translate globe) passes Playwright browser tests. It adds a "Quiz" button to the tutorial front matter, a call-to-action in the post and a README line, then builds, commits, pushes and checks the live page. Use when the user asks to write, build, regenerate or publish the quiz of a tutorial, e.g. "/write-quiz python_sc101", optionally with --force.
+description: Write, check and publish the interactive self-assessment quiz of a tutorial on carlos-mendez.org (content/tutorials/<slug>). It reads the tutorial index.md and its canonical outputs (*_results.json, CSVs), sizes the quiz with a content-unit formula (learning objectives + thematic sections + learn cards → 20–30 questions per set, 1.5 min each, pass at 80%), and writes a Practice set (may adapt the Predict-first, Misconception and Proof cards and the Exercises) and a separate Exam set (new items on the method and the key results) of single-answer, select-all and true/false questions with feedback on every option. Scope is concepts, interpretation of the key results and small calculations; no code-reading items; Stata parts only lightly. Every number and claim is verified by a fact-check script, two adversarial reviewer rounds run, a validator checks cues, leaks and the writing rules, and the page quiz/index.html (site palette, dark only, countdown, Exam certificate at 80%, key hidden below 80%, print-to-PDF, Google Translate globe, and the built-in focus sounds player with eight sounds) passes Playwright browser tests. It adds a "Quiz" button to the tutorial front matter, a call-to-action in the post and a README line, then builds, commits, pushes and checks the live page. Use when the user asks to write, build, regenerate or publish the quiz of a tutorial, e.g. "/write-quiz python_sc101", optionally with --force.
 argument-hint: "<slug[,slug]> [--force]"
 ---
 
@@ -46,18 +46,8 @@ real defect.
   - a header with "carlos-mendez.org · Tutorial quiz", the links "Back to the tutorial" (`../`) and
     "All tutorials" (`/tutorials/`), and the site copyright footer;
   - the certificate and report name the tutorial and the issuer "Carlos Mendez · carlos-mendez.org";
-  - **Focus sounds** (2026-12-07; sounds replaced the same day, chosen by the user from an audition of
-    nine): optional background audio, synthesized in the browser with the Web Audio API (no files, no
-    licenses). A headphones button in the header and in the sticky quiz bar opens one panel: Play/Pause,
-    eight sounds in a grid (Glass bells, the default; Ambient piano; Lo-fi beats; Synth arpeggio; Kalimba;
-    Ocean waves; Fireplace; Rain), a pulse (Off by default, then Low/Medium/High = amplitude-modulation
-    depth 0.2/0.4/0.65, at 32nd notes of the tempo for the sounds with a beat, 12 Hz for the ambient ones
-    and 10 Hz for nature), and volume. The sound library (`FocusStyles`) builds each style as a kit with
-    its own reverb and echo; notes are scheduled 3 seconds ahead on the audio clock. Each style is
-    calibrated to about −20 dBFS RMS before the master gain (about −26 dBFS at the default volume of 40
-    percent). Off by default, settings not stored, neutral wording (no health or performance claims). It
-    fades out over 4 seconds when a quiz ends (submit, finish, or time out). Keys pressed inside the
-    panel never drive the quiz. `window.quizFocus.state()` is the test hook.
+  - **Focus sounds player: included in every quiz by default** (see the section "Focus sounds player"
+    below). Readers choose one of eight sounds, a pulse and a volume during Practice and Exam.
 
   Engine bugs found while testing are fixed in the template, after which every existing quiz is rebuilt
   and retested.
@@ -250,15 +240,60 @@ Then print:
 - `assets/_template.html`: the quiz engine. Text it renders after load must call `retranslate()`;
   anything that must stay English (math, names, certificate) gets `class="notranslate" translate="no"`.
 
+## Focus sounds player (always included)
+
+Every quiz page this skill builds includes the focus sounds player. It is part of the engine
+(`assets/_template.html`), so a new quiz needs no extra step, and it is not optional per tutorial.
+
+- **No audio files.** The browser synthesizes every sound live with the Web Audio API, so there is
+  nothing to download, host or license, and nothing can go missing from a tutorial bundle.
+- **Reader choices:** a headphones button in the header and in the sticky quiz bar opens one panel with
+  Play/Pause, eight sounds, a pulse and a volume slider. The player is silent until the reader presses
+  Play, and the settings are not stored.
+
+| Group | Sounds (`data-style`) |
+|---|---|
+| Ambient | **Glass bells** (`bells`, the default), Ambient piano (`piano`) |
+| With a beat | Lo-fi beats (`lofi`), Synth arpeggio (`arp`), Kalimba (`kalimba`) |
+| Nature | Ocean waves (`ocean`), Fireplace (`fire`), Rain (`rain`) |
+
+- **Pulse:** Off (the default), Low, Medium and High set the amplitude-modulation depth to 0, 0.2, 0.4
+  and 0.65. The rate is 32nd notes of the tempo for the sounds with a beat, 12 Hz for the ambient
+  sounds and 10 Hz for nature.
+- **Engine:** the sound library (`FocusStyles`) builds each style as a kit with its own reverb and echo.
+  Notes are scheduled 3 seconds ahead on the audio clock. Each style is calibrated to about −20 dBFS
+  RMS before the master gain, which is about −26 dBFS at the default volume of 40 percent.
+- **Behavior:** the sound fades out over 4 seconds when a quiz ends (submit, finish or time out). Keys
+  pressed inside the panel never drive the quiz. The wording stays neutral, with no health or
+  performance claims. `window.quizFocus.state()` is the test hook.
+- **Guard:** `build_quiz.py` refuses to write a page whose player is missing or incomplete. It checks
+  the buttons, panel, volume, sound library and fade-out hook, the eight sounds in this order, the
+  Glass bells default and the pulse default of Off (`check_focus_player`, `FOCUS_STYLES`).
+  `test_quiz.py` then plays all eight sounds in a real browser.
+- **Changing the sounds** (the user chose these from an audition of nine on 2026-12-07):
+  1. Edit `FocusStyles` and the panel buttons in the template.
+  2. Update `FOCUS_STYLES` and `FOCUS_DEFAULT_STYLE` in `build_quiz.py`, and the rates in `test_quiz.py`.
+  3. Rebuild and re-test every published quiz, so all tutorials keep the same player:
+
+     ```bash
+     for d in content/tutorials/*/quiz; do
+       slug=$(basename "$(dirname "$d")")
+       .venv/bin/python -I $S/build_quiz.py "$slug" &&
+       .venv/bin/python -I $S/test_quiz.py "$slug" --out <scratchpad>/quiz_tests/"$slug"
+     done
+     ```
+
 ## Acceptance tests
 - `inspect_tutorial.py python_sc101` gives 30 items and 45 minutes (units 29: 6 + 11 + 12).
 - A deliberately broken bank (bad `n_items`, `$\beta$`, unbalanced `\(`, bare `<`, an em dash, a
   possessive, a contraction) fails `build_quiz.py --check`.
 - For the pilot (python_sc101): `build_quiz.py python_sc101 --check` → 0 errors;
   `checks/python_sc101_factcheck.py` → all pass; `test_quiz.py python_sc101` → all pass.
+- A template without the focus sounds player, or with a sound removed or other defaults, fails
+  `build_quiz.py` (focus sounds player errors).
 - A run changes no other files.
 
 ## Version
-- **Version:** 3.1 (site tutorials, 2026-12-07; 3.1 adds focus sounds)
+- **Version:** 3.2 (site tutorials, 2026-12-07; 3.1 adds focus sounds; 3.2 makes the eight-sound player a required part of every quiz)
 - **History:** metricsAI write-quiz v1.0 (2026-10-15) → macro102 v2.1 (2026-11-18, 21 chapters) →
   carlos-mendez.org tutorials v3.0 (pilot: python_sc101)

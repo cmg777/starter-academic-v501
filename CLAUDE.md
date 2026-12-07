@@ -101,7 +101,7 @@ EN at `/` (`content/`), ES at `/es/` (`content/es/`, neutral Latin American Span
 - **AI Podcast Player:** "Add AI Podcast to `<post slug>`" → `.claude/docs/ai-podcast-player.md`.
 - **Post resource buttons** (Slides PDF/HTML, tutorial `.zip`; relative vs absolute URL rules) → `.claude/docs/post-resource-buttons.md`.
 - **AhaSlides deck:** "Make an AhaSlides deck for `<post slug>`". Content slides are **images of the real slides** (never API text types or `content-v2`). → `.claude/docs/ahaslides.md`.
-- **Tutorial quiz:** "Write the quiz for `<tutorial slug>`" (`/write-quiz <slug>`): Practice + Exam self-assessment at `content/tutorials/<slug>/quiz/index.html` (site palette, certificate at 80%, optional focus sounds), with a fact-check, two adversarial reviews and Playwright tests. Sources stay in `.claude/skills/write-quiz/` → `.claude/skills/write-quiz/SKILL.md`.
+- **Tutorial quiz:** "Write the quiz for `<tutorial slug>`" (`/write-quiz <slug>`): Practice + Exam self-assessment at `content/tutorials/<slug>/quiz/index.html` (site palette, certificate at 80%, built-in focus sounds player with eight sounds), with a fact-check, two adversarial reviews and Playwright tests. Sources stay in `.claude/skills/write-quiz/` → `.claude/skills/write-quiz/SKILL.md`.
 - **Learning components and labs** (`.learn-card` in `custom.scss` §24; `fwl-lab`, `panel-lab`, `did-lab`, `sc-lab` shortcodes + JS/CSS; `node --test tests/sc-lab.test.cjs`): "Add learning components to `<post slug>`" → `.claude/docs/learning-components.md`.
 - **Other components:**
   - `layouts/partials/page_header.html` (image above the title).
