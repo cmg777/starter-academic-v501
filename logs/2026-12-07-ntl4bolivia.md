@@ -60,3 +60,5 @@ removed in EN/ES/JA; `/data/ds4bolivia/` and `/projects/ds4bolivia/` (and the `/
 `/data/gdo-bolivia/` through aliases on the GDO-Bolivia entry; the GeoExplorer Bolivia web-app card links GDO-Bolivia
 instead; its CV line removed (CV.pdf rebuilt). The python_ml_random_forest tutorial still reads its data from the
 DS4Bolivia GitHub repository (code, not a link to the entry) and was left as is.
+The CV then gained a line for the GeoDevelopment Observatory of Bolivia under Databases, after NTL4Bolivia (owner's
+approval, 2026-12-08), so the successor is listed where DS4Bolivia was.
