@@ -1276,6 +1276,51 @@ body,
   color: rgba(255, 255, 255, 0.7);
 }
 
+/* Submit homework button (Courses page) */
+.homework-submit {
+  text-align: center;
+  margin: 2.5rem auto 1rem;
+}
+
+.homework-btn,
+.homework-btn:visited {
+  display: inline-block;
+  background: #0a121d;
+  color: #e9c184 !important;
+  border: 1px solid #e9c184;
+  border-radius: 999px;
+  padding: 0.6rem 1.6rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.homework-btn:hover,
+.homework-btn:focus-visible {
+  background: #e9c184;
+  color: #050a12 !important;
+  text-decoration: none;
+}
+
+.homework-btn i {
+  margin-right: 0.4rem;
+}
+
+.course-card p.course-submit {
+  margin-top: 0.9rem;
+}
+
+.homework-btn.homework-btn-sm {
+  padding: 0.35rem 1rem;
+  font-size: 0.85rem;
+}
+
+.homework-note {
+  color: #9baaba;
+  font-size: 0.85rem;
+  margin-top: 0.6rem;
+}
+
 /* Mobile: single column */
 @media (max-width: 767.98px) {
   .course-grid {
