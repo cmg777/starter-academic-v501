@@ -6,7 +6,7 @@ external_link: ""
 image:
   caption: ""
   focal_point: Center
-summary: Mediciones satelitales de la luz nocturna para cada uno de los 343 municipios de Bolivia, cada año de 1992 a 2024 y cada mes desde abril de 1992, con un tablero interactivo, un diccionario de datos y una guía sobre qué medida conviene para cada pregunta.
+summary: Luces nocturnas de los 343 municipios de Bolivia en tres escalas de tiempo, anual (1992–2024) y mensual (desde abril de 1992) en seis conjuntos de datos y diaria (desde 2012) en una aplicación de Google Earth Engine, con un tablero interactivo, un diccionario de datos y una guía sobre qué medida conviene para cada pregunta.
 tags:
 - spatial
 - regional
@@ -26,6 +26,10 @@ links:
     url: "https://quarcs-lab.github.io/ntl4bolivia/es/gee-apps/"
     icon_pack: fas
     icon: globe-americas
+  - name: "App diaria (GEE)"
+    url: "https://carlos-mendez.projects.earthengine.app/view/ntl4bolivia-black-marble-daily#lang=es"
+    icon_pack: fas
+    icon: moon
   - name: "Inicio rápido (Colab)"
     url: "https://colab.research.google.com/github/quarcs-lab/ntl4bolivia/blob/main/notebooks/01_quickstart_python.ipynb"
     icon_pack: fab
@@ -36,7 +40,13 @@ url_slides: ""
 url_video: ""
 ---
 
-**NTL4Bolivia**, el Atlas Subnacional de Luces Nocturnas de Bolivia, reúne seis conjuntos de datos de luces nocturnas para los 343 municipios y territorios indígenas de Bolivia, sobre el mapa municipal de 2025 de SDSN Bolivia. Cuatro conjuntos son anuales y cubren cada año de 1992 a 2024. Dos son mensuales y cubren cada mes de abril de 1992 a diciembre de 2024. Para cada municipio, cada departamento y el país, ofrecen muchos estadísticos de la luz: la media sobre la tierra, la media donde vive la gente (ponderada por población), el total, los percentiles, el píxel más brillante, la proporción de personas en zonas iluminadas y, desde la versión 2.2, indicadores de cuán desigual es la luz dentro de cada municipio. Una evaluación común, con criterios fijados antes de ejecutarla, indica qué estadístico usar para qué.
+**NTL4Bolivia**, el Atlas Subnacional de Luces Nocturnas de Bolivia, pone las luces nocturnas de los 343 municipios y territorios indígenas de Bolivia al alcance de investigadores y analistas, en tres escalas de tiempo:
+
+- **Anual:** cuatro conjuntos de datos, cada año de 1992 a 2024.
+- **Mensual:** dos conjuntos de datos, cada mes de abril de 1992 a diciembre de 2024.
+- **Diaria:** cada noche desde el 19 de enero de 2012, en una [aplicación de Google Earth Engine](https://carlos-mendez.projects.earthengine.app/view/ntl4bolivia-black-marble-daily#lang=es). Haga clic en cualquier lugar de Bolivia para ver su luz noche a noche, en anillos de 1, 5 y 10 km, y descargue la serie en un archivo CSV. La aplicación muestra Black Marble de la NASA tal cual: es un visor, no uno de los seis conjuntos de datos.
+
+Los seis conjuntos usan el mapa municipal de 2025 de SDSN Bolivia. Para cada municipio, cada departamento y el país, ofrecen muchos estadísticos de la luz: la media sobre la tierra, la media donde vive la gente (ponderada por población), el total, los percentiles, el píxel más brillante, la proporción de personas en zonas iluminadas y, desde la versión 2.2, indicadores de cuán desigual es la luz dentro de cada municipio. Una evaluación común, con criterios fijados antes de ejecutarla, indica qué estadístico usar para qué.
 
 Las luces nocturnas muestran dónde hay luz eléctrica de noche y cómo se extiende. Son una aproximación de la actividad humana: no sustituyen al PIB, al ingreso ni a la pobreza.
 
@@ -44,7 +54,7 @@ Las luces nocturnas muestran dónde hay luz eléctrica de noche y cómo se extie
 
 El [sitio web del proyecto](https://quarcs-lab.github.io/ntl4bolivia/es/) se abre con un tablero interactivo. Elija una serie de luz, original o rearmonizada, y un estadístico, y recorra los años de 1992 a 2024. Seis paneles vinculados muestran el mismo conjunto y el mismo año: los píxeles del satélite, los valores municipales calculados a partir de ellos, un municipio en el tiempo frente a su departamento y Bolivia, los municipios según su población, cada municipio por departamento, y los más y menos iluminados. Haga clic en un municipio en cualquier panel para seguirlo.
 
-Desde allí, el [explorador de mapas](https://quarcs-lab.github.io/ntl4bolivia/es/explore/) abarca los cuatro conjuntos anuales, la [página mensual](https://quarcs-lab.github.io/ntl4bolivia/es/monthly/) los meses y las estaciones, y cada municipio tiene su propio perfil (por ejemplo, [La Paz](https://quarcs-lab.github.io/ntl4bolivia/es/municipality/020101/)). La página [Apps GEE](https://quarcs-lab.github.io/ntl4bolivia/es/gee-apps/) añade aplicaciones de Google Earth Engine: haga clic en cualquier lugar de Bolivia y Earth Engine calcula la luz en anillos de 1, 5 y 10 km a su alrededor, año por año, además de un visor de las noches diarias de Black Marble de la NASA.
+Desde allí, el [explorador de mapas](https://quarcs-lab.github.io/ntl4bolivia/es/explore/) abarca los cuatro conjuntos anuales, la [página mensual](https://quarcs-lab.github.io/ntl4bolivia/es/monthly/) los meses y las estaciones, y cada municipio tiene su propio perfil (por ejemplo, [La Paz](https://quarcs-lab.github.io/ntl4bolivia/es/municipality/020101/)). La página [Apps GEE](https://quarcs-lab.github.io/ntl4bolivia/es/gee-apps/) reúne las aplicaciones de Google Earth Engine: una por conjunto de datos, donde un clic en cualquier lugar de Bolivia calcula la luz en anillos de 1, 5 y 10 km a su alrededor, año por año o mes a mes, y la aplicación diaria.
 
 ## Los seis conjuntos de datos
 

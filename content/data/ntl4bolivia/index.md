@@ -6,7 +6,7 @@ external_link: ""
 image:
   caption: ""
   focal_point: Center
-summary: Satellite measurements of night-time light for each of Bolivia's 343 municipalities, every year from 1992 to 2024 and every month from April 1992, with an interactive dashboard, a data dictionary and a guide to which measure suits which question.
+summary: Night lights for Bolivia's 343 municipalities at three time scales, yearly (1992–2024) and monthly (from April 1992) in six datasets and daily (since 2012) in a Google Earth Engine app, with an interactive dashboard, a data dictionary and a guide to which measure suits which question.
 tags:
 - spatial
 - regional
@@ -26,6 +26,10 @@ links:
     url: "https://quarcs-lab.github.io/ntl4bolivia/gee-apps/"
     icon_pack: fas
     icon: globe-americas
+  - name: "Daily App (GEE)"
+    url: "https://carlos-mendez.projects.earthengine.app/view/ntl4bolivia-black-marble-daily"
+    icon_pack: fas
+    icon: moon
   - name: "Quick Start (Colab)"
     url: "https://colab.research.google.com/github/quarcs-lab/ntl4bolivia/blob/main/notebooks/01_quickstart_python.ipynb"
     icon_pack: fab
@@ -36,7 +40,13 @@ url_slides: ""
 url_video: ""
 ---
 
-**NTL4Bolivia**, the Subnational Nighttime Lights Atlas of Bolivia, is a set of six night-light datasets for Bolivia's 343 municipalities and indigenous territories, on the 2025 municipal map of SDSN Bolivia. Four datasets are annual and cover every year from 1992 to 2024. Two are monthly and cover every month from April 1992 to December 2024. For every municipality, every department and the country, they give many statistics of the light: the mean over the land, the mean where people live (population-weighted), the total, the percentiles, the brightest pixel, the share of people in lit areas and, since version 2.2, indicators of how unequal the light is inside each municipality. A common evaluation, with criteria fixed before it was run, says which statistic to use for what.
+**NTL4Bolivia**, the Subnational Nighttime Lights Atlas of Bolivia, puts the night lights of Bolivia's 343 municipalities and indigenous territories within easy reach of researchers and analysts, at three time scales:
+
+- **Yearly:** four datasets, every year from 1992 to 2024.
+- **Monthly:** two datasets, every month from April 1992 to December 2024.
+- **Daily:** every night since 19 January 2012, in a [Google Earth Engine app](https://carlos-mendez.projects.earthengine.app/view/ntl4bolivia-black-marble-daily). Click any place in Bolivia to see its light night by night, in rings of 1, 5 and 10 km, and download the series as a CSV file. The app shows NASA's Black Marble as it is: a viewer, not one of the six datasets.
+
+The six datasets use the 2025 municipal map of SDSN Bolivia. For every municipality, every department and the country, they give many statistics of the light: the mean over the land, the mean where people live (population-weighted), the total, the percentiles, the brightest pixel, the share of people in lit areas and, since version 2.2, indicators of how unequal the light is inside each municipality. A common evaluation, with criteria fixed before it was run, says which statistic to use for what.
 
 Night lights show where there is electric light at night and how it spreads. They are a proxy for human activity: they do not stand in for GDP, income or poverty.
 
@@ -44,7 +54,7 @@ Night lights show where there is electric light at night and how it spreads. The
 
 The [project website](https://quarcs-lab.github.io/ntl4bolivia/) opens on an interactive dashboard. Pick a light series, original or reharmonized, and a statistic, and play the years from 1992 to 2024. Six linked panels show the same dataset and year: the satellite pixels, the municipal values computed from them, one municipality over time against its department and Bolivia, the municipalities sized by population, every municipality by department, and the brightest and dimmest. Click a municipality in any panel to follow it.
 
-From there, the [map explorer](https://quarcs-lab.github.io/ntl4bolivia/explore/) covers all four annual datasets, the [monthly page](https://quarcs-lab.github.io/ntl4bolivia/monthly/) the months and seasons, and each municipality has its own profile ([La Paz](https://quarcs-lab.github.io/ntl4bolivia/municipality/020101/), for example). The [GEE Apps](https://quarcs-lab.github.io/ntl4bolivia/gee-apps/) page adds Google Earth Engine apps: click any place in Bolivia and Earth Engine computes the light in rings of 1, 5 and 10 km around it, every year, plus a viewer of NASA's daily Black Marble nights.
+From there, the [map explorer](https://quarcs-lab.github.io/ntl4bolivia/explore/) covers all four annual datasets, the [monthly page](https://quarcs-lab.github.io/ntl4bolivia/monthly/) the months and seasons, and each municipality has its own profile ([La Paz](https://quarcs-lab.github.io/ntl4bolivia/municipality/020101/), for example). The [GEE Apps](https://quarcs-lab.github.io/ntl4bolivia/gee-apps/) page gathers the Google Earth Engine apps: one per dataset, where a click on any place in Bolivia computes the light in rings of 1, 5 and 10 km around it, year by year or month by month, and the daily app.
 
 ## The six datasets
 

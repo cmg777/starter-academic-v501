@@ -6,7 +6,7 @@ external_link: ""
 image:
   caption: ""
   focal_point: Center
-summary: ボリビアの343の自治体それぞれについて、1992年から2024年までの毎年と、1992年4月からの毎月の夜間光を衛星データで測定したデータです。インタラクティブなダッシュボード、データ辞書、問いに応じた指標の選び方のガイドを備えています。
+summary: ボリビアの343の自治体の夜間光を、3つの時間スケールで提供します。年次（1992–2024年）と月次（1992年4月以降）は6つのデータセットで、日次（2012年以降）はGoogle Earth Engineのアプリで利用できます。インタラクティブなダッシュボード、データ辞書、問いに応じた指標の選び方のガイドを備えています。
 tags:
 - spatial
 - regional
@@ -26,6 +26,10 @@ links:
     url: "https://quarcs-lab.github.io/ntl4bolivia/gee-apps/"
     icon_pack: fas
     icon: globe-americas
+  - name: "日次アプリ（GEE）"
+    url: "https://carlos-mendez.projects.earthengine.app/view/ntl4bolivia-black-marble-daily"
+    icon_pack: fas
+    icon: moon
   - name: "クイックスタート（Colab）"
     url: "https://colab.research.google.com/github/quarcs-lab/ntl4bolivia/blob/main/notebooks/01_quickstart_python.ipynb"
     icon_pack: fab
@@ -36,7 +40,13 @@ url_slides: ""
 url_video: ""
 ---
 
-<strong>NTL4Bolivia</strong>（ボリビアのサブナショナル夜間光アトラス）は、ボリビアの343の自治体と先住民族の領域を対象とした6つの夜間光データセットです。自治体の境界には、SDSN Bolivia の2025年版の自治体地図を用いています。4つのデータセットは年次で、1992年から2024年までの毎年をカバーします。2つは月次で、1992年4月から2024年12月までの毎月をカバーします。各自治体、各県、国全体について、光に関する多くの統計量を提供します。土地全体の平均、人々が住む場所の平均（人口加重平均）、合計、パーセンタイル、最も明るいピクセル、光のある地域に住む人の割合などです。さらにバージョン2.2からは、各自治体の内部で光がどれほど不均等に分布しているかを示す指標も加わりました。実施前に基準を固定した共通の評価により、どの統計量を何に使うべきかを示しています。
+<strong>NTL4Bolivia</strong>（ボリビアのサブナショナル夜間光アトラス）は、ボリビアの343の自治体と先住民族の領域の夜間光を、研究者やアナリストが使いやすい形で、3つの時間スケールで提供します。
+
+- <strong>年次：</strong>4つのデータセット。1992年から2024年までの毎年。
+- <strong>月次：</strong>2つのデータセット。1992年4月から2024年12月までの毎月。
+- <strong>日次：</strong>2012年1月19日以降の毎晩。[Google Earth Engineのアプリ](https://carlos-mendez.projects.earthengine.app/view/ntl4bolivia-black-marble-daily)で提供します。ボリビアの任意の場所をクリックすると、その周囲の半径1 km、5 km、10 kmの範囲の光を一晩ごとに表示し、系列をCSVファイルでダウンロードできます。このアプリはNASAのBlack Marbleをそのまま表示するビューアーであり、6つのデータセットには含まれません。
+
+6つのデータセットでは、自治体の境界にSDSN Bolivia の2025年版の自治体地図を用いています。各自治体、各県、国全体について、光に関する多くの統計量を提供します。土地全体の平均、人々が住む場所の平均（人口加重平均）、合計、パーセンタイル、最も明るいピクセル、光のある地域に住む人の割合などです。さらにバージョン2.2からは、各自治体の内部で光がどれほど不均等に分布しているかを示す指標も加わりました。実施前に基準を固定した共通の評価により、どの統計量を何に使うべきかを示しています。
 
 夜間光は、夜に電灯がどこにあり、どのように広がっているかを示します。人間活動の代理指標であり、GDP、所得、貧困の代わりにはなりません。
 
@@ -44,7 +54,7 @@ url_video: ""
 
 [プロジェクトのウェブサイト](https://quarcs-lab.github.io/ntl4bolivia/)を開くと、インタラクティブなダッシュボードが表示されます。光のシリーズ（オリジナルまたは再調和版）と統計量を選び、1992年から2024年までの年を再生できます。連動する6つのパネルは、同じデータセットと同じ年を示します。衛星のピクセル、そこから計算した自治体の値、県とボリビア全体と比べた1つの自治体の推移、人口に応じた自治体の大きさ、県ごとのすべての自治体、そして最も明るい自治体と最も暗い自治体です。どのパネルでも自治体をクリックすると、その自治体を追跡できます。
 
-さらに、[地図エクスプローラー](https://quarcs-lab.github.io/ntl4bolivia/explore/)では4つの年次データセットを、[月次のページ](https://quarcs-lab.github.io/ntl4bolivia/monthly/)では月と季節の変化を見られます。各自治体には個別のプロファイルもあります（例：[ラパス](https://quarcs-lab.github.io/ntl4bolivia/municipality/020101/)）。[GEEアプリ](https://quarcs-lab.github.io/ntl4bolivia/gee-apps/)のページには Google Earth Engine のアプリがあります。ボリビアの任意の場所をクリックすると、Earth Engine がその周囲の半径1 km、5 km、10 kmの範囲の光を毎年計算します。NASA の Black Marble による日次の夜間画像のビューアーもあります。
+さらに、[地図エクスプローラー](https://quarcs-lab.github.io/ntl4bolivia/explore/)では4つの年次データセットを、[月次のページ](https://quarcs-lab.github.io/ntl4bolivia/monthly/)では月と季節の変化を見られます。各自治体には個別のプロファイルもあります（例：[ラパス](https://quarcs-lab.github.io/ntl4bolivia/municipality/020101/)）。[GEEアプリ](https://quarcs-lab.github.io/ntl4bolivia/gee-apps/)のページには、データセットごとの Google Earth Engine のアプリと日次のアプリがあります。データセットのアプリでは、ボリビアの任意の場所をクリックすると、Earth Engine がその周囲の半径1 km、5 km、10 kmの範囲の光を毎年または毎月計算します。
 
 ## 6つのデータセット
 

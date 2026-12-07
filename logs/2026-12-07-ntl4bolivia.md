@@ -16,18 +16,20 @@ only and are marked "(en inglés)". Japanese uses 自治体 for municipality, as
 Thumbnail (revised the same day, on the owner's request for a designed thumbnail with a title, like the other Data
 cards): a 2560×1440 WebP (q90, ~200 KB) composed in three layers.
 - Data layer, real: the VIIRS-like 2024 raster of the project (`rasters/viirs-like/ntl_viirslike_bolivia_2024.tif`),
-  log scale 0.12–30 nW/cm²/sr on an ember-to-white ramp with a soft bloom, masked to the 343 units, with the
+  log scale 0.06–5 nW/cm²/sr (stretched on 2026-12-08 from 0.12–30, on the owner's request for a brighter map) on an
+  ember-to-white ramp kept gold for the mid values (colour t^1.4, opacity t^0.26) with a doubled bloom, masked to the 343 units, with the
   municipal, departmental and national boundaries from `datasets/_shared/boundaries/bolivia343.geojson`; x squeezed
   by cos(mid-latitude). City labels at their real coordinates (La Paz, Cochabamba, Santa Cruz, Sucre, Tarija,
   Trinidad).
 - Background, AI: "twilight limb" (dark Earth disk with a teal rim and a gold dawn tint), one of three candidates
   generated with the Codex CLI (`codex exec`, `image_generation` feature, ChatGPT login), 1672×941, upscaled; no
   text, map or lights in it. The post's credit line says the background is AI-made and holds no data.
-- Text, HTML (Inter, the NTL4Bolivia site's font; headless Chrome at 1920×1080 × 4/3): eyebrow "OPEN DATA · CC BY
-  4.0 · 1992–2024", "NTL4Bolivia" with the amber 4 of the site logo, the project's name "The Subnational Nighttime
-  Lights Atlas of Bolivia" ("Nighttime Lights" in the site's turquoise-to-gold gradient), "343 municipalities · 33
-  years · 6 datasets", source credit. EN and JA share it; ES reads "Atlas Subnacional de Luces Nocturnas de Bolivia"
-  and "343 municipios · 33 años · 6 conjuntos de datos".
+- Text, HTML (Inter, the NTL4Bolivia site's font; headless Chrome at 1920×1080 × 4/3): eyebrow "OPEN DATA · EVERY
+  MUNICIPALITY · CC BY 4.0", "NTL4Bolivia" with the amber 4 of the site logo, the project's name "The Subnational
+  Nighttime Lights Atlas of Bolivia" ("Nighttime Lights" in the site's turquoise-to-gold gradient), "Yearly ·
+  Monthly · Daily", and the map's source credit. No counts or date range (owner, 2026-12-08: the atlas will grow and
+  the numbers would go stale). EN and JA share it; ES reads "DATOS ABIERTOS · CADA MUNICIPIO · CC BY 4.0", "Atlas
+  Subnacional de Luces Nocturnas de Bolivia" and "Anual · Mensual · Diaria".
 
 Name (2026-12-08, the owner's choice among suggested names): "NTL4Bolivia: The Subnational Nighttime Lights Atlas of
 Bolivia". Post titles: EN that name; ES "NTL4Bolivia: Atlas Subnacional de Luces Nocturnas de Bolivia"; JA
@@ -43,4 +45,10 @@ missing/stale/asset warnings (data 5/5); `scripts/audit-site.py` reports the sam
 block; the DOI resolves in a browser). The list card and the page were checked at 1440 and 390 CSS px in EN/ES/JA:
 new images load, no horizontal overflow.
 
-Committed and pushed on 2026-12-08 with the rename. Not done: CV line (candidate only, needs approval).
+Committed and pushed on 2026-12-08 with the rename.
+
+Same day, second round (owner's request): the three posts present the atlas at three time scales (yearly: four
+datasets 1992–2024; monthly: two datasets April 1992 – December 2024; daily: every night since 19 January 2012 in the
+Black Marble Google Earth Engine app, a viewer and not one of the datasets) in the summary and the first paragraph,
+with a new "Daily App (GEE)" button (ES "App diaria (GEE)" opening the app in Spanish; JA "日次アプリ（GEE）"). The CV
+lists NTL4Bolivia first under Databases (`content/cv/main.tex`, recompiled to `static/media/CV.pdf`, 11 pages).
