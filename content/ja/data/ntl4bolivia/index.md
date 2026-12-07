@@ -107,4 +107,4 @@ url_video: ""
 
 使用したデータセットと統計量（例：`viirs-like-original`、`ntl_mean`）も明記し、元になった光のシリーズも引用してください。VIIRS-likeは[Cheng et al. (2026)](https://doi.org/10.5194/essd-18-3449-2026)、DMSP-likeは[Chiovelli et al. (2026)](https://doi.org/10.1093/ej/ueaf134)です。DOIはすべてのバージョンを対象とし（[Zenodo](https://doi.org/10.5281/zenodo.24919719)にアーカイブ）、常に最新版を指します。データ、文書、コードは[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)ライセンスで公開されています。各データセットの引用は[引用のページ](https://quarcs-lab.github.io/ntl4bolivia/cite/)にあります。
 
-*サムネイル：プロジェクトのラスターから描いた、ボリビアの343自治体における2024年の実際のVIIRS-like夜間光（Cheng et al., 2026）です。背景（等高線と光）はAIで生成したもので、データは含みません。*
+*サムネイル：プロジェクトのラスターから描いた、ボリビアの343自治体における2024年の実際のVIIRS-like夜間光（Cheng et al., 2026）です。背景（星座を重ねたテッセレーション）はスクリプトで描いたもので、データは含みません。*

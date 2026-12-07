@@ -62,3 +62,12 @@ instead; its CV line removed (CV.pdf rebuilt). The python_ml_random_forest tutor
 DS4Bolivia GitHub repository (code, not a link to the entry) and was left as is.
 The CV then gained a line for the GeoDevelopment Observatory of Bolivia under Databases, after NTL4Bolivia (owner's
 approval, 2026-12-08), so the successor is listed where DS4Bolivia was.
+
+Thumbnail background, third round (2026-12-08): the owner disliked the contour "waves" and asked for constellations
+or tessellations. Compared three AI backgrounds from Codex (constellation network, crystal tessellation, geodesic
+star map) with four drawn by a script (low-poly tessellation, hexagons, constellations, and a tessellation with
+constellations traced along its edges). Chosen: the last, drawn as SVG (Delaunay mesh of navy and indigo facets lit
+toward the map, faint edges, a cool-white starfield, nine constellations of 3-6 edges kept clear of the title), so it
+is sharp at 2560x1440 with no upscaling. Stars are cool white and blue, never amber, so none reads as a city light;
+the map keeps its soft teal halo. Credit lines now say the background was drawn by a script and holds no data.
+
