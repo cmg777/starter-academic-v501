@@ -91,5 +91,6 @@ moving items), normalize the file and renumber ids in display order with (from t
 - The page uses the site palette, dark only like the site, with "Back to the tutorial" and "All
   tutorials" links, and a Google Translate globe (English, Spanish, Japanese; English is authoritative).
 - The certificate and the report name the tutorial and the issuer "Carlos Mendez · carlos-mendez.org".
-- Optional focus sounds (Focus, Calm, Noise; pulse intensity; volume), generated in the browser, off by
-  default, and faded out when a quiz ends. They do not depend on the bank.
+- The focus sounds player is part of every page: eight sounds (Glass bells by default), a pulse (Off by
+  default) and a volume, generated in the browser, silent until the reader presses Play, and faded out
+  when a quiz ends. It does not depend on the bank (see SKILL.md, Focus sounds player).

@@ -1,0 +1,774 @@
+{
+  "meta": {
+    "slug": "python_did101",
+    "tutorial_title": "Introduction to Difference-in-Differences (DiD) in Python",
+    "minutes": 45,
+    "pass_pct": 80,
+    "n_items": 30
+  },
+  "practice": [
+    {
+      "id": "P01",
+      "type": "single",
+      "concept": "Naive before-after comparisons (Section 4)",
+      "stem": "Suppose a hospital starts a new discharge program in 2021. Its average patient satisfaction score rises from 70 in 2020 to 82 in 2022. Over the same years, satisfaction also rises at hospitals without the program. What is the main problem with reading the 12-point rise as the effect of the program?",
+      "options": [
+        {"text": "A rise of 12 points is too small to be a credible effect of a new program.", "correct": false, "feedback": "Not quite. The size of the change is not the problem; what it contains is. Part of the rise would have happened without the program."},
+        {"text": "The rise must be divided by the two years of the study before it measures an effect.", "correct": false, "feedback": "Not quite. Dividing by the number of years changes the units, not the problem: the change still includes the common trend."},
+        {"text": "The rise mixes the effect of the program with changes that also lifted the hospitals without it.", "correct": true, "feedback": "Correct. A before-after change credits the program with every change of the period, including the common trend that the other hospitals reveal."},
+        {"text": "The hospital started from a different score than the other hospitals, so no comparison is possible.", "correct": false, "feedback": "Not quite. Different starting levels are not a problem for DiD; a common trend that the before-after change ignores is."}
+      ],
+      "explanation": "Section 4: a naive before-after comparison attributes everything that changed over the period to the program. A comparison group without the program reveals the part of the change that would have happened anyway."
+    },
+    {
+      "id": "P02",
+      "type": "single",
+      "concept": "The comparison group and the common trend (Section 5)",
+      "stem": "The 25 comparison schools never received tutoring. Between the two periods, how did their average GPA change, and what does that change represent in the DiD design?",
+      "options": [
+        {"text": "It rose by 10.88 points, which is an effect of the program that spilled over to the comparison schools.", "correct": false, "feedback": "Not quite. The design reads this change as the common trend. A spillover would instead violate SUTVA (Section 5.2)."},
+        {"text": "It stayed flat, so the whole 36.20-point gain of the treated schools is the effect of the program.", "correct": false, "feedback": "Not quite. The comparison schools rose from 71.22 to 82.10 without any program."},
+        {"text": "It rose by 10.88 points, the trend that the treated schools would also have followed.", "correct": true, "feedback": "Correct. The comparison schools went from 71.22 to 82.10. Under parallel trends, the same 10.88 points are part of the 36.20-point gain of the treated schools."},
+        {"text": "It fell by 10.88 points, so the DiD effect is larger than the naive 36.20 points.", "correct": false, "feedback": "Not quite. The comparison schools rose, from 71.22 to 82.10, so the DiD effect is smaller than the naive change."}
+      ],
+      "explanation": "Section 5: the comparison group rose by 10.88 GPA points without the program. DiD treats that rise as the common trend and subtracts it: 36.20 − 10.88 = 25.32."
+    },
+    {
+      "id": "P03",
+      "type": "single",
+      "concept": "The counterfactual (Key concepts, concept 4; Section 5)",
+      "stem": "Suppose treated towns average 50 jobs per 1,000 residents before a program and 70 after it, while comparison towns go from 60 to 66 over the same period. Under parallel trends, what is the counterfactual post-period average of the treated towns?",
+      "options": [
+        {"text": "66 jobs per 1,000 residents", "correct": false, "feedback": "Not quite. That is the post-period level of the comparison towns. Parallel trends equates changes, not levels."},
+        {"text": "6 jobs per 1,000 residents", "correct": false, "feedback": "Not quite. That is the trend of the comparison towns alone; it must be added to the starting level of the treated towns."},
+        {"text": "64 jobs per 1,000 residents", "correct": false, "feedback": "Not quite. That subtracts the comparison trend from the actual post-period level of the treated towns (70 − 6). The counterfactual starts from the treated level before the program."},
+        {"text": "56 jobs per 1,000 residents", "correct": true, "feedback": "Correct. The counterfactual is the treated starting level plus the trend of the comparison towns: 50 + (66 − 60) = 56."}
+      ],
+      "explanation": "Key concepts, concept 4: counterfactual = treated pre-period level + change of the comparison group = 50 + 6 = 56. The DiD estimate is then 70 − 56 = 14."
+    },
+    {
+      "id": "P04",
+      "type": "single",
+      "concept": "Manual 2×2 DiD (Section 6)",
+      "stem": "The four group means of the tutorial are: comparison schools 71.22 before and 82.10 after the program; treated schools 60.17 before and 96.37 after. What is the DiD estimate?",
+      "options": [
+        {"text": "36.20 GPA points", "correct": false, "feedback": "Not quite. That is the before-after change of the treated schools alone, the naive estimate."},
+        {"text": "25.32 GPA points", "correct": true, "feedback": "Correct. (96.37 − 60.17) − (82.10 − 71.22) = 36.20 − 10.88 = 25.32."},
+        {"text": "10.88 GPA points", "correct": false, "feedback": "Not quite. That is the change of the comparison schools, the common trend."},
+        {"text": "14.27 GPA points", "correct": false, "feedback": "Not quite. That compares the two groups after the program only (96.37 − 82.10), so it keeps their starting gap in the estimate."}
+      ],
+      "explanation": "Section 6: DiD is the difference of the two before-after differences, 36.20 − 10.88 = 25.32 GPA points."
+    },
+    {
+      "id": "P05",
+      "type": "single",
+      "concept": "Size of the naive bias (Section 5)",
+      "stem": "Suppose a naive before-after comparison gives 30 points and the DiD estimate is 24 points. By how much does the naive comparison overstate the effect, in percent of the DiD estimate?",
+      "options": [
+        {"text": "6 percent", "correct": false, "feedback": "Not quite. 6 is the overstatement in points, not in percent."},
+        {"text": "25 percent", "correct": true, "feedback": "Correct. The naive comparison is 6 points too high, and 6 / 24 = 0.25."},
+        {"text": "80 percent", "correct": false, "feedback": "Not quite. 24 / 30 = 0.80 is the share of the naive change that the DiD keeps, not the overstatement."},
+        {"text": "125 percent", "correct": false, "feedback": "Not quite. 30 / 24 = 1.25 is the ratio of the two estimates; the overstatement is the excess over one."}
+      ],
+      "explanation": "Section 5: the overstatement is (naive − DiD) / DiD = (30 − 24) / 24 = 25 percent. The tutorial makes the same calculation with its own numbers."
+    },
+    {
+      "id": "P06",
+      "type": "tf",
+      "concept": "Parallel trends: levels and trends (Section 5.1)",
+      "stem": "DiD requires the treated and comparison schools to have the same average GPA before the program.",
+      "options": [
+        {"text": "True", "correct": false, "feedback": "Not quite. The treated schools start 11.05 points below the comparison schools (60.17 versus 71.22), and DiD is still valid: differencing removes any gap in levels."},
+        {"text": "False", "correct": true, "feedback": "Correct. Only the trends must be parallel. Gaps in levels are removed by the differencing."}
+      ],
+      "explanation": "Sections 5.1 and 13: parallel trends concerns changes, not levels. The tutorial schools start 11.05 points apart, and DiD removes that gap."
+    },
+    {
+      "id": "P07",
+      "type": "single",
+      "concept": "The parallel trends assumption (Section 5.1)",
+      "stem": "Which statement expresses the parallel trends assumption of DiD?",
+      "options": [
+        {"text": "Before the program, the treated and comparison schools had the same average GPA.", "correct": false, "feedback": "Not quite. Equal levels are not required; only equal changes without the program."},
+        {"text": "After the program, the treated and comparison schools have the same average GPA.", "correct": false, "feedback": "Not quite. Post-period levels say nothing about the assumption; it concerns the changes that would have happened without the program."},
+        {"text": "The program changes GPA only in the treated schools and never in the comparison schools.", "correct": false, "feedback": "Not quite. That describes the absence of spillovers, part of SUTVA (Section 5.2), not parallel trends."},
+        {"text": "Without the program, average GPA would have changed equally in both groups.", "correct": true, "feedback": "Correct. The assumption equates the changes in untreated outcomes of the two groups."}
+      ],
+      "explanation": "Section 5.1: parallel trends says that, without treatment, the change in outcomes would be the same in both groups. It allows different levels."
+    },
+    {
+      "id": "P08",
+      "type": "multi",
+      "concept": "SUTVA (Section 5.2)",
+      "stem": "In the tutoring evaluation, which situations would violate SUTVA? (Select all that apply.)",
+      "options": [
+        {"text": "Students leave comparison schools to enroll in tutored schools, which changes the GPA of both groups.", "correct": true, "feedback": "Correct. The program of one school then affects the outcomes of another, a spillover."},
+        {"text": "The treated schools started the study with a lower average GPA than the comparison schools.", "correct": false, "feedback": "Not quite. Different starting levels concern parallel trends, and DiD handles them by differencing. They do not violate SUTVA."},
+        {"text": "Some treated schools receive weekly tutoring, while others receive a much lighter monthly version.", "correct": true, "feedback": "Correct. SUTVA also requires a single version of the treatment across treated units."},
+        {"text": "Tutored schools draw tutors away from nearby comparison schools, which lowers GPA there.", "correct": true, "feedback": "Correct. This is interference: the treatment of one school changes the outcome of another."},
+        {"text": "A region-wide curriculum reform raises GPA in all 35 schools in the second period.", "correct": false, "feedback": "Not quite. A shock common to all schools is the trend that DiD removes. It does not violate SUTVA."}
+      ],
+      "explanation": "Section 5.2 and Key concepts, concept 8: SUTVA means no interference between schools and a single version of the treatment. Level differences and common shocks are not SUTVA problems."
+    },
+    {
+      "id": "P09",
+      "type": "tf",
+      "concept": "The ATT (Key concepts, concept 3; Section 13)",
+      "stem": "The 25.32-point estimate is the effect that the program would have in every school of the district.",
+      "options": [
+        {"text": "True", "correct": false, "feedback": "Not quite. DiD identifies the ATT, the average effect for the 10 schools that ran the program. It says nothing about how other schools would respond."},
+        {"text": "False", "correct": true, "feedback": "Correct. The estimate is an average for the treated schools only, and schools that chose the program may differ from the others."}
+      ],
+      "explanation": "Key concepts, concept 3 and Section 13: the 25.32 points are the ATT, the average effect on the 10 treated schools, not a prediction for every school."
+    },
+    {
+      "id": "P10",
+      "type": "single",
+      "concept": "DiD as an OLS regression (Section 7.1)",
+      "stem": "In \\( Y_{it} = \\alpha + \\beta_1 \\text{Treat}_i + \\beta_2 \\text{Post}_t + \\beta_3 (\\text{Treat}_i \\times \\text{Post}_t) + \\varepsilon_{it} \\), what does \\( \\beta_2 \\) capture?",
+      "options": [
+        {"text": "The change in average GPA of the comparison schools between the two periods, the common trend.", "correct": true, "feedback": "Correct. \\( \\beta_2 \\) is the change of the comparison group, 10.886 points in the tutorial."},
+        {"text": "The effect of the program on the treated schools.", "correct": false, "feedback": "Not quite. The effect is the coefficient on the interaction term, not on \\( \\text{Post}_t \\) alone."},
+        {"text": "The difference in average GPA between treated and comparison schools after the program.", "correct": false, "feedback": "Not quite. That post-period gap combines the starting difference and the effect; no single coefficient measures it."},
+        {"text": "The average change in GPA of the treated schools between the two periods.", "correct": false, "feedback": "Not quite. The treated schools change by \\( \\beta_2 + \\beta_3 \\), the common trend plus the effect."}
+      ],
+      "explanation": "Section 7.1: \\( \\beta_2 \\) is the common time trend, measured by the comparison group (10.886 GPA points in the tutorial)."
+    },
+    {
+      "id": "P11",
+      "type": "single",
+      "concept": "Coefficients and group means (Section 7.1)",
+      "stem": "The OLS regression of the tutorial reports \\( \\alpha = 71.215 \\), \\( \\beta_1 = -11.049 \\), \\( \\beta_2 = 10.886 \\), and \\( \\beta_3 = 25.315 \\). What average GPA of the treated schools before the program do these coefficients imply?",
+      "options": [
+        {"text": "71.215", "correct": false, "feedback": "Not quite. \\( \\alpha \\) alone is the mean of the comparison schools before the program."},
+        {"text": "82.101", "correct": false, "feedback": "Not quite. \\( \\alpha + \\beta_2 \\) is the mean of the comparison schools after the program."},
+        {"text": "60.166", "correct": true, "feedback": "Correct. Before the program, Post = 0, so the treated mean is \\( \\alpha + \\beta_1 = 71.215 - 11.049 = 60.166 \\)."},
+        {"text": "96.367", "correct": false, "feedback": "Not quite. Adding all four coefficients gives the mean of the treated schools after the program."}
+      ],
+      "explanation": "Section 7.1: each group mean is a sum of coefficients. Treated before = \\( \\alpha + \\beta_1 \\) = 60.166, which matches the group mean of 60.17."
+    },
+    {
+      "id": "P12",
+      "type": "single",
+      "concept": "School fixed effects (Section 7.2)",
+      "stem": "In the TWFE model \\( Y_{it} = \\beta_3 (\\text{Treat}_i \\times \\text{Post}_t) + \\gamma_i + \\vartheta_t + \\varepsilon_{it} \\), which of these does the school fixed effect \\( \\gamma_i \\) absorb?",
+      "options": [
+        {"text": "A region-wide reform that raises GPA in every school in the second period.", "correct": false, "feedback": "Not quite. A shock common to all schools in one period is absorbed by the period fixed effect \\( \\vartheta_t \\)."},
+        {"text": "The tutoring program in the treated schools in the second period.", "correct": false, "feedback": "Not quite. The program varies within a school over time, so the interaction term estimates it."},
+        {"text": "A school that has had stronger teachers than the others in both periods.", "correct": true, "feedback": "Correct. A school fixed effect absorbs every characteristic of the school that does not change over time."},
+        {"text": "A change in the share of female students within a school between the two periods.", "correct": false, "feedback": "Not quite. A variable that changes within a school over time is not absorbed by the school fixed effect."}
+      ],
+      "explanation": "Section 7.2: school fixed effects absorb all time-invariant school characteristics, and period fixed effects absorb all common time shocks."
+    },
+    {
+      "id": "P13",
+      "type": "single",
+      "concept": "From OLS to TWFE (Section 7.2)",
+      "stem": "The tutorial replaces the treated and post indicators with school and period fixed effects, and switches from HC1 to standard errors clustered by school. What happens to the DiD estimate and its standard error?",
+      "options": [
+        {"text": "The estimate stays at 25.315, and the standard error changes from 0.615 to 0.585.", "correct": true, "feedback": "Correct. In a balanced 2×2 panel the TWFE coefficient equals the OLS interaction; the clustered standard error allows the two observations of each school to be correlated."},
+        {"text": "The estimate changes, because the fixed effects replace treated and post, and the standard error stays at 0.615.", "correct": false, "feedback": "Not quite. The coefficient is 25.315 in both models; it is the standard error that changes."},
+        {"text": "Both stay the same, because the two models are equivalent ways of writing DiD.", "correct": false, "feedback": "Not quite. The point estimates are equal, but the standard error changes with the variance estimator."},
+        {"text": "Both change, because the fixed effects absorb part of the effect.", "correct": false, "feedback": "Not quite. The coefficient stays at 25.315; only the standard error changes with the variance estimator."}
+      ],
+      "explanation": "Section 7.2: the TWFE coefficient equals the OLS interaction (25.315). Its standard error moves from 0.615 (HC1) to 0.585 (CRV1 by school)."
+    },
+    {
+      "id": "P14",
+      "type": "multi",
+      "concept": "Adding a covariate (Section 7.3)",
+      "stem": "The tutorial adds <code>female_share</code> to the TWFE model. Which statements about the result are correct? (Select all that apply.)",
+      "options": [
+        {"text": "The DiD estimate moves from 25.315 to 25.328.", "correct": true, "feedback": "Correct. The shift is only 0.013 GPA points."},
+        {"text": "The coefficient of <code>female_share</code> is statistically insignificant (p = 0.714).", "correct": true, "feedback": "Correct. Within-school changes in the share of female students do not predict GPA changes here."},
+        {"text": "Its insignificance shows that the fixed effects already capture everything relevant.", "correct": false, "feedback": "Not quite. The tutorial rejects this reading: the result shows only that small within-school changes in the share do not predict GPA."},
+        {"text": "Adding more control variables would always make the estimate more credible.", "correct": false, "feedback": "Not quite. Credibility comes from the design. A covariate that the program can change is a bad control and can bias the estimate."}
+      ],
+      "explanation": "Section 7.3: the estimate barely moves (25.315 to 25.328) and the covariate is insignificant. The stable coefficient is the reassuring finding, not proof that nothing is missing."
+    },
+    {
+      "id": "P15",
+      "type": "tf",
+      "concept": "DiD with first differences (Exercise 1)",
+      "stem": "With two periods, regressing the change in GPA of each school on the treatment indicator gives the same DiD estimate as the TWFE model.",
+      "options": [
+        {"text": "True", "correct": true, "feedback": "Correct. The slope on the treatment indicator is 25.315, identical to the TWFE estimate, and the intercept (10.886) is the trend of the comparison schools."},
+        {"text": "False", "correct": false, "feedback": "Not quite. Exercise 1 finds the same slope, 25.315: with two periods, differencing within each school does the work of the fixed effects."}
+      ],
+      "explanation": "Exercise 1: with two periods, the first-difference regression and TWFE give the same estimate, 25.315 GPA points."
+    },
+    {
+      "id": "P16",
+      "type": "multi",
+      "concept": "Variance estimators (Section 8)",
+      "stem": "Which statements describe the four variance estimators compared in Section 8? (Select all that apply.)",
+      "options": [
+        {"text": "CRV3 re-estimates the model leaving out one school at a time.", "correct": true, "feedback": "Correct. CRV3 is a jackknife version of CRV1."},
+        {"text": "iid assumes independent errors with a constant variance.", "correct": true, "feedback": "Correct. These are the strongest assumptions of the four, rarely justified in panel data."},
+        {"text": "HC1 allows the variance to differ across observations but treats the two observations of a school as independent.", "correct": true, "feedback": "Correct. HC1 is robust to heteroskedasticity, not to correlation within a school."},
+        {"text": "iid is the safest choice for panel data because it makes the fewest assumptions.", "correct": false, "feedback": "Not quite. iid makes the strongest assumptions: independent errors with constant variance."},
+        {"text": "CRV1 allows any correlation among the observations of the same school.", "correct": true, "feedback": "Correct. This is why CRV1 is the workhorse for panel data."}
+      ],
+      "explanation": "Section 8: iid assumes independence and constant variance; HC1 allows heteroskedasticity; CRV1 allows correlation within a school; CRV3 is the leave-one-school-out jackknife version of CRV1."
+    },
+    {
+      "id": "P17",
+      "type": "single",
+      "concept": "Clustered inference with few treated clusters (Section 8)",
+      "stem": "Why does the tutorial call CRV3 the safer default when only a few clusters are treated?",
+      "options": [
+        {"text": "CRV3 always produces smaller standard errors, which gives the test more power.", "correct": false, "feedback": "Not quite. Here CRV3 gives the largest standard error (0.637). It is safer because it is more cautious, not more powerful."},
+        {"text": "CRV1 tends to understate uncertainty when clusters are few or very influential.", "correct": true, "feedback": "Correct. CRV3 corrects this tendency by re-estimating the model without one school at a time."},
+        {"text": "CRV3 changes the point estimate to correct a bias that TWFE has with few clusters.", "correct": false, "feedback": "Not quite. The variance estimator never changes the point estimate, which is 25.315 under all four."},
+        {"text": "CRV1 ignores the correlation between the two observations of a school.", "correct": false, "feedback": "Not quite. CRV1 allows any correlation within a school; its problem is that it can understate uncertainty when few clusters are treated."}
+      ],
+      "explanation": "Section 8: with few treated clusters, CRV1 tends to understate uncertainty. CRV3, the jackknife version, is the safer default, and the wild cluster bootstrap is the standard remedy."
+    },
+    {
+      "id": "P18",
+      "type": "single",
+      "concept": "The smallest significant effect (Exercise 4)",
+      "stem": "With 35 school clusters, the 5 percent critical value of the t distribution with 34 degrees of freedom is 2.032. The CRV3 standard error of the DiD estimate is 0.637. What is the smallest DiD estimate that would still be significant at 5 percent under CRV3?",
+      "options": [
+        {"text": "About 1.3 GPA points", "correct": true, "feedback": "Correct. 2.032 × 0.637 ≈ 1.3: an estimate must exceed about 2.03 standard errors."},
+        {"text": "About 0.3 GPA points", "correct": false, "feedback": "Not quite. That divides the standard error by the critical value; the threshold is their product."},
+        {"text": "About 0.6 GPA points", "correct": false, "feedback": "Not quite. That is the standard error itself. A significant estimate must exceed about 2.03 standard errors."},
+        {"text": "About 1.2 GPA points", "correct": false, "feedback": "Not quite. That uses the CRV1 standard error of 0.585 (2.032 × 0.585 ≈ 1.2)."}
+      ],
+      "explanation": "Exercise 4: the smallest significant effect is the critical value times the standard error, 2.032 × 0.637 ≈ 1.3 GPA points under CRV3, against about 1.2 under CRV1."
+    },
+    {
+      "id": "P19",
+      "type": "tf",
+      "concept": "Inference choice and design (Sections 8 and 14.1)",
+      "stem": "With a much smaller effect and only 10 treated schools, the choice between CRV1 and CRV3 could decide whether the DiD estimate is significant.",
+      "options": [
+        {"text": "True", "correct": true, "feedback": "Correct. The four estimators agree here only because the effect is enormous relative to its standard error."},
+        {"text": "False", "correct": false, "feedback": "Not quite. Sections 8 and 14.1 note that with small effects and few treated clusters, the choice of standard error can decide the result."}
+      ],
+      "explanation": "Sections 8 and 14.1: the choice of variance estimator is irrelevant here because the signal is so strong. With small effects and 10 treated schools, it would matter."
+    },
+    {
+      "id": "P20",
+      "type": "single",
+      "concept": "Reading a regression table (Section 9.2)",
+      "stem": "A regression table reports the DiD coefficient as 25.315*** (0.585). What do the three stars and the number in parentheses show?",
+      "options": [
+        {"text": "The p-value is below 0.001, and 0.585 is the standard error.", "correct": true, "feedback": "Correct. In the etable() output, *** marks p &lt; 0.001 and the parentheses hold the standard error."},
+        {"text": "The p-value is below 0.05, and 0.585 is the standard error.", "correct": false, "feedback": "Not quite. One star marks p &lt; 0.05; three stars mark p &lt; 0.001."},
+        {"text": "The p-value is below 0.001, and 0.585 is the width of the 95 percent confidence interval.", "correct": false, "feedback": "Not quite. The number in parentheses is the standard error. The confidence interval is about four standard errors wide."},
+        {"text": "The estimate is three standard errors from zero, and 0.585 is the R².", "correct": false, "feedback": "Not quite. The stars count significance levels, not standard errors, and the R² is reported in its own row."}
+      ],
+      "explanation": "Section 9.2: the table prints * for p &lt; 0.05, ** for p &lt; 0.01, and *** for p &lt; 0.001, with standard errors in parentheses."
+    },
+    {
+      "id": "P21",
+      "type": "multi",
+      "concept": "Stepwise specifications in one table (Section 9.2)",
+      "stem": "The <code>etable()</code> output of the tutorial has two columns. Column (1): <code>txp</code> 25.315 (0.585). Column (2): <code>txp</code> 25.328 (0.605) and <code>female_share</code> −3.216 (8.700). Both columns report an R² of 0.995. Which statements are correct? (Select all that apply.)",
+      "options": [
+        {"text": "The estimate of column (2) is significantly larger than that of column (1).", "correct": false, "feedback": "Not quite. The two estimates differ by 0.013 points, far less than either standard error."},
+        {"text": "Column (2) adds <code>female_share</code> to the specification of column (1).", "correct": true, "feedback": "Correct. The stepwise call fits the model without and then with the covariate."},
+        {"text": "Column (2) reports a negative coefficient for <code>female_share</code> that is far from significant.", "correct": true, "feedback": "Correct. −3.216 with a standard error of 8.700 gives a t-statistic of about −0.37."},
+        {"text": "Adding <code>female_share</code> raises the standard error of the DiD estimate slightly.", "correct": true, "feedback": "Correct. It rises from 0.585 to 0.605."}
+      ],
+      "explanation": "Section 9.2: the stepwise table shows the same model without and with <code>female_share</code>. The DiD estimate barely moves, and the covariate is far from significant."
+    },
+    {
+      "id": "P22",
+      "type": "single",
+      "concept": "The reference period (Section 11.2)",
+      "stem": "Why does the event-study regression omit the indicator for \\( t = -1 \\)?",
+      "options": [
+        {"text": "The program had already started at \\( t = -1 \\), so that period is not a clean pre-period.", "correct": false, "feedback": "Not quite. The program starts at \\( t = 0 \\); \\( t = -1 \\) is the last period before it."},
+        {"text": "Including all event-time indicators would cause perfect collinearity.", "correct": true, "feedback": "Correct. One period must be left out, and its coefficient is normalized to zero."},
+        {"text": "No treated school is observed at \\( t = -1 \\), so its indicator would be empty.", "correct": false, "feedback": "Not quite. Each of the 10 treated schools is observed at every event time, including \\( t = -1 \\)."},
+        {"text": "The effect one period before the program is too small to estimate precisely.", "correct": false, "feedback": "Not quite. A period is omitted for identification, not because its effect is small."}
+      ],
+      "explanation": "Section 11.2: one event-time indicator must be left out to avoid perfect collinearity. The tutorial leaves out \\( t = -1 \\)."
+    },
+    {
+      "id": "P23",
+      "type": "single",
+      "concept": "Pre-treatment coefficients (Sections 11.2 and 11.3)",
+      "stem": "Before looking at the event-study estimates, what should the three pre-treatment coefficients (\\( t = -4, -3, -2 \\)) look like if parallel trends holds?",
+      "options": [
+        {"text": "Close to the 2×2 effect of about 25 points.", "correct": false, "feedback": "Not quite. Before the program there is no effect to find; large leads would signal diverging trends."},
+        {"text": "Negative and growing in size toward \\( t = -1 \\).", "correct": false, "feedback": "Not quite. A systematic pattern in the leads would signal that the groups were already diverging."},
+        {"text": "Close to zero and statistically insignificant.", "correct": true, "feedback": "Correct. Without the program, the gap between the groups should not move before treatment."},
+        {"text": "Exactly zero, because they are measured relative to \\( t = -1 \\).", "correct": false, "feedback": "Not quite. Only the reference period is zero by construction; the leads are estimated and vary by chance."}
+      ],
+      "explanation": "Section 11.2: pre-treatment coefficients near zero are consistent with parallel trends. Near-zero leads are necessary, but not sufficient."
+    },
+    {
+      "id": "P24",
+      "type": "single",
+      "concept": "Dynamic effects (Section 11.4)",
+      "stem": "Suppose an event study with one adoption date finds post-treatment coefficients of 2, 4, 6, and 8 points at \\( t = 0, 1, 2, 3 \\), with leads near zero. What pattern do these coefficients show?",
+      "options": [
+        {"text": "An effect that appears at once and then stays flat afterward.", "correct": false, "feedback": "Not quite. A flat effect would show similar coefficients in every post-treatment period."},
+        {"text": "An effect that fades out over time.", "correct": false, "feedback": "Not quite. A fading effect would show coefficients that shrink after the first period."},
+        {"text": "A violation of parallel trends before the program.", "correct": false, "feedback": "Not quite. The leads are near zero, and post-treatment coefficients describe the effect, not the pre-trends."},
+        {"text": "An effect that builds up over time after the program starts.", "correct": true, "feedback": "Correct. Each post-treatment period shows a larger effect than the one before."}
+      ],
+      "explanation": "Section 11.4: post-treatment coefficients trace out the dynamic effect. Rising lags mean a gradual build-up."
+    },
+    {
+      "id": "P25",
+      "type": "tf",
+      "concept": "Pre-trend tests (Section 13)",
+      "stem": "Insignificant pre-treatment coefficients prove that parallel trends holds.",
+      "options": [
+        {"text": "True", "correct": false, "feedback": "Not quite. The assumption concerns what the treated schools would have done after period 4 without the program, which no data can show. Pre-tests also have limited power."},
+        {"text": "False", "correct": true, "feedback": "Correct. Insignificant leads are consistent with parallel trends, but they cannot prove it."}
+      ],
+      "explanation": "Section 13: the leads of 0.34, −0.32, and 0.59 are consistent with parallel trends. The assumption concerns an unobserved counterfactual, so no pre-test can prove it."
+    },
+    {
+      "id": "P26",
+      "type": "single",
+      "concept": "A violation of parallel trends (Section 12)",
+      "stem": "In the 2×2 lab, the true effect stays at 25.31 points, and the treated schools are set to improve 5 points more than the comparison schools even without the program. What does the DiD estimate report?",
+      "options": [
+        {"text": "About 25.31 points, because DiD removes the trend.", "correct": false, "feedback": "Not quite. DiD removes only the trend shared by both groups. An extra trend of the treated schools stays in the estimate."},
+        {"text": "About 20.31 points, because the extra trend is subtracted.", "correct": false, "feedback": "Not quite. The comparison group cannot reveal a trend that only the treated schools have, so nothing subtracts it."},
+        {"text": "About 30.31 points, and a much larger standard error flags the problem.", "correct": false, "feedback": "Not quite. The slider moves group means, not noise, so the standard error stays at 0.585. Nothing in the output warns you."},
+        {"text": "About 30.31 points, a bias of +5 that the standard error does not reveal.", "correct": true, "feedback": "Correct. The violation passes one for one into the estimate, and the standard error stays at 0.585."}
+      ],
+      "explanation": "Section 12: DiD rises to 30.31, a bias of exactly +5, with an unchanged standard error. Parallel trends must be argued from the design."
+    },
+    {
+      "id": "P27",
+      "type": "single",
+      "concept": "Anticipation (Section 12)",
+      "stem": "In the event-study lab, schools respond to the program one period early, so GPA in the treated schools already rises at \\( t = -1 \\). Why does this bias the event-study coefficients?",
+      "options": [
+        {"text": "The program then has a larger true effect once it starts, which inflates the later coefficients.", "correct": false, "feedback": "Not quite. Anticipation changes the timing of the response, not the size of the true effect after the start."},
+        {"text": "The reference period already contains part of the effect, distorting every comparison with it.", "correct": true, "feedback": "Correct. Anticipation contaminates the period that every coefficient is compared with."},
+        {"text": "The comparison schools also start the program early, which removes the contrast between groups.", "correct": false, "feedback": "Not quite. Anticipation concerns the treated schools; the comparison schools never receive the program."},
+        {"text": "The leads stop being estimated, because the reference period \\( t = -1 \\) is dropped.", "correct": false, "feedback": "Not quite. The leads are still estimated; they are measured relative to a reference period that is no longer clean."}
+      ],
+      "explanation": "Section 12: anticipation contaminates the reference period \\( t = -1 \\). Because every coefficient is measured relative to it, the event study and the pooled DiD are biased."
+    },
+    {
+      "id": "P28",
+      "type": "tf",
+      "concept": "Staggered adoption (Key concepts, concept 5; Section 14.2)",
+      "stem": "Because all 10 treated schools start the program in the same period, the staggered-adoption bias of TWFE does not arise in this tutorial.",
+      "options": [
+        {"text": "True", "correct": true, "feedback": "Correct. The bias arises when units adopt at different times and effects vary; with a single adoption date, TWFE is fine."},
+        {"text": "False", "correct": false, "feedback": "Not quite. Key concepts, concept 5 notes that with a single adoption date, as here, TWFE is fine."}
+      ],
+      "explanation": "Key concepts, concept 5 and Section 14.2: TWFE can be badly biased with staggered adoption and heterogeneous effects, but not with one adoption date."
+    },
+    {
+      "id": "P29",
+      "type": "multi",
+      "concept": "Scores above 100 in the event-study data (Section 11.1)",
+      "stem": "GPA is nominally a 0–100 score, yet 27 of the 280 school-periods of the event-study file exceed 100. Which statements are correct? (Select all that apply.)",
+      "options": [
+        {"text": "They show an error in the estimation of the event study.", "correct": false, "feedback": "Not quite. They are an artifact of the simulated data, not an error in the analysis."},
+        {"text": "All of them belong to the 10 treated schools after the program starts.", "correct": true, "feedback": "Correct. They appear only once the treatment effect is added."},
+        {"text": "They change the event-study estimates substantially, because they lie outside the 0–100 scale.", "correct": false, "feedback": "Not quite. The tutorial notes that they do not affect any estimate."},
+        {"text": "The simulation adds the treatment effect without capping the score.", "correct": true, "feedback": "Correct. This is why some treated school-periods exceed 100."},
+        {"text": "They appear in comparison schools before the program.", "correct": false, "feedback": "Not quite. They belong only to treated schools after the program starts."}
+      ],
+      "explanation": "Section 11.1: the 27 values above 100 (maximum 107.68) belong to treated schools after treatment, because the simulation does not cap the score. They do not affect any estimate."
+    },
+    {
+      "id": "P30",
+      "type": "single",
+      "concept": "A placebo test (Exercise 3)",
+      "stem": "Using only the four pre-treatment periods, you pretend that the program started in period 3 and estimate a DiD with school and period fixed effects. What should you find if parallel trends holds before the program?",
+      "options": [
+        {"text": "An estimate close to zero that is not statistically significant.", "correct": true, "feedback": "Correct. No program was running, so a fake start date should find nothing. Exercise 3 finds 0.287 points (p = 0.485)."},
+        {"text": "An estimate close to the actual effect of about 25 points.", "correct": false, "feedback": "Not quite. The real program has not started in these periods, so there is no effect to find."},
+        {"text": "An estimate close to half of the actual effect, because half of the periods are treated.", "correct": false, "feedback": "Not quite. The fake treated periods contain no program at all."},
+        {"text": "An estimate close to the 10.88-point common trend, because the fake post periods pick up the trend.", "correct": false, "feedback": "Not quite. The school and period fixed effects remove the common trend, so a placebo with parallel trends should find nothing."}
+      ],
+      "explanation": "Exercise 3: the placebo estimate is 0.287 points (p = 0.485). Like the leads, a placebo test can raise a red flag, but passing it does not prove parallel trends."
+    }
+  ],
+  "exam": [
+    {
+      "id": "E01",
+      "type": "single",
+      "concept": "Naive before-after comparisons (Section 4)",
+      "stem": "Suppose a district launches a reading program in 15 of its 50 schools in 2023. Reading scores in those 15 schools rise by 9 points between 2022 and 2024, and the district also adopted new textbooks in all 50 schools in 2023. Why is the 9-point rise not a credible estimate of the effect of the program?",
+      "options": [
+        {"text": "It also contains the effect of the new textbooks, which every school received.", "correct": true, "feedback": "Correct. A before-after change credits the program with everything that changed, including a shock common to all schools."},
+        {"text": "The rise is measured in points rather than in percent, so it cannot be read as an effect.", "correct": false, "feedback": "Revisit what a before-after change attributes to the program (Section 4)."},
+        {"text": "Before-after changes are valid only when the program schools start at the same level as the other schools.", "correct": false, "feedback": "Revisit what a before-after change attributes to the program (Section 4)."},
+        {"text": "The 2024 scores should be compared with 2023, when the program started, rather than with 2022.", "correct": false, "feedback": "Revisit what a before-after change attributes to the program (Section 4)."}
+      ],
+      "explanation": "Section 4: the 9-point rise mixes the effect of the program with the textbook reform that reached all schools. A comparison group reveals that common change."
+    },
+    {
+      "id": "E02",
+      "type": "single",
+      "concept": "The comparison group and the common trend (Section 5)",
+      "stem": "Suppose average scores in treated schools rise from 50 to 58, while average scores in comparison schools fall from 55 to 52 over the same period. Which statement is correct?",
+      "options": [
+        {"text": "The DiD estimate is 5 points, because the comparison schools moved by 3 points.", "correct": false, "feedback": "Revisit how the double difference is computed from the four group means (Section 6)."},
+        {"text": "The DiD estimate is 8 points, because a falling comparison group carries no information.", "correct": false, "feedback": "Revisit how the double difference is computed from the four group means (Section 6)."},
+        {"text": "The DiD estimate is 6 points, the gap between the two groups in the last period.", "correct": false, "feedback": "Revisit how the double difference is computed from the four group means (Section 6)."},
+        {"text": "The DiD estimate is 11 points, larger than the before-after change of the treated schools.", "correct": true, "feedback": "Correct. (58 − 50) − (52 − 55) = 8 − (−3) = 11. A falling comparison group means the treated schools would have fallen too."}
+      ],
+      "explanation": "Section 6: DiD subtracts the change of the comparison group, whatever its sign: 8 − (−3) = 11 points. Here the effect is larger than the naive change."
+    },
+    {
+      "id": "E03",
+      "type": "single",
+      "concept": "The counterfactual (Section 5)",
+      "stem": "The treated schools of the tutorial average 60.17 GPA points before the program. The comparison schools rise from 71.22 to 82.10 over the same period. Under parallel trends, what is the counterfactual post-period GPA of the treated schools?",
+      "options": [
+        {"text": "71.05 GPA points", "correct": true, "feedback": "Correct. 60.17 + (82.10 − 71.22) = 60.17 + 10.88 = 71.05."},
+        {"text": "82.10 GPA points", "correct": false, "feedback": "Revisit how DiD constructs the counterfactual of the treated schools (Key concepts, concept 4; Section 5)."},
+        {"text": "49.29 GPA points", "correct": false, "feedback": "Revisit how DiD constructs the counterfactual of the treated schools (Key concepts, concept 4; Section 5)."},
+        {"text": "71.22 GPA points", "correct": false, "feedback": "Revisit how DiD constructs the counterfactual of the treated schools (Key concepts, concept 4; Section 5)."}
+      ],
+      "explanation": "Section 5: the counterfactual is the treated starting level plus the change of the comparison schools, 60.17 + 10.88 = 71.05 GPA points."
+    },
+    {
+      "id": "E04",
+      "type": "single",
+      "concept": "Manual 2×2 DiD (Section 6)",
+      "stem": "Suppose a clinic program is evaluated with these average waiting times, in minutes: treated clinics 41 before and 25 after the program; comparison clinics 46 before and 49 after. What is the DiD estimate of the effect on waiting time?",
+      "options": [
+        {"text": "−16 minutes", "correct": false, "feedback": "Revisit which two changes the double difference compares (Section 6)."},
+        {"text": "−24 minutes", "correct": false, "feedback": "Revisit which two changes the double difference compares (Section 6)."},
+        {"text": "−19 minutes", "correct": true, "feedback": "Correct. (25 − 41) − (49 − 46) = −16 − 3 = −19."},
+        {"text": "−13 minutes", "correct": false, "feedback": "Revisit which two changes the double difference compares (Section 6)."}
+      ],
+      "explanation": "Section 6: treated change −16, comparison change +3, so DiD = −16 − 3 = −19 minutes. Waiting times fell by 19 minutes more in the treated clinics than the trend implies."
+    },
+    {
+      "id": "E05",
+      "type": "single",
+      "concept": "Size of the naive bias (Sections 5 and 14.1)",
+      "stem": "In the tutorial, the naive before-after change of the treated schools is 36.20 GPA points, and the DiD estimate is 25.32 points. By about how much does the naive comparison overstate the effect, relative to the DiD estimate?",
+      "options": [
+        {"text": "About 30 percent", "correct": false, "feedback": "Revisit how the tutorial expresses the overstatement of the naive comparison (Section 5)."},
+        {"text": "About 70 percent", "correct": false, "feedback": "Revisit how the tutorial expresses the overstatement of the naive comparison (Section 5)."},
+        {"text": "About 43 percent", "correct": true, "feedback": "Correct. 36.20 / 25.32 ≈ 1.43, so the naive change is about 43 percent larger than the DiD estimate."},
+        {"text": "About 143 percent", "correct": false, "feedback": "Revisit how the tutorial expresses the overstatement of the naive comparison (Section 5)."}
+      ],
+      "explanation": "Sections 5 and 14.1: 36.20 / 25.32 ≈ 1.43, an overstatement of about 43 percent, because the naive change also contains the 10.88-point common trend."
+    },
+    {
+      "id": "E06",
+      "type": "tf",
+      "concept": "Parallel trends: levels and trends (Section 5.1)",
+      "stem": "Suppose that, before the program, GPA in the treated schools had been rising 1 point per period faster than in the comparison schools, and would have kept doing so without the program. A DiD estimate would count that faster growth as part of the effect of the program.",
+      "options": [
+        {"text": "True", "correct": true, "feedback": "Correct. DiD removes only the trend that both groups share. A faster trend of the treated schools stays in the estimate as bias."},
+        {"text": "False", "correct": false, "feedback": "Revisit what parallel trends requires of the changes in the two groups (Section 5.1)."}
+      ],
+      "explanation": "Section 5.1: DiD tolerates different levels but not different trends. A faster underlying trend of the treated group is attributed to the program."
+    },
+    {
+      "id": "E07",
+      "type": "single",
+      "concept": "The parallel trends assumption (Section 5.1)",
+      "stem": "In the assumption \\( E[Y_{i,1}(0) - Y_{i,0}(0) \\mid D=1] = E[Y_{i,1}(0) - Y_{i,0}(0) \\mid D=0] \\), what does \\( Y_{i,t}(0) \\) denote?",
+      "options": [
+        {"text": "The average GPA of the comparison schools in period t.", "correct": false, "feedback": "Revisit the notation of the parallel trends assumption (Section 5.1)."},
+        {"text": "The GPA that school i actually records in period t, with or without the program.", "correct": false, "feedback": "Revisit the notation of the parallel trends assumption (Section 5.1)."},
+        {"text": "The GPA of school i in the period before the program starts.", "correct": false, "feedback": "Revisit the notation of the parallel trends assumption (Section 5.1)."},
+        {"text": "The GPA that school i would have in period t without the program.", "correct": true, "feedback": "Correct. It is the untreated potential outcome, which is never observed for a treated school after the program starts."}
+      ],
+      "explanation": "Section 5.1: \\( Y_{i,t}(0) \\) is the potential outcome without treatment. Parallel trends says that its average change is the same in both groups."
+    },
+    {
+      "id": "E08",
+      "type": "multi",
+      "concept": "SUTVA (Section 5.2)",
+      "stem": "Suppose a job-training program runs in 8 of 30 towns, and a DiD compares employment in trained and untrained towns. Which situations would violate SUTVA? (Select all that apply.)",
+      "options": [
+        {"text": "Trained workers fill jobs in nearby untrained towns, which lowers employment there.", "correct": true, "feedback": "Correct. The program of one town then affects the outcome of another, which is interference."},
+        {"text": "Officials chose the trained towns because they expected the largest gains from the program there.", "correct": false, "feedback": "Revisit the two parts of SUTVA (Section 5.2; Key concepts, concept 8)."},
+        {"text": "Each trained town designs its own course, so the training differs widely across towns.", "correct": true, "feedback": "Correct. SUTVA requires a single version of the treatment."},
+        {"text": "A national recession lowers employment in all 30 towns during the program.", "correct": false, "feedback": "Revisit the two parts of SUTVA (Section 5.2; Key concepts, concept 8)."}
+      ],
+      "explanation": "Section 5.2 and Key concepts, concept 8: SUTVA rules out spillovers between units and requires one version of the treatment. Selection on expected gains concerns what the ATT represents, and common shocks are handled by the DiD design itself."
+    },
+    {
+      "id": "E09",
+      "type": "tf",
+      "concept": "The ATT (Key concepts, concept 3)",
+      "stem": "Because DiD estimates the ATT, it requires the program to have the same effect in every treated school.",
+      "options": [
+        {"text": "True", "correct": false, "feedback": "Revisit what the ATT averages over (Key concepts, concept 3)."},
+        {"text": "False", "correct": true, "feedback": "Correct. The ATT is an average over the treated schools, so it allows the effect to differ from school to school."}
+      ],
+      "explanation": "Key concepts, concept 3: the ATT is the mean effect for the treated units. Heterogeneous effects are allowed; the estimate averages them."
+    },
+    {
+      "id": "E10",
+      "type": "single",
+      "concept": "DiD as an OLS regression (Section 7.1)",
+      "stem": "In \\( Y_{it} = \\alpha + \\beta_1 \\text{Treat}_i + \\beta_2 \\text{Post}_t + \\beta_3 (\\text{Treat}_i \\times \\text{Post}_t) + \\varepsilon_{it} \\), what does \\( \\beta_1 \\) capture?",
+      "options": [
+        {"text": "The change in average GPA between the two periods that both groups share.", "correct": false, "feedback": "Revisit which coefficient each group mean adds up (Section 7.1)."},
+        {"text": "The average GPA of the comparison schools before the program.", "correct": false, "feedback": "Revisit which coefficient each group mean adds up (Section 7.1)."},
+        {"text": "The difference in average GPA between treated and comparison schools after the program.", "correct": false, "feedback": "Revisit which coefficient each group mean adds up (Section 7.1)."},
+        {"text": "The difference in average GPA between treated and comparison schools before the program.", "correct": true, "feedback": "Correct. With Post = 0, the two groups differ only by \\( \\beta_1 \\)."}
+      ],
+      "explanation": "Section 7.1: \\( \\beta_1 \\) is the baseline difference between the groups, −11.049 GPA points in the tutorial: the treated schools start about 11 points lower."
+    },
+    {
+      "id": "E11",
+      "type": "single",
+      "concept": "Coefficients and group means (Section 7.1)",
+      "stem": "Suppose the OLS DiD regression of another study reports \\( \\alpha = 50.0 \\), \\( \\beta_1 = -4.0 \\), \\( \\beta_2 = 6.0 \\), and \\( \\beta_3 = 2.0 \\). What is the average outcome of the treated group after the program?",
+      "options": [
+        {"text": "52.0", "correct": false, "feedback": "Revisit which coefficients add up to the mean of each group (Section 7.1)."},
+        {"text": "54.0", "correct": true, "feedback": "Correct. \\( \\alpha + \\beta_1 + \\beta_2 + \\beta_3 = 50.0 - 4.0 + 6.0 + 2.0 = 54.0 \\)."},
+        {"text": "58.0", "correct": false, "feedback": "Revisit which coefficients add up to the mean of each group (Section 7.1)."},
+        {"text": "48.0", "correct": false, "feedback": "Revisit which coefficients add up to the mean of each group (Section 7.1)."}
+      ],
+      "explanation": "Section 7.1: the treated group after the program has Treat = 1, Post = 1, and the interaction = 1, so its mean is the sum of all four coefficients, 54.0."
+    },
+    {
+      "id": "E12",
+      "type": "single",
+      "concept": "Two-way fixed effects (Section 7.2)",
+      "stem": "Why does the TWFE model with school and period fixed effects report a coefficient only for the interaction <code>txp</code>, and none for <code>treated</code> or <code>post</code>?",
+      "options": [
+        {"text": "Treated and post are statistically insignificant once the fixed effects enter, so the software drops them.", "correct": false, "feedback": "Revisit what the TWFE specification can and cannot estimate (Section 7.2)."},
+        {"text": "Treated is fixed within each school and post within each period, so the fixed effects absorb both.", "correct": true, "feedback": "Correct. Each indicator is perfectly collinear with one set of fixed effects."},
+        {"text": "The two indicators are left out to avoid the bad-control problem of time-varying covariates.", "correct": false, "feedback": "Revisit what the TWFE specification can and cannot estimate (Section 7.2)."},
+        {"text": "Clustering the standard errors removes the two indicators from the model.", "correct": false, "feedback": "Revisit what the TWFE specification can and cannot estimate (Section 7.2)."}
+      ],
+      "explanation": "Section 7.2: treated is collinear with the school fixed effects and post with the period fixed effects, so only <code>txp</code> remains to be estimated."
+    },
+    {
+      "id": "E13",
+      "type": "single",
+      "concept": "Clustered standard errors (Section 7.2)",
+      "stem": "Suppose an evaluation observes 30 schools in two periods, and the program is assigned to whole schools. At what level should the standard errors be clustered, and why?",
+      "options": [
+        {"text": "By school, because the observations of a school can be correlated.", "correct": true, "feedback": "Correct. Clustering by school allows for correlation within each school."},
+        {"text": "By period, because the program starts in the second period.", "correct": false, "feedback": "Revisit the choice of standard errors for the TWFE model (Section 7.2)."},
+        {"text": "By observation, because each school-period is a separate data point.", "correct": false, "feedback": "Revisit the choice of standard errors for the TWFE model (Section 7.2)."},
+        {"text": "Not at all, because the fixed effects remove every correlation within schools.", "correct": false, "feedback": "Revisit the choice of standard errors for the TWFE model (Section 7.2)."}
+      ],
+      "explanation": "Section 7.2: when treatment varies at the school level and observations of the same school are correlated, cluster-robust standard errors by school (CRV1) are the appropriate choice."
+    },
+    {
+      "id": "E14",
+      "type": "multi",
+      "concept": "Bad controls (Section 7.3)",
+      "stem": "Suppose you add one covariate to the TWFE model of a tutoring evaluation. Which of these would be bad controls in the sense of Section 7.3? (Select all that apply.)",
+      "options": [
+        {"text": "The share of students who attend school regularly, measured after the program starts, if tutoring raises attendance.", "correct": true, "feedback": "Correct. The program changes this covariate, so controlling for it absorbs part of the effect."},
+        {"text": "The share of female students, measured before the program starts, even if tutoring later attracts more female students.", "correct": false, "feedback": "Revisit the caution about covariates in a DiD model (Section 7.3)."},
+        {"text": "The age of the school building, which stays the same in both periods but differs a lot across schools.", "correct": false, "feedback": "Revisit the caution about covariates in a DiD model (Section 7.3)."},
+        {"text": "The weekly hours of homework in the post period, if tutoring changes study habits.", "correct": true, "feedback": "Correct. A covariate that responds to the program is a bad control."},
+        {"text": "A region-wide unemployment rate that is the same for every school in a period.", "correct": false, "feedback": "Revisit the caution about covariates in a DiD model (Section 7.3)."}
+      ],
+      "explanation": "Section 7.3: a covariate that the program itself can change is a bad control; measure covariates before treatment or leave them out. Variables fixed within a school or common to all schools in a period are absorbed by the fixed effects."
+    },
+    {
+      "id": "E15",
+      "type": "tf",
+      "concept": "Stability across specifications (Sections 7.5 and 10)",
+      "stem": "The DiD estimates of 25.315, 25.315, and 25.328 across the three specifications show that the parallel trends assumption holds.",
+      "options": [
+        {"text": "True", "correct": false, "feedback": "Revisit what the stability of the estimate does and does not establish (Sections 7.5 and 10)."},
+        {"text": "False", "correct": true, "feedback": "Correct. Stability across specifications shows robustness to the specification, not the validity of parallel trends, which concerns an unobserved counterfactual."}
+      ],
+      "explanation": "Sections 7.5 and 10: the three estimates agree to within 0.013 points, which shows robustness to the specification. All three rest on the same parallel trends assumption."
+    },
+    {
+      "id": "E16",
+      "type": "multi",
+      "concept": "Variance estimators (Section 8)",
+      "stem": "The tutorial estimates the same TWFE model four times, and the standard errors of the DiD estimate are 0.607 (iid), 0.585 (HC1), 0.585 (CRV1), and 0.637 (CRV3). Which statements are correct? (Select all that apply.)",
+      "options": [
+        {"text": "A 95 percent confidence interval under CRV3 is about twice as wide as under CRV1.", "correct": false, "feedback": "Revisit the comparison of the four standard errors (Section 8)."},
+        {"text": "The t-statistic of the DiD estimate is smallest under CRV3.", "correct": true, "feedback": "Correct. The estimate is the same in all four runs, so the largest standard error gives the smallest t-statistic (39.72)."},
+        {"text": "The DiD estimate is significant at the 5 percent level under all four estimators.", "correct": true, "feedback": "Correct. Every t-statistic is far above the critical value of about 2.03."},
+        {"text": "HC1 and CRV1 give nearly the same standard error here.", "correct": true, "feedback": "Correct. Both are about 0.585."}
+      ],
+      "explanation": "Section 8: the point estimate is 25.315 in all four runs. CRV3 gives the largest standard error (0.637) and so the smallest t-statistic (39.72); every estimator leaves the effect highly significant."
+    },
+    {
+      "id": "E17",
+      "type": "single",
+      "concept": "Reliability of clustered inference (Section 8)",
+      "stem": "The tutorial has 35 schools, 10 of them treated, and 70 observations. Which number matters most for how reliable CRV1 standard errors are?",
+      "options": [
+        {"text": "The 35 schools in total", "correct": false, "feedback": "Revisit which count the tutorial singles out for clustered inference (Section 8)."},
+        {"text": "The 70 observations", "correct": false, "feedback": "Revisit which count the tutorial singles out for clustered inference (Section 8)."},
+        {"text": "The 10 treated schools", "correct": true, "feedback": "Correct. With few treated clusters, CRV1 tends to understate uncertainty even when the total number of clusters looks comfortable."},
+        {"text": "The 2 periods per school", "correct": false, "feedback": "Revisit which count the tutorial singles out for clustered inference (Section 8)."}
+      ],
+      "explanation": "Section 8: what matters most is not the total of 35 clusters but the 10 treated clusters. With few treated clusters, CRV3 or the wild cluster bootstrap is safer."
+    },
+    {
+      "id": "E18",
+      "type": "single",
+      "concept": "Significance under CRV1 and CRV3 (Section 8)",
+      "stem": "Suppose a DiD estimate is 2.4 points, with a CRV1 standard error of 1.0 and a CRV3 standard error of 1.3. The 5 percent critical value is 2.05. Which conclusion follows?",
+      "options": [
+        {"text": "Significant at 5 percent with both estimators.", "correct": false, "feedback": "Revisit how a t-statistic is compared with the critical value (Section 8)."},
+        {"text": "Significant at 5 percent with CRV1, but not with CRV3.", "correct": true, "feedback": "Correct. The t-statistics are 2.4 / 1.0 = 2.4 with CRV1 and 2.4 / 1.3 ≈ 1.85 with CRV3."},
+        {"text": "Significant at 5 percent with CRV3, but not with CRV1.", "correct": false, "feedback": "Revisit how a t-statistic is compared with the critical value (Section 8)."},
+        {"text": "Significant at 5 percent with neither estimator.", "correct": false, "feedback": "Revisit how a t-statistic is compared with the critical value (Section 8)."}
+      ],
+      "explanation": "Section 8: t = estimate / standard error. With CRV1, 2.4 > 2.05; with CRV3, 1.85 &lt; 2.05. For small effects, the choice of variance estimator can decide the result."
+    },
+    {
+      "id": "E19",
+      "type": "tf",
+      "concept": "Reading the event-study plot (Section 11.4)",
+      "stem": "In the event-study plot of the tutorial, each capped bar is a pointwise 95 percent confidence interval for one coefficient, not a band that covers all coefficients at once.",
+      "options": [
+        {"text": "True", "correct": true, "feedback": "Correct. Each bar is the interval for one coefficient on its own, not a simultaneous band."},
+        {"text": "False", "correct": false, "feedback": "Revisit how the event-study plot draws its confidence intervals (Section 11.4)."}
+      ],
+      "explanation": "Section 11.4: each capped bar shows the pointwise 95 percent confidence interval of one estimated coefficient, not a continuous or simultaneous band. The reference period has no interval."
+    },
+    {
+      "id": "E20",
+      "type": "single",
+      "concept": "Reading a regression table (Section 9.2)",
+      "stem": "In the <code>etable()</code> output of the tutorial, the rows labeled id and time show an x under each model. What do these rows report?",
+      "options": [
+        {"text": "Which variables are statistically significant.", "correct": false, "feedback": "Revisit what the rows below the coefficients report (Section 9.2)."},
+        {"text": "Which observations each model uses.", "correct": false, "feedback": "Revisit what the rows below the coefficients report (Section 9.2)."},
+        {"text": "Which fixed effects each model includes.", "correct": true, "feedback": "Correct. The x marks show that both models include school (id) and period (time) fixed effects."},
+        {"text": "Which variables define the clusters of the standard errors.", "correct": false, "feedback": "Revisit what the rows below the coefficients report (Section 9.2)."}
+      ],
+      "explanation": "Section 9.2: the table indicates which fixed effects each model includes and reports fit statistics below the coefficients."
+    },
+    {
+      "id": "E21",
+      "type": "multi",
+      "concept": "Comparing specifications in one table (Section 9.4)",
+      "stem": "The table of Section 9.4 has three columns. Column (1), OLS with HC1: Treatment × Post 25.315 (0.615), R² 0.989. Column (2), TWFE with CRV1: Treatment × Post 25.315 (0.585), R² 0.995. Column (3), TWFE with CRV1 and the covariate: Treatment × Post 25.328 (0.605), Female Share −3.216 (8.700), R² 0.995. Which statements are correct? (Select all that apply.)",
+      "options": [
+        {"text": "Columns (1) and (2) report the same estimate only by coincidence of rounding.", "correct": false, "feedback": "Revisit why the OLS and TWFE estimates agree in a balanced 2×2 panel (Section 7.2)."},
+        {"text": "Column (3) adds a covariate and moves the DiD estimate by less than 0.02 points.", "correct": true, "feedback": "Correct. The estimate moves from 25.315 to 25.328."},
+        {"text": "The standard error of the DiD estimate is largest in column (1).", "correct": true, "feedback": "Correct. 0.615 is larger than 0.585 and 0.605."},
+        {"text": "The higher R² of the two fixed-effects columns shows that their DiD estimate is the more credible one.", "correct": false, "feedback": "Revisit what the fit of a model does and does not show about a DiD design (Sections 7.5 and 14.2)."},
+        {"text": "The R² is higher in the two fixed-effects columns than in column (1).", "correct": true, "feedback": "Correct. It rises from 0.989 to 0.995."}
+      ],
+      "explanation": "Section 9.4: the DiD estimate is about 25.3 in every column. The fixed-effects models raise the R² and change the standard error, and the covariate is far from significant."
+    },
+    {
+      "id": "E22",
+      "type": "single",
+      "concept": "Reading event-study coefficients (Section 11.2)",
+      "stem": "The event-study coefficient at \\( t = 0 \\) is 25.03. What is it measured relative to?",
+      "options": [
+        {"text": "The gap between treated and comparison schools at \\( t = -1 \\).", "correct": true, "feedback": "Correct. Each coefficient is the gap at its event time minus the gap at the reference period \\( t = -1 \\)."},
+        {"text": "The average GPA of the treated schools at \\( t = -1 \\).", "correct": false, "feedback": "Revisit what each event-study coefficient compares (Section 11.2)."},
+        {"text": "The average of the gaps over all four pre-treatment periods.", "correct": false, "feedback": "Revisit what each event-study coefficient compares (Section 11.2)."},
+        {"text": "A GPA of zero.", "correct": false, "feedback": "Revisit what each event-study coefficient compares (Section 11.2)."}
+      ],
+      "explanation": "Section 11.2: each \\( \\theta_j \\) measures the gap between treated and comparison schools at event time j, relative to the same gap at \\( t = -1 \\)."
+    },
+    {
+      "id": "E23",
+      "type": "single",
+      "concept": "Pre-treatment coefficients (Section 11.2)",
+      "stem": "Suppose an event study reports pre-treatment coefficients of −3.8, −2.9, and −2.1 at \\( t = -4, -3, -2 \\), all statistically significant. What do they suggest?",
+      "options": [
+        {"text": "The program had a negative effect on the treated schools before it started.", "correct": false, "feedback": "Revisit what pre-treatment coefficients are meant to detect (Section 11.2)."},
+        {"text": "Nothing, because pre-treatment coefficients play no role when the design is assessed.", "correct": false, "feedback": "Revisit what pre-treatment coefficients are meant to detect (Section 11.2)."},
+        {"text": "Parallel trends holds, because the coefficients are small compared with the post-treatment effect of about 25 points.", "correct": false, "feedback": "Revisit what pre-treatment coefficients are meant to detect (Section 11.2)."},
+        {"text": "The treated schools were already gaining on the comparison schools, which casts doubt on parallel trends.", "correct": true, "feedback": "Correct. The gap moves steadily toward its value at \\( t = -1 \\), so the groups were diverging before treatment."}
+      ],
+      "explanation": "Section 11.2: significant pre-treatment coefficients indicate that the treated group was already diverging before the program, a red flag for the DiD design."
+    },
+    {
+      "id": "E24",
+      "type": "single",
+      "concept": "Dynamic effects (Section 11.4)",
+      "stem": "Suppose an event study with one adoption date reports leads near zero and post-treatment coefficients of 0.3, 0.5, 8.1, and 8.4 points at \\( t = 0, 1, 2, 3 \\), where only the last two are statistically significant. Which description fits them?",
+      "options": [
+        {"text": "The effect builds up steadily from the first treated period on.", "correct": false, "feedback": "Revisit how the coefficients compare across the four post-treatment periods (Section 11.4)."},
+        {"text": "The effect appears at once and then fades out.", "correct": false, "feedback": "Revisit how the coefficients compare across the four post-treatment periods (Section 11.4)."},
+        {"text": "The effect appears in the first treated period and stays roughly flat.", "correct": false, "feedback": "Revisit how the coefficients compare across the four post-treatment periods (Section 11.4)."},
+        {"text": "The effect appears only after a delay of about two treated periods.", "correct": true, "feedback": "Correct. The first two coefficients are near zero, and the effect appears at \\( t = 2 \\)."}
+      ],
+      "explanation": "Section 11.4: post-treatment coefficients trace the timing of the effect. Here the first two lags are near zero, so the effect appears with a delay of about two periods, unlike the immediate effect of the tutorial."
+    },
+    {
+      "id": "E25",
+      "type": "tf",
+      "concept": "Pre-trend tests (Sections 11.4 and 12)",
+      "stem": "Suppose three pre-treatment coefficients are −0.6, −0.4, and −0.2 at \\( t = -4, -3, -2 \\), and none of them is statistically significant. If the same trend continues after the program, the DiD estimate from these data is biased upward.",
+      "options": [
+        {"text": "True", "correct": true, "feedback": "Correct. A steady pre-trend can stay inside the confidence intervals and, if it continues, pass into the estimate as an upward bias."},
+        {"text": "False", "correct": false, "feedback": "Revisit what a pre-trend test that passes does and does not show (Sections 11.4 and 12)."}
+      ],
+      "explanation": "Sections 11.4 and 12: the treated schools gain about 0.2 points per period on the comparison schools before the program. If that continues, DiD attributes the extra gain to the program; in the lab, a slope of +0.2 leaves every lead insignificant but biases the pooled DiD by +0.70."
+    },
+    {
+      "id": "E26",
+      "type": "single",
+      "concept": "Trends and the DiD estimate (Section 12)",
+      "stem": "Suppose a program raises the outcome of the treated towns by 10 points, but without it the treated towns would have grown 3 points less than the comparison towns. About what will the DiD estimate report?",
+      "options": [
+        {"text": "About 10 points, because the comparison group removes every trend.", "correct": false, "feedback": "Revisit what DiD assumes about the trends of the two groups (Sections 5.1 and 12)."},
+        {"text": "About 7 points, because the slower trend of the treated towns offsets part of the effect.", "correct": true, "feedback": "Correct. The violation of parallel trends passes one for one into the estimate: 10 − 3 = 7."},
+        {"text": "About 13 points, because the slower trend of the treated towns is added to the effect.", "correct": false, "feedback": "Revisit what DiD assumes about the trends of the two groups (Sections 5.1 and 12)."},
+        {"text": "About −3 points, because only the gap in trends is measured.", "correct": false, "feedback": "Revisit what DiD assumes about the trends of the two groups (Sections 5.1 and 12)."}
+      ],
+      "explanation": "Section 12: a violation of parallel trends passes one for one into the estimate. The treated towns would have fallen 3 points behind, so DiD reports about 10 − 3 = 7 points and understates the effect."
+    },
+    {
+      "id": "E27",
+      "type": "single",
+      "concept": "Anticipation (Section 12)",
+      "stem": "Suppose treated schools respond one period early, which raises their GPA by 2 points at \\( t = -1 \\), and from \\( t = 0 \\) on the program has its full effect. The event study uses \\( t = -1 \\) as the reference period. How does this change the estimated coefficients?",
+      "options": [
+        {"text": "Every coefficient, leads included, rises by about 2 points.", "correct": false, "feedback": "Revisit how the event-study coefficients are normalized (Sections 11.2 and 12)."},
+        {"text": "Only the post-treatment coefficients fall by about 2 points.", "correct": false, "feedback": "Revisit how the event-study coefficients are normalized (Sections 11.2 and 12)."},
+        {"text": "Every coefficient, leads included, falls by about 2 points.", "correct": true, "feedback": "Correct. All coefficients are measured relative to a reference period that is 2 points too high."},
+        {"text": "Only the pre-treatment coefficients fall by about 2 points.", "correct": false, "feedback": "Revisit how the event-study coefficients are normalized (Sections 11.2 and 12)."}
+      ],
+      "explanation": "Section 12: anticipation contaminates the reference period, so every coefficient shifts down by the anticipation effect; in the lab, +5 of anticipation lowers every coefficient by 5."
+    },
+    {
+      "id": "E28",
+      "type": "tf",
+      "concept": "Staggered adoption (Section 14.2)",
+      "stem": "With staggered adoption, the standard TWFE estimator uses only never-treated schools as controls for each adoption cohort.",
+      "options": [
+        {"text": "True", "correct": false, "feedback": "Revisit the caveat on staggered treatment timing (Section 14.2)."},
+        {"text": "False", "correct": true, "feedback": "Correct. Already-treated units end up serving as controls for later-treated ones, which can badly bias TWFE when effects vary."}
+      ],
+      "explanation": "Section 14.2: with staggered adoption, TWFE also uses already-treated units as controls for later-treated ones; with heterogeneous effects this can badly bias the estimate. Modern estimators address this."
+    },
+    {
+      "id": "E29",
+      "type": "multi",
+      "concept": "Moving to real data (Section 14.2)",
+      "stem": "Suppose you apply this design to real district data in which 6 of 40 schools adopt tutoring. Which cautions from Section 14.2 apply? (Select all that apply.)",
+      "options": [
+        {"text": "Expect an R² close to 0.995, as in the tutorial.", "correct": false, "feedback": "Revisit how real education data differ from the simulated data (Section 14.2)."},
+        {"text": "Prefer CRV3 or the wild cluster bootstrap to CRV1 for inference.", "correct": true, "feedback": "Correct. With few treated clusters, CRV1 becomes fragile."},
+        {"text": "Expect a treatment effect much smaller than 25 GPA points.", "correct": true, "feedback": "Correct. Real programs typically produce single-digit effects."},
+        {"text": "Expect pre-treatment coefficients of exactly zero, as the design requires.", "correct": false, "feedback": "Revisit what the caveats say about pre-treatment coefficients in real data (Section 14.2)."}
+      ],
+      "explanation": "Section 14.2: real data are noisier, effects are smaller, pre-treatment coefficients are rarely exactly zero, and few treated clusters call for CRV3 or the wild cluster bootstrap."
+    },
+    {
+      "id": "E30",
+      "type": "single",
+      "concept": "Pooled and dynamic effects (Sections 11 and 12)",
+      "stem": "Suppose a program starts in the same period for every treated school. The event study gives leads near zero and post-treatment coefficients of 30, 32, 34, and 36 points at \\( t = 0, 1, 2, 3 \\). About what will a pooled 2×2 DiD over the same four post-treatment periods report?",
+      "options": [
+        {"text": "About 33 points", "correct": true, "feedback": "Correct. With one adoption date, the pooled DiD averages the dynamic effects: (30 + 32 + 34 + 36) / 4 = 33."},
+        {"text": "About 30 points", "correct": false, "feedback": "Revisit how a pooled estimate combines the post-treatment periods (Section 12)."},
+        {"text": "About 36 points", "correct": false, "feedback": "Revisit how a pooled estimate combines the post-treatment periods (Section 12)."},
+        {"text": "About 132 points", "correct": false, "feedback": "Revisit how a pooled estimate combines the post-treatment periods (Section 12)."}
+      ],
+      "explanation": "Section 12: with a single adoption date, a pooled DiD averages the dynamic effects reasonably; in the lab, growing effects averaging 28.00 give a pooled DiD of 27.90."
+    }
+  ]
+}
