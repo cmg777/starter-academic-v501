@@ -273,7 +273,7 @@ NEW = [
                "every comparison across workers and keep only the 73 "
                "switchers, so they estimate the premium from a thin 6.1% slice "
                "of the union variance. The cross-sectional standard errors are "
-               "2.6 to 3.5 times smaller, but they buy precision with bias if "
+               "2.3 to 3.5 times smaller, but they buy precision with bias if "
                "selection is real."),
     dict(id="N19", after=30, tier="opt", minutes=2,
          slide={"slide_type": "marketplace/two-by-two-grid-v2",

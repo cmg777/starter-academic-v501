@@ -112,7 +112,7 @@ Screenshots reviewed:
 
 ## Contradictions with the tutorial prose
 
-- **index.md line 835 (Section 15):** the prose says the cross-sectional standard errors are "2.6 to 3.5 times smaller". This holds against FE and FDFE, but not against CRE: 0.0703 / 0.0311 = 2.26. The bank does not quote the range.
+- **index.md line 835 (Section 15):** the prose says the cross-sectional standard errors are "2.6 to 3.5 times smaller". This holds against FE and FDFE, but not against CRE: 0.0703 / 0.0311 = 2.26. The bank does not quote the range. **Fixed later on 2026-12-07:** the range now reads "2.3 to 3.5 times smaller" (0.0703 / 0.0311 = 2.26 to 0.0812 / 0.0231 = 3.52) in `index.md`, `notebook.ipynb`, `references/tutorial.qmd` (zip rebuilt) and the AhaSlides sources, and in the presenter note of the live AhaSlides slide 161235772.
 
 ## Next steps
 

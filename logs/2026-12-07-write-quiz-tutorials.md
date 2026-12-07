@@ -128,3 +128,7 @@ The user asked that every generated quiz include the audio player and its sound 
 - The player was already part of the shared engine. It is now also enforced: `build_quiz.py` has a `check_focus_player` guard and refuses to write a page whose player is missing, lacks one of the eight sounds, or has other defaults (Glass bells, pulse Off).
 - `SKILL.md` (v3.2) has a "Focus sounds player (always included)" section: no audio files, the reader choices, the guard, and how to change the sounds and rebuild every published quiz.
 - **Checks:** the real template passes the guard, and broken copies fail it with clear messages. The rebuilt python_sc101 page is byte-identical to the published one.
+
+## Follow-up: python_panel_intro prose fix (same day)
+
+The panel_intro quiz fact-check found that Section 15 said the cross-sectional standard errors are "2.6 to 3.5 times smaller" than the within ones. The table gives 2.26 (CRE 0.0703 against Between 0.0311) to 3.52 (FE 0.0812 against POLS 0.0231), so the text now reads "2.3 to 3.5 times smaller" in `index.md`, `notebook.ipynb`, `references/tutorial.qmd` (with `python_panel_intro.zip` rebuilt by `build_bundle.sh`) and the AhaSlides sources. The presenter note of the live AhaSlides slide 161235772 was updated the same way.

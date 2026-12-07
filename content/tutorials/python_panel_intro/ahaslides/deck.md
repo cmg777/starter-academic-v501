@@ -659,7 +659,7 @@ Scale 1 (Not at all) to 5 (Completely):
 
 **Settings:** `{"metadata": {"autoFillParticipantName": true}}`
 
-**Notes:** Spin and ask. A good answer: the within estimators throw away every comparison across workers and keep only the 73 switchers, so they estimate the premium from a thin 6.1% slice of the union variance. The cross-sectional standard errors are 2.6 to 3.5 times smaller, but they buy precision with bias if selection is real.
+**Notes:** Spin and ask. A good answer: the within estimators throw away every comparison across workers and keep only the 73 switchers, so they estimate the premium from a thin 6.1% slice of the union variance. The cross-sectional standard errors are 2.3 to 3.5 times smaller, but they buy precision with bias if selection is real.
 
 ---
 
