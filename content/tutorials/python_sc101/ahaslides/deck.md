@@ -5,7 +5,7 @@
 | **Presentation** | Introduction to the Synthetic Control Method in Python with mlsynth |
 | **Subtitle** | Did Proposition 99 reduce cigarette sales in California? |
 | **Author** | Carlos Mendez, Nagoya University (GSID) |
-| **Source deck** | `../slides/slides.qmd` (Quarto reveal.js, 36 printed pages) |
+| **Source deck** | `../slides/slides.qmd` (Quarto reveal.js, 37 printed pages) |
 | **Post** | https://carlos-mendez.org/tutorials/python_sc101/ |
 | **Language** | English only |
 | **Presentation ID** | 10267450 |
@@ -24,12 +24,12 @@ here against `slides.qmd`.
 |---|---|
 | Title slide | 1 |
 | Dividers (three acts, the misconceptions, and the closing sentence) | 5 |
-| Content slides (images of the Quarto slides) | 25 |
+| Content slides (images of the Quarto slides) | 26 |
 | "Before you look" cue slides (images) | 5 |
 | Interactive slides (new, native quizzes) | 5 |
-| **Total** | **41** |
+| **Total** | **42** |
 
-The content slides are images. All 36 pages of the Quarto deck are
+The content slides are images. All 37 pages of the Quarto deck are
 rendered to one PDF and imported through the editor, so the typography,
 tables, equations, code, takeaway boxes, and divider colors survive exactly.
 AhaSlides supplies only the audience layer. The procedure is in
@@ -44,7 +44,7 @@ Keep this file open on a second screen while presenting.
 
 - **Speaker notes:** every note of `slides.qmd`, copied verbatim with its paragraphs, which `build_deck_json.py` checks.
 - **Interactive slides:** the five quizzes with question, options, and correct letter, created through the MCP from `payload.json`.
-- **Running order:** the 41 positions of the final deck, which `build_payload.py` turns into one insert call per quiz.
+- **Running order:** the 42 positions of the final deck, which `build_payload.py` turns into one insert call per quiz.
 
 ## Free-plan note
 
@@ -65,10 +65,10 @@ are separately premium and are not used. The correct letters are spread
 | Quiz | Final position | After image page | Cue slide | Correct answer |
 |---|---|---|---|---|
 | Q1 | 5 | 4 | Before you look: did California move with the average state before 1989? | C. Far larger: California falls well below the average |
-| Q2 | 14 | 12 | Before you look: how large is the share of Utah in the recipe? | B. About one third: the other four shares differ widely |
-| Q3 | 17 | 14 | Before you look: will mlsynth and Stata agree on the predictor weights? | A. Very different predictor weights, yet the same donor weights |
-| Q4 | 24 | 20 | Before you look: which states rank just below California? | C. Well-fitted states, such as Georgia and Virginia |
-| Q5 | 30 | 25 | Before you look: drop Utah and refit; which state takes over? | A. New Mexico takes over, the fit worsens, and the ATT stays near the baseline |
+| Q2 | 15 | 13 | Before you look: how large is the share of Utah in the recipe? | B. About one third: the other four shares differ widely |
+| Q3 | 18 | 15 | Before you look: will mlsynth and Stata agree on the predictor weights? | A. Very different predictor weights, yet the same donor weights |
+| Q4 | 25 | 21 | Before you look: which states rank just below California? | C. Well-fitted states, such as Georgia and Virginia |
+| Q5 | 31 | 26 | Before you look: drop Utah and refit; which state takes over? | A. New Mexico takes over, the fit worsens, and the ATT stays near the baseline |
 
 Each quiz answers the cue slide right before it and repeats the A, B, and C
 options of that cue verbatim. Show the cue image, then advance to the quiz to
@@ -82,7 +82,7 @@ open voting. The next image is the reveal, and its notes begin with the words
 
 - **Title:** Introduction to the Synthetic Control Method in Python with mlsynth
 - **Subtitle:** Did Proposition 99 reduce cigarette sales in California?
-- **Image page:** 1 of 36
+- **Image page:** 1 of 37
 
 **Notes:** This deck introduces the synthetic control method and the Python library mlsynth. Our case is Proposition 99, the tobacco control program that California began in 1989. The three numbers on this slide preview the results. The ATT is −18.98 packs per capita per year, and California ranks 1 of 39 in the placebo test. Five of the 38 donor states form the recipe. By the end of the talk, we will read each number correctly and know what it does not mean.
 
@@ -91,7 +91,7 @@ open voting. The next image is the reveal, and its notes begin with the words
 ## 2. Divider
 
 - **Title:** The Tension
-- **Image page:** 2 of 36
+- **Image page:** 2 of 37
 - **Background:** `#d97757`
 
 **Notes:** Act I sets up the puzzle that the method must solve. Cigarette sales were already falling across the country when California launched its program in 1989. We first show why the obvious comparisons fail, and then we lay out the plan of the talk.
@@ -101,7 +101,7 @@ open voting. The next image is the reveal, and its notes begin with the words
 ## 3. Content
 
 - **Title:** Cigarette sales fell everywhere, so did Proposition 99 change anything?
-- **Image page:** 3 of 36
+- **Image page:** 3 of 37
 
 **Notes:** Proposition 99 raised the state cigarette tax by 25 cents per pack and funded anti-smoking education. Sales in California then fell steeply, from an average of 116.21 packs per capita over 1970–1988 to 60.35 over 1989–2000. Over the same two periods, however, the average of the 38 donor states fell by 28.51 packs. Part of the drop in California would therefore have happened anyway. Our question is counterfactual: how much lower were sales in California because of the program?
 
@@ -110,7 +110,7 @@ open voting. The next image is the reveal, and its notes begin with the words
 ## 4. Cue slide (Before you look)
 
 - **Title:** Before you look: did California move with the average state before 1989?
-- **Image page:** 4 of 36
+- **Image page:** 4 of 37
 - **Background:** `#1a3a8a`
 
 **Notes:** Ask the room to commit before the figure appears. Give the room 20 seconds, and then take the vote. Answer on the next slide: C. California sat 23.72 packs below the donor average in 1988, after starting 2.92 packs above it in 1970. A comparison with the average would therefore credit Proposition 99 with a relative decline that began long before 1989. (AhaSlides interactive follows.)
@@ -135,7 +135,7 @@ open voting. The next image is the reveal, and its notes begin with the words
 ## 6. Content
 
 - **Title:** The average state is a poor twin: California was already falling faster
-- **Image page:** 5 of 36
+- **Image page:** 5 of 37
 
 **Notes:** The answer to the vote: C. The two series were close in 1970, at 123.0 against 120.08 packs. By 1988, California sold 90.1 packs against 113.82 for the average, a gap of −23.72 packs. The simple average gives every donor the same voice, and 25 of the 38 donors sold more than California over 1970–1988. The naive difference-in-differences estimate of −27.35 packs therefore rests on parallel paths that these years contradict.
 
@@ -144,7 +144,7 @@ open voting. The next image is the reveal, and its notes begin with the words
 ## 7. Content
 
 - **Title:** The plan: build a synthetic California in mlsynth, then try to break it
-- **Image page:** 6 of 36
+- **Image page:** 6 of 37
 
 **Notes:** This is a teaching deck, so we signpost the route. Act II builds synthetic California and reads its weights, its fit, and its gap. Act III tries to break the result with placebo tests, leave-one-out refits, and other estimators. Five cue slides on a blue background ask the room to predict before each reveal, and on AhaSlides each cue is followed by a live quiz.
 
@@ -153,7 +153,7 @@ open voting. The next image is the reveal, and its notes begin with the words
 ## 8. Divider
 
 - **Title:** The Investigation
-- **Image page:** 7 of 36
+- **Image page:** 7 of 37
 - **Background:** `#6a9bcc`
 
 **Notes:** Act II builds the synthetic control one step at a time. We start with the data and the estimand, state the weight problem, and write the configuration that mlsynth needs. The act ends with the main estimate and a gap that widens through the 1990s.
@@ -163,7 +163,7 @@ open voting. The next image is the reveal, and its notes begin with the words
 ## 9. Content
 
 - **Title:** The lab: 39 states, 31 years, one treated state, and one estimand
-- **Image page:** 8 of 36
+- **Image page:** 8 of 37
 
 **Notes:** The data are the panel of Abadie, Diamond, and Hainmueller (2010), the same file as the Stata edition. The panel is balanced, with 31 rows for each state. The original authors had already removed states with large tobacco programs or large tax increases, such as Arizona, Massachusetts, and Oregon. The four covariates are log GDP per capita, the share aged 15–24, the retail price of cigarettes, and beer consumption. Beer data start only in 1984, so the beer average over 1980–1988 rests on 1984–1988 alone. The method estimates what Proposition 99 did in California, not what it would do in Nevada or Texas.
 
@@ -172,9 +172,9 @@ open voting. The next image is the reveal, and its notes begin with the words
 ## 10. Content
 
 - **Title:** A synthetic control is a weighted recipe of donor states
-- **Image page:** 9 of 36
+- **Image page:** 9 of 37
 
-**Notes:** Equation 1 chooses nonnegative donor weights that sum to one. These weights make synthetic California resemble California on each of the seven predictors before 1989. Because the weights form a convex combination, synthetic California can sell neither more than the highest donor nor less than the lowest donor. In 1988, California sold 90.1 packs, inside the donor range from 55.0 packs in Utah to 180.4 packs in New Hampshire. A convex combination can therefore reach it.
+**Notes:** The example uses a single year and two donors. The actual fit uses seven predictors and selects V to fit the full pre-policy sales trajectory. Ask: could this same blend produce 130, above both donors? No. Technically, for a given V, choose nonnegative W summing to one to minimize the weighted sum of squared predictor differences. These weights make synthetic California resemble California on each of the seven predictors before 1989. Because the weights form a convex combination, synthetic California can sell neither more than the highest donor nor less than the lowest donor. In 1988, California sold 90.1 packs, inside the donor range from 55.0 packs in Utah to 180.4 packs in New Hampshire. A convex combination can therefore reach it.
 
 The predictor weights are not fixed in advance. An outer search chooses them so that the synthetic path also reproduces sales in California from 1970 to 1988. Many different predictor weights can lead to the same donor weights, a point that returns on a later slide.
 
@@ -182,17 +182,26 @@ The predictor weights are not fixed in advance. An outer search chooses them so 
 
 ## 11. Content
 
-- **Title:** The effect is the gap between California and its synthetic twin
-- **Image page:** 10 of 36
+- **Title:** Read the gap as actual minus synthetic
+- **Image page:** 10 of 37
 
-**Notes:** Equation 2 applies the optimal weights to the sales of the donors in each year. The gap then subtracts this synthetic path from actual sales in California. Equation 3 averages the 12 yearly gaps from 1989 to 2000 into one number, the ATT. In mlsynth, these objects are `res.counterfactual`, `res.gap`, and `res.att`. Exercise 2 of the post rebuilds the synthetic path by hand and matches `res.counterfactual` up to floating-point error.
+**Notes:** Keep the donor weights fixed after 1989. Predict what California would have sold without the program, then subtract that comparison from actual sales. Ask students to interpret the sign before displaying the average treatment effect on the treated (ATT). Calling the gap causal requires a credible comparison: notably, no relevant spillovers into the donors and no other California-specific change driving the gap. In mlsynth, these objects are `res.counterfactual`, `res.gap`, and `res.att`. Exercise 2 of the post rebuilds the synthetic path by hand and matches `res.counterfactual` up to floating-point error.
 
 ---
 
 ## 12. Content
 
+- **Title:** A list says what to match; a dictionary says when
+- **Image page:** 11 of 37
+
+**Notes:** The list answers what should synthetic California look like before the policy? The dictionary answers which years count for each column? Both endpoints are included. Beer starts in 1984 in the data, so its observed years in the baseline window are 1984–1988. A one-year window keeps the three sales snapshots separate. All end years precede the 1989 intervention.
+
+---
+
+## 13. Content
+
 - **Title:** One configuration dictionary drives every mlsynth estimator
-- **Image page:** 11 of 36
+- **Image page:** 12 of 37
 
 **Notes:** The mlsynth library organizes every estimator around one pattern: a dictionary of settings, an estimator class, and a call to `fit()`. Five keys describe the data, two keys describe the predictors, and the remaining keys choose the algorithm. The backend `mscmt` runs the nested search over the predictor weights V and the donor weights W, and the seed fixes its global search. The fit takes about one second, and the key `inference` stays off until the placebo test, because it would add 38 placebo fits.
 
@@ -200,20 +209,20 @@ The library validates the dictionary with pydantic before it computes anything. 
 
 ---
 
-## 13. Cue slide (Before you look)
+## 14. Cue slide (Before you look)
 
 - **Title:** Before you look: how large is the share of Utah in the recipe?
-- **Image page:** 12 of 36
+- **Image page:** 13 of 37
 - **Background:** `#1a3a8a`
 
 **Notes:** Ask the room to commit before the weights appear. Give the room 20 seconds, and then take the vote. Answer on the next slide: B. Utah receives 0.335, about one third of the recipe. The other four shares range from 0.236 for Nevada to 0.068 for Connecticut, and the other 33 states receive exactly zero. (AhaSlides interactive follows.)
 
 ---
 
-## 14. ★ Interactive quiz Q2
+## 15. ★ Interactive quiz Q2
 
 - **Type:** multiple choice quiz (`pick_answer_quiz`), scored, with the default points and timer of the presentation
-- **After image page:** 12
+- **After image page:** 13
 - **Question:** Five of the 38 donor states receive positive weight, led by Utah. How much of synthetic California does Utah supply?
 - **Options:**
   - A. More than half: Utah alone is nearly the whole recipe
@@ -225,29 +234,29 @@ The library validates the dictionary with pydantic before it computes anything. 
 
 ---
 
-## 15. Content
+## 16. Content
 
 - **Title:** Five states build synthetic California, led by Utah
-- **Image page:** 13 of 36
+- **Image page:** 14 of 37
 
 **Notes:** The answer to the vote: B. The recipe is Utah (0.335), Nevada (0.236), Montana (0.202), Colorado (0.160), and Connecticut (0.068). Utah earns the largest share, because its low sales pull the weighted average down toward the level of California. The weights of mlsynth and Stata differ by less than 0.002 for every donor, so the two programs found the same recipe. Nevada is the only donor that borders California, so cross-border purchases could inflate its sales.
 
 ---
 
-## 16. Cue slide (Before you look)
+## 17. Cue slide (Before you look)
 
 - **Title:** Before you look: will mlsynth and Stata agree on the predictor weights?
-- **Image page:** 14 of 36
+- **Image page:** 15 of 37
 - **Background:** `#1a3a8a`
 
 **Notes:** Ask the room whether equal donor weights imply equal predictor weights. Give the room 20 seconds, and then take the vote. Answer on the next slide: A. The mlsynth fit puts about one third of V on each of the age share, the retail price, and sales in 1975. Both V vectors lead to almost the same donor weights, so V is not identified. (AhaSlides interactive follows.)
 
 ---
 
-## 17. ★ Interactive quiz Q3
+## 18. ★ Interactive quiz Q3
 
 - **Type:** multiple choice quiz (`pick_answer_quiz`), scored, with the default points and timer of the presentation
-- **After image page:** 14
+- **After image page:** 15
 - **Question:** Stata and mlsynth agree on the donor weights within 0.002. What will mlsynth report for the predictor weights?
 - **Options:**
   - A. Very different predictor weights, yet the same donor weights  ← CORRECT
@@ -259,10 +268,10 @@ The library validates the dictionary with pydantic before it computes anything. 
 
 ---
 
-## 18. Content
+## 19. Content
 
 - **Title:** The same donor weights $W$ arise from very different predictor weights $V$
-- **Image page:** 15 of 36
+- **Image page:** 16 of 37
 
 **Notes:** The answer to the vote: A. In mlsynth, the age share (0.332), the retail price (0.334), and sales in 1975 (0.334) each receive about one third of the predictor weights. These are exactly the three predictors that synthetic California matches with a gap of zero. Stata instead puts 0.546 on the age share and 0.422 on sales in 1975, yet both programs reach almost the same donor weights. When a few predictors are matched exactly, many V select the same W, so the data cannot single out one set of predictor weights. Exercise 6 of the post feeds the Stata V into the inner problem and recovers the Stata donor weights.
 
@@ -270,58 +279,58 @@ Panel (a) shows what the weights buy. On sales in 1988, the donor average misses
 
 ---
 
-## 19. Content
+## 20. Content
 
 - **Title:** Synthetic California tracks California before 1989, with an RMSE of 1.754 packs
-- **Image page:** 16 of 36
+- **Image page:** 17 of 37
 
 **Notes:** Before we read any effect, we check the fit before 1989. The RMSE of 1.754 packs is about 1.5 percent of mean sales of 116.21 packs over 1970–1988. The R² of 0.976 says that the synthetic path reproduces almost all the variation of sales before the program. The largest miss, 5.90 packs, occurs in 1970 at the start of the series, and later misses are much smaller. Stata reports an RMSE of 1.756 and an R² of 0.974, and the gap in the R² comes from another definition.
 
 ---
 
-## 20. Content
-
-- **Title:** By 2000, California sold 38 percent fewer packs than its synthetic twin
-- **Image page:** 17 of 36
-- **Background:** `#141413`
-
-**Notes:** This is the headline number of Act II. In 2000, California sold 41.6 packs per capita, while synthetic California predicts 67.33 packs. The gap of −25.73 packs equals 38.2 percent of synthetic sales. The effect therefore grew over time instead of fading, although Act III qualifies the last two years.
-
----
-
 ## 21. Content
 
-- **Title:** The gap widens through the 1990s, for an ATT of −18.98 packs per capita
-- **Image page:** 18 of 36
+- **Title:** By 2000, California sold 38 percent fewer packs than its synthetic twin
+- **Image page:** 18 of 37
+- **Background:** `#141413`
 
-**Notes:** From 1971 to 1988, the gap stays small, and its largest miss is −2.23 packs, in 1987. It then drops from −1.55 packs in 1988 to −7.59 in 1989 and widens to −25.73 in 2000. The ATT averages the 12 yearly gaps: −18.98 packs per capita per year, or 23.9 percent of mean synthetic sales. Stata reports −19.00, and its rounded weights reproduce that value exactly. A gap that opens when the program starts is the visual signature of a policy effect, so Act III asks how unusual this gap is.
+**Notes:** In 2000, California sold 41.6 packs per capita, versus 67.33 in synthetic California. The gap of −25.73 packs is 38.2 percent of the synthetic value. That is a comparison, not a clean estimate of Proposition 99 alone: Proposition 10 raised the cigarette tax again in 1999.
 
 ---
 
-## 22. Divider
+## 22. Content
+
+- **Title:** The gap widens through the 1990s, for an ATT of −18.98 packs per capita
+- **Image page:** 19 of 37
+
+**Notes:** From 1971 to 1988, the gap stays small, and its largest miss is −2.23 packs, in 1987. It then drops from −1.55 packs in 1988 to −7.59 in 1989 and widens to −25.73 in 2000. The ATT averages the 12 yearly gaps: −18.98 packs per capita per year, or 23.9 percent of mean synthetic sales. Stata reports −19.00, and its rounded weights reproduce that value exactly. A gap opening at the policy date is consistent with a policy effect, but does not establish it. Act III asks how unusual the gap is, whether it appears at a fake date, and whether a single donor drives it.
+
+---
+
+## 23. Divider
 
 - **Title:** The Resolution
-- **Image page:** 19 of 36
+- **Image page:** 20 of 37
 - **Background:** `#00d4c8`
 
 **Notes:** Act III tries to break the result. An average gap of 19 packs needs a yardstick, because no synthetic control predicts perfectly. We therefore measure gaps in states without the program, at a date without the program, and without each key donor.
 
 ---
 
-## 23. Cue slide (Before you look)
+## 24. Cue slide (Before you look)
 
 - **Title:** Before you look: which states rank just below California?
-- **Image page:** 20 of 36
+- **Image page:** 21 of 37
 - **Background:** `#1a3a8a`
 
 **Notes:** Ask the room what a large ratio requires before 1989. Give the room 20 seconds, and then take the vote. Answer on the next slide: C. Georgia, Virginia, and Missouri rank second to fourth, and all three fit better than California before 1989. A poor fit inflates the denominator of the ratio, so badly fitted states rarely rank near the top. (AhaSlides interactive follows.)
 
 ---
 
-## 24. ★ Interactive quiz Q4
+## 25. ★ Interactive quiz Q4
 
 - **Type:** multiple choice quiz (`pick_answer_quiz`), scored, with the default points and timer of the presentation
-- **After image page:** 20
+- **After image page:** 21
 - **Question:** California has the largest MSPE ratio of the 39 states. Which states rank just below it?
 - **Options:**
   - A. Badly fitted states, whose large early misses inflate their ratios
@@ -333,10 +342,10 @@ Panel (a) shows what the weights buy. On sales in 1988, the donor average misses
 
 ---
 
-## 25. Content
+## 26. Content
 
 - **Title:** California has the largest MSPE ratio of all 39 states, so $p = 1/39 = 0.026$
-- **Image page:** 21 of 36
+- **Image page:** 22 of 37
 
 **Notes:** The answer to the vote: C. Georgia, Virginia, and Missouri rank second to fourth, and each fits better than California before 1989. Their pre-treatment MSPEs are 1.41, 2.74, and 1.09, against 3.08 for California. The ratio rewards a close fit before 1989 and a large gap afterward, so a badly fitted state has a large denominator and a small ratio. The p-value is the share of the 39 states whose ratio is at least as large as that of California. California always counts itself, so rank 1 of 39 gives p = 1/39 = 0.026.
 
@@ -344,51 +353,51 @@ The built-in test of mlsynth reaches the same verdict. It ranks the square root 
 
 ---
 
-## 26. Content
+## 27. Content
 
 - **Title:** The cut(2) filter keeps 20 states, and California still ranks first: $p = 0.050$
-- **Image page:** 22 of 36
+- **Image page:** 23 of 37
 
 **Notes:** The option cut(2) of synth2 drops every placebo whose pre-treatment MSPE exceeds twice that of California, which is 3.08. It removes 19 states, including Utah and New Hampshire, whose extreme sales no weighted average can reach. It also removes Rhode Island, whose pre-treatment MSPE is about 20 times that of California. California still ranks first among the 20 states that remain, so p = 1/20 = 0.050. After 1989, its gap lies below every retained placebo in 9 of the 12 years and ends at −25.73 packs, against −18.77 for Georgia.
 
-The cutoff is a convention, and one state sits close to it. South Dakota is removed at 2.026 times the pre-treatment MSPE of California, while Illinois is kept at 1.867. Another seed or software stack could therefore keep 21 states and change the p-value to 1/21.
-
----
-
-## 27. Content
-
-- **Title:** Year by year, the left-sided p-value sits at its floor of 0.050 in 9 of 12 years
-- **Image page:** 23 of 36
-
-**Notes:** The pointwise test repeats the ranking in each year, using the gaps instead of the ratio. Proposition 99 was designed to lower sales, so the left-sided p-value is the relevant one. It sits at its floor of 1/20 = 0.050 in 9 of the 12 years and never exceeds 0.100. Only in 1999 does the two-sided p-value exceed the left-sided one. The reason is Oklahoma, whose positive gap of 26.37 packs is larger in absolute value than the gap of California. Stata differs only in 1991, 1992, and 1999, by one step of 0.050, and its left-sided value reaches the floor in 8 of the 12 years.
+The cutoff uses California’s pre-fit as a yardstick. If you changed the treated label, the reference set could change too. Treat the filtered rank as a descriptive comparison; its numerical value is not automatically an exact randomization p-value. One state sits close to the cutoff. South Dakota is removed at 2.026 times the pre-treatment MSPE of California, while Illinois is kept at 1.867. Another seed or software stack could therefore keep 21 states and change the p-value to 1/21.
 
 ---
 
 ## 28. Content
 
-- **Title:** A fake start in 1985 yields gaps about one third the size of the real effect
-- **Image page:** 24 of 36
+- **Title:** Year by year, the left-sided p-value sits at its floor of 0.050 in 9 of 12 years
+- **Image page:** 24 of 37
 
-**Notes:** The in-time placebo pretends that the program began in 1985, so the model is fitted to 1970–1984. The fit is close, with an RMSE of 0.907, and the recipe uses Utah (0.351), Connecticut (0.348), and Nevada (0.301). The fake gaps for 1985–1988 range from −3.31 to −8.64 packs and average −5.97, or 0.31 times the baseline ATT. The gap then steps down by 5.74 packs, to −14.11 in 1989, and it averages −18.75 over 1989–2000. Steps of similar size already occur in 1985 and 1987, so prediction error or other changes in California may explain part of the gap.
-
-A fake start in 1984 is not feasible. The beer data begin in 1984, so the beer average over 1980–1983 is undefined, and mlsynth stops with an `MlsynthDataError`. The earliest feasible fake date is therefore 1985, the date of the Stata edition.
+**Notes:** The pointwise test repeats the ranking in each year, using the gaps instead of the ratio. If the direction is chosen before seeing the gaps, a left-sided comparison asks how unusual a drop this large is. Do not combine the yearly ranks into a claim of joint significance. It sits at its floor of 1/20 = 0.050 in 9 of the 12 years and never exceeds 0.100. Only in 1999 does the two-sided p-value exceed the left-sided one. The reason is Oklahoma, whose positive gap of 26.37 packs is larger in absolute value than the gap of California. Stata differs only in 1991, 1992, and 1999, by one step of 0.050, and its left-sided value reaches the floor in 8 of the 12 years.
 
 ---
 
-## 29. Cue slide (Before you look)
+## 29. Content
+
+- **Title:** A fake start in 1985 yields gaps about one third the size of the real effect
+- **Image page:** 25 of 37
+
+**Notes:** The in-time placebo pretends that the program began in 1985, so the model is fitted to 1970–1984. The fit is close, with an RMSE of 0.907, and the recipe uses Utah (0.351), Connecticut (0.348), and Nevada (0.301). The fake gaps for 1985–1988 range from −3.31 to −8.64 packs and average −5.97, or 0.31 times the baseline ATT. The gap then steps down by 5.74 packs, to −14.11 in 1989, and it averages −18.75 over 1989–2000. Steps of similar size already occur in 1985 and 1987, so prediction error or other changes in California may explain part of the gap.
+
+With these predictors, 1985 is the earliest feasible placebo date: the beer series starts in 1984. The fake gap warns about timing; it is not a correction to subtract from the ATT.
+
+---
+
+## 30. Cue slide (Before you look)
 
 - **Title:** Before you look: drop Utah and refit; which state takes over?
-- **Image page:** 25 of 36
+- **Image page:** 26 of 37
 - **Background:** `#1a3a8a`
 
 **Notes:** Ask the room which state can play the role of Utah. Give the room 20 seconds, and then take the vote. Answer on the next slide: A. New Mexico, which has zero weight in the baseline, becomes the leading donor with 0.614. The pre-treatment RMSE worsens from 1.754 to 2.584, yet the ATT stays close to the baseline, at −17.52 packs. (AhaSlides interactive follows.)
 
 ---
 
-## 30. ★ Interactive quiz Q5
+## 31. ★ Interactive quiz Q5
 
 - **Type:** multiple choice quiz (`pick_answer_quiz`), scored, with the default points and timer of the presentation
-- **After image page:** 25
+- **After image page:** 26
 - **Question:** Drop Utah, which supplies one third of the recipe, and refit with the other 37 donors. What happens?
 - **Options:**
   - A. New Mexico takes over, the fit worsens, and the ATT stays near the baseline  ← CORRECT
@@ -400,10 +409,10 @@ A fake start in 1984 is not feasible. The beer data begin in 1984, so the beer a
 
 ---
 
-## 31. Content
+## 32. Content
 
 - **Title:** Dropping any one donor keeps the ATT between −19.29 and −17.52 packs
-- **Image page:** 26 of 36
+- **Image page:** 27 of 37
 
 **Notes:** The answer to the vote: A. Without Utah, New Mexico takes over with a weight of 0.614, and Montana drops out. The ATT is −17.52, the smallest reduction of the five refits. Across the five refits, the ATT stays between −19.29, without Nevada, and −17.52, without Utah. Every refit lies within 1.46 packs of the baseline of −18.98. The gap in 2000 stays between −27.15 and −23.48 packs in every refit.
 
@@ -411,10 +420,10 @@ The refit without Nevada also speaks to spillovers. If residents of California b
 
 ---
 
-## 32. Content
+## 33. Content
 
 - **Title:** Python reproduces the Stata benchmark at every step that matters
-- **Image page:** 27 of 36
+- **Image page:** 28 of 37
 
 **Notes:** The scorecard compares each step with the Stata log. The donor weights differ by less than 0.002, because the two optimizers stop at slightly different points of a flat objective. Stata rounds its weights to three decimals before it predicts, and those rounded weights reproduce its ATT of −19.0018 by hand. The placebo rank, the p-value, and the 20 states kept by cut(2) agree exactly. The predictor weights differ sharply, but V is not identified, so this difference needs no reconciliation.
 
@@ -422,85 +431,85 @@ Two further differences have simple sources. The R² differs because synth2 divi
 
 ---
 
-## 33. Content
+## 34. Content
 
 - **Title:** Four mlsynth estimators, one sign: the ATT ranges from −15.61 to −21.39
-- **Image page:** 28 of 36
+- **Image page:** 29 of 37
 
 **Notes:** The tour reuses the same dictionary with three other estimators. The outcome-only fit matches the 19 pre-treatment outcomes directly and gives −19.51 with six donors. Synthetic difference-in-differences adds time weights and a level shift and gives −15.61. CLUSTERSC with principal component regression gives −21.39 with 34 donors, 11 of them with negative weights, and −19.37 when its clustering step is switched off. The TWFE reference of −27.35 weights all 38 donors equally, so it inherits the poor match of the simple average before 1989.
 
 ---
 
-## 34. Content
+## 35. Content
 
 - **Title:** The gap was already large before Proposition 10 raised the tax again in 1999
-- **Image page:** 29 of 36
+- **Image page:** 30 of 37
 
 **Notes:** We steelman the objection first, because the largest gaps arrive in 1999 and 2000. Proposition 10 raised the state cigarette tax by a further 50 cents per pack in January 1999. The gaps of those two years therefore cannot be credited to Proposition 99 alone, and the same caveat applies to the headline of 38.2 percent in 2000. Even before that second increase, however, the gap stayed below −22 packs in every year from 1994 to 1998. The large and persistent effect thus does not depend on the last two years.
 
 ---
 
-## 35. Divider
+## 36. Divider
 
 - **Title:** Five tempting misreadings
-- **Image page:** 30 of 36
+- **Image page:** 31 of 37
 - **Background:** `#1a3a8a`
 
 **Notes:** Synthetic control results are easy to state and easy to misread. Each of the next five slides states a tempting claim about this analysis. Each slide then answers the claim with the numbers of this tutorial.
 
 ---
 
-## 36. Content
+## 37. Content
 
 - **Title:** "Synthetic California is built from its neighbors": only Nevada borders it
-- **Image page:** 31 of 36
+- **Image page:** 32 of 37
 
 **Notes:** Arizona and Oregon, the other neighbors of California, are absent from the data, because they ran their own large tobacco programs. A donor need not resemble California on its own. Utah, the largest donor, sold 55.0 packs in 1988 against 90.1 in California. The weights are chosen so that the combination tracks California before 1989 and matches most of its predictors.
 
 ---
 
-## 37. Content
-
-- **Title:** "$p = 0.026$ is the probability of no effect": it is a rank, not a probability
-- **Image page:** 32 of 36
-
-**Notes:** This misreading is common in applied work. Suppose that the program had no effect in any state and that every state were equally likely to be the treated one. Each state would then be equally likely to have the largest ratio. California would then hold the top rank with probability 1/39, which is exactly the p-value. The p-value is thus a statement about the data under the null, not about the truth of the null.
-
----
-
 ## 38. Content
 
-- **Title:** "A sound in-time placebo shows zero gaps": the standard is small gaps and no break
-- **Image page:** 33 of 36
+- **Title:** "$p = 0.026$ is the probability of no effect": it is a rank, not a probability
+- **Image page:** 33 of 37
 
-**Notes:** The in-time placebo is the weak spot of the analysis. Its fake gaps need not be zero, so their size alone is not the problem. The problem is the step at the fake date, which shows that California was already pulling away from its synthetic twin before 1989.
+**Notes:** This misreading is common in applied work. Suppose that the program had no effect in any state and that every state were equally likely to be the treated one. Each state would then be equally likely to have the largest ratio. California would then hold the top rank with probability 1/39, which is exactly the p-value. That exact randomization interpretation requires a defensible assignment mechanism, and Proposition 99 was not randomized across states. In this example, use the rank as a diagnostic, not as proof.
 
 ---
 
 ## 39. Content
 
-- **Title:** "The smallest pre-treatment error wins": a close fit is necessary, not sufficient
-- **Image page:** 34 of 36
+- **Title:** "A sound in-time placebo shows zero gaps": the standard is small gaps and no break
+- **Image page:** 34 of 37
 
-**Notes:** Fit before 1989 is a necessary condition, not a ranking device. Negative weights let a counterfactual leave the range of the donors, which the simplex constraint of the baseline forbids. The weaker placebo test of the outcome-only fit shows that a closer fit need not yield stronger evidence.
+**Notes:** The in-time placebo is the weak spot of the analysis. Its fake gaps need not be zero, so their size alone is not the problem. The 1985 refit shows that a gap can open without the policy. That is a warning about the design’s ability to locate the onset precisely, not a measure of anticipatory effects.
 
 ---
 
 ## 40. Content
 
+- **Title:** "The smallest pre-treatment error wins": a close fit is necessary, not sufficient
+- **Image page:** 35 of 37
+
+**Notes:** Fit before 1989 is a necessary condition, not a ranking device. Negative weights let a counterfactual leave the range of the donors, which the simplex constraint of the baseline forbids. The weaker placebo test of the outcome-only fit shows that a closer fit need not yield stronger evidence.
+
+---
+
+## 41. Content
+
 - **Title:** "cut(2) can only strengthen the evidence": it trades resolution for comparability
-- **Image page:** 35 of 36
+- **Image page:** 36 of 37
 
 **Notes:** A badly fitted state has a large pre-treatment MSPE, so its ratio tends to be small already, and the filter seldom helps California climb the ranking. What the filter buys is comparability of the gaps themselves, which matters for the gap figure and the pointwise test. What it costs is resolution, because every p-value then moves on a coarser grid.
 
 ---
 
-## 41. Divider
+## 42. Divider
 
 - **Title:** A synthetic twin earns trust by fitting the past and keeps it only by surviving attempts to break it.
-- **Image page:** 36 of 36
+- **Image page:** 37 of 37
 - **Background:** `#141413`
 
-**Notes:** This sentence is the single takeaway of the talk. Synthetic California earned trust with a close fit from 1970 to 1988, and it kept that trust through the placebo test, the leave-one-out refits, and the estimator tour. The fake start in 1985 passed only in part, so the timing of the onset remains less certain than the size of the effect. Our answer to the question is a reduction of 18.98 packs per capita per year over 1989–2000, or 23.9 percent.
+**Notes:** Exit ticket: (1) Why choose the weights before 1989? (2) Which check makes you cautious about the timing? (3) What new policy complicates the last two years? Expected: to avoid fitting away the post-policy gap; the 1985 placebo; Proposition 10. The observed–synthetic gap averaged −18.98 packs per person per year, evidence of a large reduction but not a clean separation of every cause.
 
 ---

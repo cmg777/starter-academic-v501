@@ -3,3 +3,10 @@
   // STIX fonts, whose accent metrics misplace hats and tildes (macOS ships STIX).
   window.MathJax = { "HTML-CSS": { availableFonts: [], preferredFont: null, webFont: "TeX" } };
 </script>
+<style>
+/* Leave room for the caption and takeaway on imported PDF pages. */
+html.print-pdf .reveal .slides section > img.r-stretch {
+  max-height: 385px !important;
+  object-fit: contain;
+}
+</style>

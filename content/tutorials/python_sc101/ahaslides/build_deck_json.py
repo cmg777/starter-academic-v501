@@ -36,9 +36,9 @@ QMD = HERE.parent / "slides" / "slides.qmd"   # the deck the images come from
 # The shape of the deck, asserted by validate(). IMAGE_PAGES must equal the
 # page count of the rendered PDF (pdfinfo deck.pdf). Quiz k sits right after
 # its "Before you look" cue on source page p_k, so its final position is
-# p_k + k: cue pages 4, 12, 14, 20, 25 give 5, 14, 17, 24, 30.
-IMAGE_PAGES = 36
-INTERACTIVE_POSITIONS = [5, 14, 17, 24, 30]
+# p_k + k: cue pages 4, 13, 15, 21, 26 give 5, 15, 18, 25, 31.
+IMAGE_PAGES = 37
+INTERACTIVE_POSITIONS = [5, 15, 18, 25, 31]
 MAX_QUESTION = 120   # a quiz question is short UI text on a phone
 IMAGE_KINDS = ("title", "divider", "cue", "content")
 

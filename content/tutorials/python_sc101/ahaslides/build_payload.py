@@ -3,7 +3,7 @@
 
     python3 build_payload.py        # writes payload.json next to this script
 
-Under the image architecture the 36 content slides are pages of an imported
+Under the image architecture the 37 content slides are pages of an imported
 PDF, so this script emits payloads for the five quizzes only: they are the
 only slides created through the MCP. payload.json holds:
 
@@ -11,7 +11,7 @@ only slides created through the MCP. payload.json holds:
   the python_did101 builder shaped it), after_image_page (the page of its
   cue, whose image the quiz goes after), final_position, correct, and
   display_order (the options as the audience will see them);
-- plan: all 41 positions of the finished deck, images and quizzes.
+- plan: all 42 positions of the finished deck, images and quizzes.
 
 Apply it with one call per quiz (see .claude/docs/ahaslides.md, step 5):
 

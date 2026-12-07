@@ -24,7 +24,7 @@ from pathlib import Path
 HERE = Path(__file__).parent
 QMD = HERE.parent / "slides" / "slides.qmd"
 OUT = HERE / "deck.md"
-PAGES = 36  # pdfinfo deck.pdf: 1 title, 5 dividers, 25 content slides, 5 cues
+PAGES = 37  # pdfinfo deck.pdf: 1 title, 5 dividers, 26 content slides, 5 cues
 
 # Set these once the presentation exists, then rerun the three scripts.
 PRESENTATION_ID = 10267450  # integer returned by create_presentation

@@ -14,6 +14,13 @@
 | **Source deck** | `../slides/slides.qmd`, rendered to 36 printed pages |
 | **Composition** | 36 image slides plus 5 interactive slides, for a total of **41** |
 
+## Prepared revision: December 7, 2026
+
+The revised Quarto deck has **37 printed pages**. The regenerated source plan has
+**42 slides** including the same five quiz prompts. This is the planned import;
+the 36-page / 41-slide figures below describe the prior AhaSlides build. Verify
+the existing editor and the public share URL before recording the sync as done.
+
 ## Architecture
 
 The content slides are images of the real Quarto slides. The deck was printed to a 36-page PDF and imported through the editor with **"Import slides"**, not with either AI option. This route keeps the typography, the equations, the code, the takeaway boxes, and the divider colors exactly as they appear in the Quarto deck.
