@@ -1,0 +1,773 @@
+{
+  "meta": {
+    "slug": "python_sc101",
+    "tutorial_title": "Introduction to the Synthetic Control Method in Python with mlsynth",
+    "minutes": 45,
+    "pass_pct": 80,
+    "n_items": 30
+  },
+  "practice": [
+    {
+      "id": "P01",
+      "type": "single",
+      "concept": "The counterfactual question (Sections 1 and 4)",
+      "stem": "Sales of cigarettes in California fell by 55.86 packs per capita between 1970–1988 and 1989–2000. Why is this drop not an estimate of the effect of Proposition 99?",
+      "options": [
+        {"text": "The drop is measured in packs, and an effect must be expressed in percent before it can be read.", "correct": false, "feedback": "Not quite. Packs and percent are two units for the same effect, and the tutorial reports both. The unit is not the problem."},
+        {"text": "Sales were also falling in the other states, so the drop mixes the program with a national decline.", "correct": true, "feedback": "Correct. The average donor state fell by 28.51 packs over the same periods, so part of the drop would have happened without the program."},
+        {"text": "The two periods have different lengths, 19 and 12 years, so their means cannot be compared.", "correct": false, "feedback": "Not quite. Means over periods of different length can be compared. The problem is that the decline had started before 1989."},
+        {"text": "The years 1970–1988 already contain the effect, because the vote took place in 1988.", "correct": false, "feedback": "Not quite. The program started in January 1989, so the earlier years describe sales without it."}
+      ],
+      "explanation": "Section 4: a before-and-after change attributes the whole decline to the program, but sales were falling everywhere. A credible counterfactual must describe what California would have sold without the program."
+    },
+    {
+      "id": "P02",
+      "type": "single",
+      "concept": "Naive comparisons and difference-in-differences (Section 4)",
+      "stem": "Suppose average sales in a treated state fall from 120 to 80 packs per capita between a pre-period and a post-period, while the average of the donor states falls from 130 to 110 packs. What is the difference-in-differences estimate?",
+      "options": [
+        {"text": "−40 packs", "correct": false, "feedback": "Not quite. −40 is the before-and-after change of the treated state alone; the donor states also fell, by 20 packs."},
+        {"text": "−30 packs", "correct": false, "feedback": "Not quite. −30 compares the two groups after the policy only (80 − 110); it ignores that they already differed before."},
+        {"text": "−10 packs", "correct": false, "feedback": "Not quite. −10 is the difference between the two groups before the policy (120 − 130), not a change."},
+        {"text": "−20 packs", "correct": true, "feedback": "Correct. The treated state changes by −40 and the donors by −20, so the difference in the two changes is −20."}
+      ],
+      "explanation": "Section 4: difference-in-differences subtracts the change of the comparison group from the change of the treated unit: (80 − 120) − (110 − 130) = −20. It assumes that the two groups would have moved in parallel."
+    },
+    {
+      "id": "P03",
+      "type": "tf",
+      "concept": "The donor pool (Key concepts, concept 2)",
+      "stem": "A state that adopted its own large tobacco control program during 1989–2000 should stay in the donor pool, because more donors always give a better synthetic control.",
+      "options": [
+        {"text": "True", "correct": false, "feedback": "Not quite. A donor with its own program no longer shows what happens without such a policy, so it contaminates the counterfactual."},
+        {"text": "False", "correct": true, "feedback": "Correct. Donors must be free of the treatment and of similar policies; a contaminated donor pool produces a misleading counterfactual."}
+      ],
+      "explanation": "Key concepts, concept 2: the donor pool contains only untreated units. Abadie, Diamond, and Hainmueller dropped states with large tobacco programs or large tax increases for this reason."
+    },
+    {
+      "id": "P04",
+      "type": "single",
+      "concept": "The synthetic outcome (Sections 5.1 and 5.3)",
+      "stem": "Suppose a synthetic control uses three donors with weights 0.5, 0.3, and 0.2, and their sales in some year are 60, 100, and 150 packs per capita, in that order. What are the synthetic sales in that year?",
+      "options": [
+        {"text": "90 packs", "correct": true, "feedback": "Correct. 0.5 × 60 + 0.3 × 100 + 0.2 × 150 = 30 + 30 + 30 = 90."},
+        {"text": "103.33 packs", "correct": false, "feedback": "Not quite. 103.33 is the simple average of the three donors; it ignores the weights."},
+        {"text": "117 packs", "correct": false, "feedback": "Not quite. 117 pairs the weights with the donors in reverse order (0.2 × 60 + 0.3 × 100 + 0.5 × 150)."},
+        {"text": "100 packs", "correct": false, "feedback": "Not quite. 100 is the sales of the middle donor; the synthetic value is a weighted average of all three."}
+      ],
+      "explanation": "Equation 2 (Section 5.3): synthetic sales are the weighted average of donor sales in the same year, \\( \\hat Y_{1t}^{N} = \\sum_j w_j Y_{jt} \\)."
+    },
+    {
+      "id": "P05",
+      "type": "multi",
+      "concept": "Donor weights (Key concepts, concept 3; Section 7.3)",
+      "stem": "Which statements describe the donor weights of the classic synthetic control method in this tutorial? (Select all that apply.)",
+      "options": [
+        {"text": "Each weight is zero or positive.", "correct": true, "feedback": "Correct. Negative weights are ruled out."},
+        {"text": "The weights sum to one.", "correct": true, "feedback": "Correct. Together with nonnegativity, this is the simplex constraint."},
+        {"text": "Every donor in the pool receives some positive weight.", "correct": false, "feedback": "Not quite. Only 5 of the 38 donors receive weight; the other 33 receive exactly zero."},
+        {"text": "In any year, the synthetic sales lie between the lowest and the highest sales of the donors with positive weight.", "correct": true, "feedback": "Correct. A weighted average with nonnegative weights that sum to one cannot leave the range of its donors."},
+        {"text": "A donor receives more weight the closer it lies to California on the map.", "correct": false, "feedback": "Not quite. Weights are chosen for the fit before 1989, not for geography."}
+      ],
+      "explanation": "Key concepts, concept 3: donor weights are nonnegative and sum to one, so synthetic California is a convex combination of donors. Such weights are typically sparse: here five states share all the weight."
+    },
+    {
+      "id": "P06",
+      "type": "single",
+      "concept": "Predictors and their windows (Sections 6.2 and 6.3)",
+      "stem": "Which variables serve as predictors in the baseline specification of the tutorial?",
+      "options": [
+        {"text": "Four covariates averaged over 1980–1988, and sales in 1975, 1980, and 1988.", "correct": true, "feedback": "Correct. These seven predictors follow Abadie, Diamond, and Hainmueller (2010)."},
+        {"text": "Sales in every year from 1970 to 1988, with no covariates in the list at all.", "correct": false, "feedback": "Not quite. That is the outcome-only fit of Section 12, not the baseline."},
+        {"text": "Four covariates averaged over the whole period from 1980 to 2000.", "correct": false, "feedback": "Not quite. In the baseline, every predictor window ends in 1988 (Section 6.2)."},
+        {"text": "Sales in each year from 1989 to 2000, together with the four covariates.", "correct": false, "feedback": "Not quite. Predictor windows close before the program starts in 1989 (Section 6.2)."}
+      ],
+      "explanation": "Sections 6.2 and 6.3: the baseline matches California on four covariates (log GDP per capita, the age share, the retail price, and beer) and on lagged sales in 1975, 1980, and 1988."
+    },
+    {
+      "id": "P07",
+      "type": "single",
+      "concept": "Scaling the predictors (Section 5.2)",
+      "stem": "Before the fit, mlsynth divides each predictor by its standard deviation across the 39 states. Why?",
+      "options": [
+        {"text": "Scaling is what makes the donor weights sum to exactly one.", "correct": false, "feedback": "Not quite. The sum-to-one constraint is imposed on the weights directly; scaling does not create it."},
+        {"text": "Scaling removes the missing values of beer and the age share.", "correct": false, "feedback": "Not quite. Missing years are handled by averaging the available years of each window, not by scaling."},
+        {"text": "Their units differ, so scaling makes their mismatches comparable before the predictor weights apply.", "correct": true, "feedback": "Correct. Log GDP, shares, prices, and packs would otherwise be compared in incompatible units."},
+        {"text": "Scaling turns log GDP per capita back into GDP per capita in dollars.", "correct": false, "feedback": "Not quite. Dividing by a standard deviation does not undo a logarithm."}
+      ],
+      "explanation": "Section 5.2: the predictors are measured in different units, so mlsynth scales each one by its standard deviation across the 39 states. The predictor weights \\( v_m \\) then apply to comparable mismatches."
+    },
+    {
+      "id": "P08",
+      "type": "single",
+      "concept": "The gap (Section 5.3)",
+      "stem": "In Equation 2, how is the gap \\( \\hat\\tau_t \\) of California in year \\( t \\) defined?",
+      "options": [
+        {"text": "Synthetic sales minus actual sales of California.", "correct": false, "feedback": "Not quite. That reverses the sign: a reduction in sales would then show up as a positive gap."},
+        {"text": "Actual sales of California minus the average sales of the 38 donors.", "correct": false, "feedback": "Not quite. That is the naive comparison of Section 4, with equal weights for every donor."},
+        {"text": "Sales of California in year \\( t \\) minus its sales in 1988.", "correct": false, "feedback": "Not quite. That is a before-and-after change, not a comparison with the counterfactual."},
+        {"text": "Actual sales of California minus synthetic sales: \\( Y_{1t} - \\hat Y_{1t}^{N} \\).", "correct": true, "feedback": "Correct. A negative gap means that California sold less than its synthetic control."}
+      ],
+      "explanation": "Equation 2 (Section 5.3): \\( \\hat\\tau_t = Y_{1t} - \\hat Y_{1t}^{N} \\). After 1988, the gap estimates the effect of the program in year \\( t \\)."
+    },
+    {
+      "id": "P09",
+      "type": "single",
+      "concept": "The ATT (Section 5.3)",
+      "stem": "Suppose the post-treatment gaps of a treated state over four years are −2, −6, −10, and −18 packs per capita. What is the ATT?",
+      "options": [
+        {"text": "−36 packs", "correct": false, "feedback": "Not quite. −36 is the sum of the gaps; the ATT is their mean."},
+        {"text": "−9 packs", "correct": true, "feedback": "Correct. (−2 − 6 − 10 − 18) / 4 = −36 / 4 = −9."},
+        {"text": "−18 packs", "correct": false, "feedback": "Not quite. −18 is the gap of the last year only."},
+        {"text": "−10 packs", "correct": false, "feedback": "Not quite. −10 averages only the first and the last gaps."}
+      ],
+      "explanation": "Equation 3 (Section 5.3): the ATT is the mean of the post-treatment gaps, \\( \\frac{1}{T_1} \\sum_t \\hat\\tau_t \\)."
+    },
+    {
+      "id": "P10",
+      "type": "tf",
+      "concept": "The estimand (Section 5.4)",
+      "stem": "The ATT of −18.98 packs estimates the effect of Proposition 99 on California, not the effect that the same program would have in Nevada or Texas.",
+      "options": [
+        {"text": "True", "correct": true, "feedback": "Correct. The estimand is the effect on the treated unit, California."},
+        {"text": "False", "correct": false, "feedback": "Not quite. Section 5.4 states that the method does not estimate what the program would do in other states."}
+      ],
+      "explanation": "Section 5.4: the estimand is the ATT for California, the only treated state; the method does not estimate the effect of the program elsewhere."
+    },
+    {
+      "id": "P11",
+      "type": "multi",
+      "concept": "Identifying assumptions (Section 5.4)",
+      "stem": "Which events would threaten the causal reading of the estimate for California? (Select all that apply.)",
+      "options": [
+        {"text": "California has the largest MSPE ratio among the 39 states.", "correct": false, "feedback": "Not quite. A large ratio is evidence for an effect, not a threat to the design."},
+        {"text": "Residents of California buy cigarettes in Nevada, a donor state, after 1989.", "correct": true, "feedback": "Correct. This violates no interference: the program would change sales in a donor."},
+        {"text": "A donor state adopts a large cigarette tax increase in 1995.", "correct": true, "feedback": "Correct. This violates no donor contamination."},
+        {"text": "Sales in California fall in 1987 because smokers expect the program.", "correct": true, "feedback": "Correct. This violates no anticipation: the effect would start before 1989."},
+        {"text": "Synthetic California fits the 19 pre-treatment years closely.", "correct": false, "feedback": "Not quite. A close, long pre-treatment fit supports the design."}
+      ],
+      "explanation": "Section 5.4: the causal reading needs no interference, no anticipation, no donor contamination, interpolation, and a long, well-fitted pre-treatment period."
+    },
+    {
+      "id": "P12",
+      "type": "single",
+      "concept": "Pre-treatment fit (Key concepts, concept 5; Section 7.2)",
+      "stem": "Suppose the pre-treatment gaps of a synthetic control over four years are 2, −2, 1, and −1 packs per capita. What is its pre-treatment RMSE?",
+      "options": [
+        {"text": "2.5 packs", "correct": false, "feedback": "Not quite. 2.5 is the mean squared gap (the MSPE); the RMSE is its square root."},
+        {"text": "0 packs", "correct": false, "feedback": "Not quite. 0 is the mean gap; positive and negative misses cancel, which is why the RMSE squares them."},
+        {"text": "1.58 packs", "correct": true, "feedback": "Correct. The squared gaps are 4, 4, 1, and 1, their mean is 2.5, and the square root of 2.5 is 1.58."},
+        {"text": "1.5 packs", "correct": false, "feedback": "Not quite. 1.5 is the mean absolute gap, not the root of the mean squared gap."}
+      ],
+      "explanation": "Key concepts, concept 5: the RMSE is the square root of the average squared pre-treatment gap, so it measures the typical miss in packs."
+    },
+    {
+      "id": "P13",
+      "type": "tf",
+      "concept": "Pre-treatment fit (Key concepts, concept 5)",
+      "stem": "A pre-treatment RMSE close to zero guarantees that the synthetic control reproduces what the treated state would have sold without the program.",
+      "options": [
+        {"text": "True", "correct": false, "feedback": "Not quite. A close fit is necessary but not sufficient: after the policy, other shocks or extrapolation can still separate the paths."},
+        {"text": "False", "correct": true, "feedback": "Correct. A close fit is necessary for a credible counterfactual, but it does not guarantee it."}
+      ],
+      "explanation": "Key concepts, concept 5: a strong record before the policy earns trust, but it is no guarantee, because new shocks can arrive after it."
+    },
+    {
+      "id": "P14",
+      "type": "tf",
+      "concept": "Predictor weights V (Section 7.4)",
+      "stem": "Stata and mlsynth report very different predictor weights V, yet nearly the same donor weights. This is possible because many different V can lead to the same donor weights.",
+      "options": [
+        {"text": "True", "correct": true, "feedback": "Correct. When a few predictors can be matched almost exactly, many V select the same donor weights, so V is not identified."},
+        {"text": "False", "correct": false, "feedback": "Not quite. Section 7.4 shows exactly this case: different V, nearly identical donor weights."}
+      ],
+      "explanation": "Section 7.4 and the proof card of Section 5.2: the outer problem cares about V only through the donor weights it produces, so the data cannot single out one V."
+    },
+    {
+      "id": "P15",
+      "type": "single",
+      "concept": "Predictor balance in logarithms (Section 7.4)",
+      "stem": "Suppose a synthetic control has an average log GDP per capita of 9.5, while the treated state has 10.0. About how much lower is the GDP per capita of the synthetic control?",
+      "options": [
+        {"text": "About 5 percent lower", "correct": false, "feedback": "Not quite. 5 percent divides the log gap by the log level (0.5 / 10.0); that is a percent gap of logarithms, not of GDP."},
+        {"text": "About 61 percent lower", "correct": false, "feedback": "Not quite. 0.61 is the ratio of the two GDP levels, \\( e^{-0.5} \\), not the reduction."},
+        {"text": "About 39 percent lower", "correct": true, "feedback": "Correct. A gap of 0.5 log points means a ratio of \\( e^{-0.5} \\approx 0.61 \\), so GDP per capita is about 39 percent lower."},
+        {"text": "About 50 percent lower", "correct": false, "feedback": "Not quite. Reading 0.5 log points as 50 percent works only for small gaps; for a gap this large, use the exponential."}
+      ],
+      "explanation": "Section 7.4: a gap in natural logarithms translates into a ratio of levels through the exponential. A percent gap computed on the logs themselves looks deceptively small."
+    },
+    {
+      "id": "P16",
+      "type": "single",
+      "concept": "The ATT in percent (Section 7.6)",
+      "stem": "Over 1989–2000, California sold 60.35 packs per capita per year on average, and the ATT is −18.98 packs. About how large is the reduction relative to mean synthetic sales?",
+      "options": [
+        {"text": "About 23.9 percent", "correct": true, "feedback": "Correct. Mean synthetic sales are 60.35 + 18.98 = 79.33, and 18.98 / 79.33 ≈ 23.9 percent."},
+        {"text": "About 31.4 percent", "correct": false, "feedback": "Not quite. 31.4 percent divides by the actual sales of California (18.98 / 60.35), not by the synthetic sales."},
+        {"text": "About 19.0 percent", "correct": false, "feedback": "Not quite. That reads the effect in packs as if it were a percent."},
+        {"text": "About 16.3 percent", "correct": false, "feedback": "Not quite. 16.3 percent divides by the pre-treatment mean of California (116.21), a different period."}
+      ],
+      "explanation": "Section 7.6: the ATT in percent divides the effect by mean synthetic sales over the same years, the sales that California would have recorded without the program."
+    },
+    {
+      "id": "P17",
+      "type": "single",
+      "concept": "The MSPE ratio (Section 8.1)",
+      "stem": "Why does the in-space placebo test rank states by the MSPE ratio instead of by the size of their post-treatment gaps?",
+      "options": [
+        {"text": "The ratio is measured in percent, so it can compare states of very different size and population.", "correct": false, "feedback": "Not quite. The ratio has no unit, but its purpose is not to convert to percent."},
+        {"text": "Large gaps can arise only in the treated state, so the gaps alone would always rank California first.", "correct": false, "feedback": "Not quite. Placebo states can show large gaps too, especially when they fit poorly."},
+        {"text": "The ratio removes the effect of the program from California before the ranking.", "correct": false, "feedback": "Not quite. The ratio keeps the post-treatment errors of California, which contain the effect."},
+        {"text": "Poorly fitted states can show large gaps without any treatment, and the ratio discounts them.", "correct": true, "feedback": "Correct. The pre-treatment MSPE in the denominator scales each state by how well it was fitted."}
+      ],
+      "explanation": "Section 8.1: a raw gap is not a fair statistic, because poorly fitted states show large gaps without any treatment. Dividing by the pre-treatment MSPE rewards a close fit before and a large gap after."
+    },
+    {
+      "id": "P18",
+      "type": "single",
+      "concept": "The MSPE ratio (Section 8.1)",
+      "stem": "Suppose a placebo state has a pre-treatment MSPE of 4 and a post-treatment MSPE of 100. What is its MSPE ratio \\( r_j \\)?",
+      "options": [
+        {"text": "5", "correct": false, "feedback": "Not quite. 5 is the square root of the ratio, the RMSPE ratio that the built-in test of mlsynth uses."},
+        {"text": "25", "correct": true, "feedback": "Correct. \\( r_j = 100 / 4 = 25 \\)."},
+        {"text": "96", "correct": false, "feedback": "Not quite. 96 is the difference of the two MSPEs; the statistic is their ratio."},
+        {"text": "0.04", "correct": false, "feedback": "Not quite. 0.04 divides the pre-treatment MSPE by the post-treatment MSPE, the wrong way around."}
+      ],
+      "explanation": "Equation 4: \\( r_j = \\mathrm{MSPE}_j^{\\mathrm{post}} / \\mathrm{MSPE}_j^{\\mathrm{pre}} = 100 / 4 = 25 \\)."
+    },
+    {
+      "id": "P19",
+      "type": "single",
+      "concept": "The permutation p-value (Sections 8.1 and 8.3)",
+      "stem": "Suppose a placebo test covers 25 states, and the treated state has the third-largest MSPE ratio. What is its permutation p-value?",
+      "options": [
+        {"text": "0.12", "correct": true, "feedback": "Correct. Three states, the treated one included, have a ratio at least as large: 3 / 25 = 0.12."},
+        {"text": "0.08", "correct": false, "feedback": "Not quite. 0.08 = 2 / 25 leaves the treated state out of the count; it always counts itself."},
+        {"text": "0.125", "correct": false, "feedback": "Not quite. 0.125 = 3 / 24 leaves the treated state out of the denominator."},
+        {"text": "0.04", "correct": false, "feedback": "Not quite. 0.04 = 1 / 25 is the smallest attainable value, reached only by the top-ranked state."}
+      ],
+      "explanation": "Equation 5: the p-value is the share of all states, the treated one included, whose ratio is at least as large as that of the treated state. Here 3 / 25 = 0.12."
+    },
+    {
+      "id": "P20",
+      "type": "tf",
+      "concept": "Reading the permutation p-value (Section 8.1)",
+      "stem": "The permutation p-value of 0.026 means that there is a 2.6 percent probability that Proposition 99 had no effect.",
+      "options": [
+        {"text": "True", "correct": false, "feedback": "Not quite. The p-value restates the rank of California among the placebo states; it is not the probability of any hypothesis."},
+        {"text": "False", "correct": true, "feedback": "Correct. It is the share of states whose ratio is at least as large as that of California."}
+      ],
+      "explanation": "Section 8.1: p = 1/39 = 0.026 says that California has the largest ratio of the 39 states. It describes a rank in a placebo distribution."
+    },
+    {
+      "id": "P21",
+      "type": "single",
+      "concept": "MSPE and RMSPE ratios (Section 8.1, proof card)",
+      "stem": "The built-in test of mlsynth ranks the RMSPE ratio, the square root of the MSPE ratio. Within one set of placebo fits, how does this choice change the rank of California?",
+      "options": [
+        {"text": "California moves down, because square roots compress large ratios more than small ones.", "correct": false, "feedback": "Not quite. The square root compresses the scale, but it never reverses the order of two nonnegative numbers."},
+        {"text": "California moves up, because the RMSPE ratio is measured in packs.", "correct": false, "feedback": "Not quite. Both ratios are unit-free, and the order of the states is the same."},
+        {"text": "The rank does not change, because the square root preserves the order of nonnegative numbers.", "correct": true, "feedback": "Correct. \\( r_j \\geq r_1 \\) holds exactly when \\( \\sqrt{r_j} \\geq \\sqrt{r_1} \\)."},
+        {"text": "The rank cannot be compared, because the RMSPE ratio uses only the post-treatment years.", "correct": false, "feedback": "Not quite. The RMSPE ratio also divides post-treatment by pre-treatment errors."}
+      ],
+      "explanation": "Proof card of Section 8.1: the square root is strictly increasing on nonnegative numbers, so the ranking, and therefore the p-value, is the same for the two ratios."
+    },
+    {
+      "id": "P22",
+      "type": "single",
+      "concept": "The cut(2) filter (Section 8.4)",
+      "stem": "Suppose the treated state has a pre-treatment MSPE of 3, and a placebo state has a pre-treatment MSPE of 7. What does the cut(2) filter do with the placebo state?",
+      "options": [
+        {"text": "It keeps the state, because only the MSPE ratio, not the pre-treatment MSPE, enters the filter.", "correct": false, "feedback": "Not quite. The filter looks at the pre-treatment MSPE relative to that of the treated state."},
+        {"text": "It removes the state, because 7 is more than twice 3.", "correct": true, "feedback": "Correct. The cutoff is 2 × 3 = 6, and 7 exceeds it."},
+        {"text": "It keeps the state, because 7 is less than 3 squared.", "correct": false, "feedback": "Not quite. The rule multiplies by two; it does not square the MSPE of the treated state."},
+        {"text": "It removes the state, because the filter drops every state with a larger pre-treatment MSPE than the treated state.", "correct": false, "feedback": "Not quite. The conclusion is right, but that rule would be cut(1); cut(2) allows up to twice the MSPE of the treated state."}
+      ],
+      "explanation": "Section 8.4: cut(2) drops every placebo whose pre-treatment MSPE exceeds twice that of the treated state. Here the threshold is 6."
+    },
+    {
+      "id": "P23",
+      "type": "multi",
+      "concept": "The cut(2) filter (Section 8.4)",
+      "stem": "Which statements about the cut(2) filter in this tutorial are correct? (Select all that apply.)",
+      "options": [
+        {"text": "It keeps 20 of the 39 states, California included.", "correct": true, "feedback": "Correct. Nineteen placebo states are removed."},
+        {"text": "It moves California up the ranking.", "correct": false, "feedback": "Not quite. California already ranks first among all 39 states; the filter changes the comparison set, not its rank."},
+        {"text": "It raises the smallest attainable p-value from 0.026 to 0.050.", "correct": true, "feedback": "Correct. With 20 states, the floor is 1/20."},
+        {"text": "It can only strengthen the evidence for an effect.", "correct": false, "feedback": "Not quite. It buys comparable gaps at the cost of resolution: the smallest p-value rises."}
+      ],
+      "explanation": "Section 8.4 and the misconception card of Section 14: the filter keeps 20 states, California stays first, and p becomes 1/20 = 0.050. It trades resolution for comparability."
+    },
+    {
+      "id": "P24",
+      "type": "single",
+      "concept": "Pointwise p-values (Section 8.6)",
+      "stem": "Proposition 99 was designed to lower sales. In the pointwise test with 20 retained states, which p-value is the relevant one, and what is its smallest possible value?",
+      "options": [
+        {"text": "The right-sided p-value, with a floor of 1/20 = 0.050", "correct": false, "feedback": "Not quite. The right-sided p-value looks for unusually large positive gaps; it stays near 1 when the effect is negative."},
+        {"text": "The two-sided p-value, with a floor of 1/39 = 0.026", "correct": false, "feedback": "Not quite. After cut(2), only 20 states remain, so no pointwise p-value can fall below 1/20."},
+        {"text": "The left-sided p-value, with a floor of 0", "correct": false, "feedback": "Not quite. California always counts itself, so the p-value cannot fall to zero."},
+        {"text": "The left-sided p-value, with a floor of 1/20 = 0.050", "correct": true, "feedback": "Correct. A program meant to reduce sales calls for the left-sided test, and with 20 states its floor is 0.050."}
+      ],
+      "explanation": "Section 8.6: the left-sided p-value counts retained states whose gap is at least as small as that of California. It sits at its floor of 0.050 in 9 of the 12 years."
+    },
+    {
+      "id": "P25",
+      "type": "single",
+      "concept": "Designing the in-time placebo (Section 9.1)",
+      "stem": "Why can the in-time placebo of the tutorial not use a fake start in 1984?",
+      "options": [
+        {"text": "The fake start must leave exactly four fake post-treatment years before the real program.", "correct": false, "feedback": "Not quite. The length of the fake period is a choice; the obstacle lies in the data."},
+        {"text": "Proposition 99 was approved by the voters of California in 1984.", "correct": false, "feedback": "Not quite. Voters approved it in November 1988."},
+        {"text": "mlsynth requires at least 19 pre-treatment years for every fit it runs.", "correct": false, "feedback": "Not quite. The fake start in 1985 uses only 15 fitting years and works."},
+        {"text": "No beer data exist for 1980–1983, so the beer average would be undefined.", "correct": true, "feedback": "Correct. With a fake start in 1984, the beer window would end in 1983, before any beer data exist."}
+      ],
+      "explanation": "Section 9.1: beer data start only in 1984, so a window of 1980–1983 contains no data. The year 1985 is the earliest fake start that keeps all four covariates."
+    },
+    {
+      "id": "P26",
+      "type": "single",
+      "concept": "Reading the in-time placebo (Section 9.2)",
+      "stem": "With a fake start in 1985, the fake gaps for 1985–1988 average −5.97 packs, while the gaps over 1989–2000 average −18.75. How should this result be read?",
+      "options": [
+        {"text": "It supports the timing only in part: fake gaps about one third of the effect appear before the program.", "correct": true, "feedback": "Correct. A sound in-time placebo shows small fake gaps and no break at the fake date; here both conditions hold only in part."},
+        {"text": "The test fails completely, so Proposition 99 had no effect on cigarette sales at all.", "correct": false, "feedback": "Not quite. The gap after 1989 is about three times the fake gap; the test questions the timing, not the existence of an effect."},
+        {"text": "The test passes cleanly, because only fake gaps of exactly zero would be a problem for it.", "correct": false, "feedback": "Not quite. Fake gaps are rarely exactly zero, but gaps one third as large as the effect are not small."},
+        {"text": "The test shows that the effect began in 1985 because smokers anticipated the vote.", "correct": false, "feedback": "Not quite. Voters approved the measure in November 1988, so anticipation is an unlikely source of gaps that open in 1985."}
+      ],
+      "explanation": "Section 9.2 and the misconception card of Section 14: the fake gaps are 0.31 times the baseline ATT, and the gap already steps down at the fake date. The test gives partial support to the timing."
+    },
+    {
+      "id": "P27",
+      "type": "single",
+      "concept": "Leave-one-out robustness (Section 10)",
+      "stem": "When Utah, the largest donor, is dropped and the model is refitted, New Mexico takes over as the leading donor, and the pre-treatment RMSE rises from 1.754 to 2.584. What happens to the ATT?",
+      "options": [
+        {"text": "It turns positive, because the recipe has lost its main ingredient.", "correct": false, "feedback": "Not quite. The refit finds a new recipe, and the gap stays negative after 1988."},
+        {"text": "It stays close to the baseline, at −17.52 packs.", "correct": true, "feedback": "Correct. The fit worsens, yet the new recipe still yields a reduction close to the baseline of −18.98."},
+        {"text": "It doubles, because the remaining donors sell more than Utah.", "correct": false, "feedback": "Not quite. The ATT moves only from −18.98 to −17.52."},
+        {"text": "It cannot be computed, because Utah was needed to satisfy the weight constraints.", "correct": false, "feedback": "Not quite. Any set of nonnegative weights that sums to one satisfies the constraints; the refit simply finds another one."}
+      ],
+      "explanation": "Section 10: dropping Utah gives New Mexico a weight of 0.614 and an ATT of −17.52, the smallest reduction among the five refits."
+    },
+    {
+      "id": "P28",
+      "type": "tf",
+      "concept": "The Stata cross-check (Section 11)",
+      "stem": "Stata computes its ATT of −19.00 from donor weights rounded to three decimals.",
+      "options": [
+        {"text": "True", "correct": true, "feedback": "Correct. Applying the rounded Stata weights by hand reproduces the Stata ATT of −19.0018."},
+        {"text": "False", "correct": false, "feedback": "Not quite. Section 11 shows that the routine that synth2 calls rounds the weights before it predicts the synthetic path."}
+      ],
+      "explanation": "Section 11: the Stata ATT rests on weights rounded to three decimals, which, together with small optimizer differences, explains the gap of 0.02 packs to the mlsynth ATT."
+    },
+    {
+      "id": "P29",
+      "type": "multi",
+      "concept": "Fit and credibility across estimators (Section 12)",
+      "stem": "The outcome-only fit has a pre-treatment RMSE of 1.656, the baseline 1.754, and CLUSTERSC 1.503 with 11 negative weights. Which statements are correct? (Select all that apply.)",
+      "options": [
+        {"text": "A lower pre-treatment RMSE does not by itself make an estimator more credible.", "correct": true, "feedback": "Correct. Fit is necessary, but it does not certify the counterfactual."},
+        {"text": "Negative weights let the counterfactual extrapolate beyond the donors.", "correct": true, "feedback": "Correct. Without the simplex constraints, the synthetic path can leave the range of the donors."},
+        {"text": "The outcome-only fit must give the strongest placebo evidence, because it fits better than the baseline.", "correct": false, "feedback": "Not quite. Its placebo test ranks California only third (p = 0.077)."},
+        {"text": "The weights of CLUSTERSC satisfy the simplex constraints.", "correct": false, "feedback": "Not quite. Eleven of its weights are negative, and they sum to 0.918."}
+      ],
+      "explanation": "Section 12 and the misconception card of Section 14: a closer fit need not yield stronger evidence. CLUSTERSC buys its fit with signed weights that extrapolate."
+    },
+    {
+      "id": "P30",
+      "type": "multi",
+      "concept": "Limitations (Section 15.3)",
+      "stem": "Which facts limit what the estimate of −18.98 packs can tell us? (Select all that apply.)",
+      "options": [
+        {"text": "The outcome counts taxed packs sold, so cross-border purchases can make sales fall faster than smoking.", "correct": true, "feedback": "Correct. Sales are not smoking."},
+        {"text": "The data end in 2000.", "correct": true, "feedback": "Correct. The tutorial cannot say what happened to the effect after 2000."},
+        {"text": "Proposition 10 raised the state cigarette tax again in January 1999.", "correct": true, "feedback": "Correct. The gaps of 1999 and 2000 cannot be credited to Proposition 99 alone."},
+        {"text": "California ranks first in the in-space placebo test.", "correct": false, "feedback": "Not quite. That is evidence for the effect, not a limitation."}
+      ],
+      "explanation": "Section 15.3: limitations come from the data (the end in 2000, sales instead of smoking), the policy context (Proposition 10), the method, and the software."
+    }
+  ],
+  "exam": [
+    {
+      "id": "E01",
+      "type": "single",
+      "concept": "The counterfactual question (Sections 1 and 4)",
+      "stem": "Suppose a city introduces a soda tax in 2015. Soda sales in the city are 12 percent lower in 2016–2020 than in 2010–2014, and soda sales also fall in most other cities over the same years. What is the main problem with reading the 12 percent drop as the effect of the tax?",
+      "options": [
+        {"text": "The drop must first be divided by the number of years after the tax before it can be read as an effect.", "correct": false, "feedback": "Revisit how an effect is defined as a difference from a counterfactual, not as a rate per year (Sections 1 and 5.3)."},
+        {"text": "Cities without the tax are untreated, so their trends say nothing about the city with the tax.", "correct": false, "feedback": "Revisit Section 4, which asks what untreated units can tell us about the treated one."},
+        {"text": "The drop combines the effect of the tax with the decline that would have happened without it.", "correct": true, "feedback": "Correct. Sales were falling elsewhere too, so a before-and-after change also captures the common decline."},
+        {"text": "A before-and-after comparison is valid only when the outcome is measured in levels rather than in percent.", "correct": false, "feedback": "Revisit the counterfactual question of Section 1: the unit of the outcome does not decide whether a comparison is valid."}
+      ],
+      "explanation": "Sections 1 and 4: the effect is the difference between what happened and what would have happened without the policy. When the outcome falls everywhere, a before-and-after change overstates the effect."
+    },
+    {
+      "id": "E02",
+      "type": "single",
+      "concept": "Naive comparisons and difference-in-differences (Section 4)",
+      "stem": "California averaged 116.21 packs per capita over 1970–1988 and 60.35 over 1989–2000. The average of the 38 donor states fell from 130.57 to 102.06 packs over the same periods. Which value is the difference-in-differences estimate?",
+      "options": [
+        {"text": "−27.35 packs", "correct": true, "feedback": "Correct. California changes by −55.86 and the donor average by −28.51, so the difference in the two changes is −27.35."},
+        {"text": "−55.86 packs", "correct": false, "feedback": "Revisit which changes the difference-in-differences compares (Section 4)."},
+        {"text": "−84.37 packs", "correct": false, "feedback": "Revisit which changes the difference-in-differences compares (Section 4)."},
+        {"text": "−28.51 packs", "correct": false, "feedback": "Revisit which changes the difference-in-differences compares (Section 4)."}
+      ],
+      "explanation": "Section 4: (60.35 − 116.21) − (102.06 − 130.57) = −55.86 − (−28.51) = −27.35. The estimate relies on parallel trends, which the data for 1970–1988 contradict."
+    },
+    {
+      "id": "E03",
+      "type": "tf",
+      "concept": "The donor pool (Key concepts, concept 2; Section 5.4)",
+      "stem": "Suppose a donor state with positive weight raised its own cigarette tax sharply in 1992. The gaps of California after 1992 would then overstate the reduction caused by Proposition 99.",
+      "options": [
+        {"text": "True", "correct": false, "feedback": "Revisit the assumption of no donor contamination and how a donor enters synthetic sales (Sections 5.3 and 5.4)."},
+        {"text": "False", "correct": true, "feedback": "Correct. The tax would lower the sales of the donor, which pulls synthetic California down and shrinks the gap, so the reduction is understated, not overstated."}
+      ],
+      "explanation": "Sections 5.3 and 5.4: synthetic sales are a weighted average of donor sales. A donor whose own policy lowers its sales lowers the counterfactual, so the gap, actual minus synthetic, becomes less negative than the true effect."
+    },
+    {
+      "id": "E04",
+      "type": "single",
+      "concept": "The synthetic outcome (Section 5.1)",
+      "stem": "Suppose the four donors that receive positive weight sold 55, 70, 95, and 140 packs per capita in some year, and the weights are nonnegative and sum to one. Which value can the synthetic sales <b>not</b> take in that year?",
+      "options": [
+        {"text": "56 packs", "correct": false, "feedback": "Revisit what values a weighted average with nonnegative weights that sum to one can take (Section 5.1)."},
+        {"text": "90 packs", "correct": false, "feedback": "Revisit what values a weighted average with nonnegative weights that sum to one can take (Section 5.1)."},
+        {"text": "139 packs", "correct": false, "feedback": "Revisit what values a weighted average with nonnegative weights that sum to one can take (Section 5.1)."},
+        {"text": "50 packs", "correct": true, "feedback": "Correct. A convex combination cannot fall below the lowest donor, 55 packs, so 50 is out of reach."}
+      ],
+      "explanation": "Section 5.1: with nonnegative weights that sum to one, the synthetic control interpolates between donors. In any year, it lies between the lowest and the highest sales of its donors."
+    },
+    {
+      "id": "E05",
+      "type": "multi",
+      "concept": "Donor weights (Section 7.3)",
+      "stem": "Synthetic California gives Utah 0.335, Nevada 0.236, Montana 0.202, Colorado 0.160, and Connecticut 0.068, and zero to the other 33 donors. Which statements are correct? (Select all that apply.)",
+      "options": [
+        {"text": "The five weights sum to one, up to rounding.", "correct": true, "feedback": "Correct. 0.335 + 0.236 + 0.202 + 0.160 + 0.068 = 1.001, which is one up to rounding."},
+        {"text": "Utah supplies about one third of the synthetic sales in every year.", "correct": false, "feedback": "Revisit how a weight differs from the share of synthetic sales that a donor contributes (Equation 2, Section 5.3)."},
+        {"text": "Low average sales help explain why Utah receives the largest weight.", "correct": true, "feedback": "Correct. Most donors sell more than California, so a donor with low sales is needed to pull the weighted average down to its level."},
+        {"text": "The 33 states with zero weight play no role in the synthetic sales in any year.", "correct": true, "feedback": "Correct. Synthetic sales are a weighted average, so a donor with zero weight contributes nothing."}
+      ],
+      "explanation": "Section 7.3: the weights describe the recipe, not the share of sales. Utah has a weight of about one third, but because it sells little, it contributes only about one fifth to one quarter of synthetic sales in each year."
+    },
+    {
+      "id": "E06",
+      "type": "single",
+      "concept": "Predictors and their windows (Sections 5.2 and 6.2)",
+      "stem": "Why must every predictor of the baseline be measured before 1989?",
+      "options": [
+        {"text": "The data contain no covariate values after 1988, so later windows would be empty.", "correct": false, "feedback": "Revisit the coverage table of Section 3.2, and ask what a predictor window is meant to capture."},
+        {"text": "Later values may already contain the effect, which the counterfactual would then absorb.", "correct": true, "feedback": "Correct. The counterfactual must be built from information that the program could not have changed."},
+        {"text": "A window after 1988 would shorten the pre-treatment period below 19 years.", "correct": false, "feedback": "Revisit what the predictor windows and the pre-treatment period each describe (Sections 5.2 and 6.2)."},
+        {"text": "Predictors measured after 1988 would make the donor weights sum to more than one in those years.", "correct": false, "feedback": "Revisit the constraints on the donor weights, which do not depend on the predictor windows (Section 5.2)."}
+      ],
+      "explanation": "Sections 5.2 and 6.2: the weights are chosen to resemble California before the program. Matching on post-treatment values would make synthetic California copy part of the effect, which biases the gap toward zero."
+    },
+    {
+      "id": "E07",
+      "type": "single",
+      "concept": "Predictor weights (Section 5.2)",
+      "stem": "In Equation 1, what does a large predictor weight \\( v_m \\) do?",
+      "options": [
+        {"text": "It gives more donor weight to the donors with large values of predictor \\( m \\).", "correct": false, "feedback": "Revisit what the objective of Equation 1 penalizes (Section 5.2)."},
+        {"text": "It makes a mismatch on predictor \\( m \\) costly, so the fit matches it more closely.", "correct": true, "feedback": "Correct. The weight \\( v_m \\) multiplies the squared mismatch on predictor \\( m \\) in the objective."},
+        {"text": "It lengthens the window of years over which predictor \\( m \\) is averaged before the fit.", "correct": false, "feedback": "Revisit where the windows are set: in the configuration, not in Equation 1 (Sections 5.2 and 6.2)."},
+        {"text": "It raises the value of predictor \\( m \\) for synthetic California.", "correct": false, "feedback": "Revisit how the synthetic value \\( \\hat X_{1m} \\) is computed from the donor weights (Section 5.2)."}
+      ],
+      "explanation": "Equation 1: the objective adds \\( v_m (X_{1m} - \\hat X_{1m})^2 \\) over the predictors, so a large \\( v_m \\) pushes the donor weights toward a close match on predictor \\( m \\)."
+    },
+    {
+      "id": "E08",
+      "type": "single",
+      "concept": "The gap (Section 5.3)",
+      "stem": "The gap of California is −7.59 packs per capita in 1989. What does this number say?",
+      "options": [
+        {"text": "California sold 7.59 packs per capita fewer in 1989 than in 1988.", "correct": false, "feedback": "Revisit what the gap compares in Equation 2 (Section 5.3)."},
+        {"text": "Synthetic California sold 7.59 packs per capita fewer than California in 1989.", "correct": false, "feedback": "Revisit what the gap compares in Equation 2 (Section 5.3)."},
+        {"text": "Sales in California fell by 7.59 percent in 1989.", "correct": false, "feedback": "Revisit what the gap compares in Equation 2 (Section 5.3)."},
+        {"text": "California sold 7.59 packs per capita fewer than synthetic California did in 1989.", "correct": true, "feedback": "Correct. The gap is actual minus synthetic sales, so a negative value means fewer packs than the counterfactual."}
+      ],
+      "explanation": "Section 5.3: the gap is \\( Y_{1t} - \\hat Y_{1t}^{N} \\), in packs per capita. A gap of −7.59 in 1989 means that California sold 7.59 packs fewer than its counterfactual in the first year of the program."
+    },
+    {
+      "id": "E09",
+      "type": "single",
+      "concept": "The ATT (Section 5.3)",
+      "stem": "Suppose a synthetic control study has six post-treatment years with gaps of −2, −7, −9, −12, −14, and −16 packs per capita. What is the ATT?",
+      "options": [
+        {"text": "−10 packs", "correct": true, "feedback": "Correct. The six gaps sum to −60, and −60 / 6 = −10."},
+        {"text": "−11.6 packs", "correct": false, "feedback": "Revisit how Equation 3 turns the post-treatment gaps into one number (Section 5.3)."},
+        {"text": "−16 packs", "correct": false, "feedback": "Revisit how Equation 3 turns the post-treatment gaps into one number (Section 5.3)."},
+        {"text": "−60 packs", "correct": false, "feedback": "Revisit how Equation 3 turns the post-treatment gaps into one number (Section 5.3)."}
+      ],
+      "explanation": "Equation 3 (Section 5.3): the ATT averages all post-treatment gaps: (−2 − 7 − 9 − 12 − 14 − 16) / 6 = −10."
+    },
+    {
+      "id": "E10",
+      "type": "tf",
+      "concept": "The counterfactual (Sections 1 and 5.3)",
+      "stem": "After 1988, the sales of synthetic California estimate a path that no data set observes.",
+      "options": [
+        {"text": "True", "correct": true, "feedback": "Correct. The counterfactual is never observed; synthetic California estimates it from donor sales."},
+        {"text": "False", "correct": false, "feedback": "Revisit what the counterfactual is and whether any data set observes it (Sections 1 and 5.3)."}
+      ],
+      "explanation": "Sections 1 and 5.3: no data set observes the sales that California would have recorded without the program. Synthetic sales estimate that path from a weighted average of donors."
+    },
+    {
+      "id": "E11",
+      "type": "multi",
+      "concept": "Identifying assumptions (Section 5.4)",
+      "stem": "Which statements are assumptions on which the synthetic control estimate for California relies? (Select all that apply.)",
+      "options": [
+        {"text": "Sales in California and in the average donor state move in parallel before 1989.", "correct": false, "feedback": "Revisit which design needs this assumption, and how synthetic control replaces it (Sections 4 and 5.1)."},
+        {"text": "The program does not change sales in the donor states.", "correct": true, "feedback": "Correct. This is the assumption of no interference."},
+        {"text": "Sales in California do not respond to the program before it starts.", "correct": true, "feedback": "Correct. This is the assumption of no anticipation."},
+        {"text": "Each donor state has the same level of sales as California.", "correct": false, "feedback": "Revisit how the weights combine donors whose sales differ from those of California (Section 5.1)."}
+      ],
+      "explanation": "Section 5.4: synthetic control needs no interference and no anticipation, among other assumptions. It does not need parallel trends with the simple average, because the weights build a better comparison."
+    },
+    {
+      "id": "E12",
+      "type": "single",
+      "concept": "Pre-treatment fit (Key concepts, concept 5; Section 7.2)",
+      "stem": "Synthetic California has a pre-treatment root mean squared error (RMSE) of 1.754 packs per capita, and California averaged 116.21 packs per capita over 1970–1988. Which reading of the RMSE is correct?",
+      "options": [
+        {"text": "Synthetic California misses actual California by 1.754 packs in each year from 1970 to 1988.", "correct": false, "feedback": "Revisit what the RMSE summarizes and in which unit (Key concepts, concept 5; Section 7.2)."},
+        {"text": "The gaps after 1988 can be read as effects only if they stay within 1.754 packs of zero.", "correct": false, "feedback": "Revisit what the RMSE summarizes and in which unit (Key concepts, concept 5; Section 7.2)."},
+        {"text": "The typical yearly miss before 1989 is small, less than 2 percent of the average level of sales in those years.", "correct": true, "feedback": "Correct. 1.754 / 116.21 is about 1.5 percent, so the typical miss is small relative to sales."},
+        {"text": "About 1.754 percent of the variation in sales before 1989 is left unexplained by the synthetic control.", "correct": false, "feedback": "Revisit what the RMSE summarizes and in which unit (Key concepts, concept 5; Section 7.2)."}
+      ],
+      "explanation": "Key concepts, concept 5, and Section 7.2: the RMSE is the typical miss in packs. At 1.754 packs, it is about 1.5 percent of mean sales of 116.21; single years can miss by more, up to 5.90 packs in 1970."
+    },
+    {
+      "id": "E13",
+      "type": "tf",
+      "concept": "A long pre-treatment period (Section 5.4)",
+      "stem": "Synthetic California is fitted on 19 pre-treatment years, and a long, well-fitted pre-treatment period makes it unlikely that the close match is a coincidence.",
+      "options": [
+        {"text": "True", "correct": true, "feedback": "Correct. A match that holds for many years is hard to obtain by chance."},
+        {"text": "False", "correct": false, "feedback": "Revisit the last assumption in the list of Section 5.4."}
+      ],
+      "explanation": "Section 5.4: nineteen years of close fit make a chance match unlikely, while a short or poorly fitted period would undermine the counterfactual."
+    },
+    {
+      "id": "E14",
+      "type": "tf",
+      "concept": "Predictor weights V (Section 7.4)",
+      "stem": "Suppose a synthetic control puts almost all of V on the age share and almost none on the retail price. This shows that the retail price has little influence on cigarette sales.",
+      "options": [
+        {"text": "True", "correct": false, "feedback": "Revisit what the predictor weights measure, and whether they are identified (Section 7.4)."},
+        {"text": "False", "correct": true, "feedback": "Correct. V only tunes the fit, and it is not identified here, so a small entry says nothing about the influence of a predictor on sales."}
+      ],
+      "explanation": "Section 7.4: different V produce almost the same synthetic California, so V cannot rank predictors by importance. Report it for transparency only."
+    },
+    {
+      "id": "E15",
+      "type": "single",
+      "concept": "Predictor balance in logarithms (Section 7.4)",
+      "stem": "California has an average log GDP per capita of 10.0766 over 1980–1988, and synthetic California 9.8585. Which statement is closest to the truth?",
+      "options": [
+        {"text": "Synthetic California has a GDP per capita about 2 percent lower.", "correct": false, "feedback": "Revisit how a gap in logarithms translates into a gap in levels (Section 7.4)."},
+        {"text": "Synthetic California has a GDP per capita about 22 percent lower.", "correct": false, "feedback": "Revisit how a gap in logarithms translates into a gap in levels (Section 7.4)."},
+        {"text": "Synthetic California has a GDP per capita about 20 percent lower.", "correct": true, "feedback": "Correct. The gap is 0.218 log points, and \\( e^{-0.218} \\approx 0.80 \\), so GDP per capita is about 20 percent lower."},
+        {"text": "Synthetic California has a GDP per capita about 0.2 percent lower.", "correct": false, "feedback": "Revisit how a gap in logarithms translates into a gap in levels (Section 7.4)."}
+      ],
+      "explanation": "Section 7.4: 9.8585 − 10.0766 = −0.218 log points, and \\( e^{-0.218} \\approx 0.804 \\), about 20 percent lower. The percent gap of the logs (−2.16 percent) hides this large gap in levels."
+    },
+    {
+      "id": "E16",
+      "type": "single",
+      "concept": "The ATT in percent (Section 7.6)",
+      "stem": "Suppose a treated region averaged 80 units per capita per year before a reform and 45 units after it, and its ATT over the post-reform years is −15 units. How large is the reduction relative to the mean synthetic outcome after the reform?",
+      "options": [
+        {"text": "33.3 percent", "correct": false, "feedback": "Revisit how the ATT in percent is computed (Section 7.6)."},
+        {"text": "25 percent", "correct": true, "feedback": "Correct. The mean synthetic outcome is 45 + 15 = 60, and 15 / 60 = 25 percent."},
+        {"text": "15 percent", "correct": false, "feedback": "Revisit how the ATT in percent is computed (Section 7.6)."},
+        {"text": "18.8 percent", "correct": false, "feedback": "Revisit how the ATT in percent is computed (Section 7.6)."}
+      ],
+      "explanation": "Section 7.6: the synthetic outcome equals the actual outcome minus the gap, so its mean after the reform is 45 − (−15) = 60. The reduction is 15 / 60 = 25 percent."
+    },
+    {
+      "id": "E17",
+      "type": "single",
+      "concept": "The MSPE ratio (Section 8.1)",
+      "stem": "Two placebo states have the same post-treatment MSPE of 200. State X has a pre-treatment MSPE of 2, and state Y has a pre-treatment MSPE of 20. How do they compare in the ranking?",
+      "options": [
+        {"text": "Y ranks above X, because its larger pre-treatment errors signal a larger shock.", "correct": false, "feedback": "Revisit what the denominator of the MSPE ratio rewards (Equation 4, Section 8.1)."},
+        {"text": "They tie, because the ranking uses only the post-treatment MSPE.", "correct": false, "feedback": "Revisit which statistic the in-space placebo test ranks (Equation 4, Section 8.1)."},
+        {"text": "Y ranks above X, because its ratio is 0.1 against 0.01.", "correct": false, "feedback": "Revisit how the ratio of Equation 4 is formed (Section 8.1)."},
+        {"text": "X ranks above Y, because its ratio is 100 against 10.", "correct": true, "feedback": "Correct. 200 / 2 = 100 and 200 / 20 = 10, so the better-fitted state has the larger ratio."}
+      ],
+      "explanation": "Equation 4: the ratio divides the post-treatment MSPE by the pre-treatment MSPE. With equal numerators, the state that fitted better before the treatment date has the larger ratio."
+    },
+    {
+      "id": "E18",
+      "type": "single",
+      "concept": "The MSPE ratio (Section 8.1)",
+      "stem": "Suppose a placebo state has a pre-treatment RMSE of 2 packs and a post-treatment RMSE of 18 packs. What is its MSPE ratio?",
+      "options": [
+        {"text": "81", "correct": true, "feedback": "Correct. The MSPEs are 2² = 4 and 18² = 324, and 324 / 4 = 81."},
+        {"text": "16", "correct": false, "feedback": "Revisit how Equation 4 builds the MSPE ratio from the errors of the two periods (Section 8.1)."},
+        {"text": "320", "correct": false, "feedback": "Revisit how Equation 4 builds the MSPE ratio from the errors of the two periods (Section 8.1)."},
+        {"text": "9", "correct": false, "feedback": "Revisit how Equation 4 builds the MSPE ratio from the errors of the two periods (Section 8.1)."}
+      ],
+      "explanation": "Equation 4: the MSPE is the square of the RMSE, so the ratio is 18² / 2² = 324 / 4 = 81. The RMSPE ratio, 18 / 2 = 9, is its square root."
+    },
+    {
+      "id": "E19",
+      "type": "single",
+      "concept": "The permutation p-value (Sections 8.1 and 8.3)",
+      "stem": "Suppose 18 states remain in a placebo test, and the treated state has the second-largest MSPE ratio among them. What is its permutation p-value?",
+      "options": [
+        {"text": "0.111", "correct": true, "feedback": "Correct. Two states, the treated one included, have a ratio at least as large: 2 / 18 = 0.111."},
+        {"text": "0.056", "correct": false, "feedback": "Revisit which states count in Equation 5 (Section 8.1)."},
+        {"text": "0.118", "correct": false, "feedback": "Revisit which states count in Equation 5 (Section 8.1)."},
+        {"text": "0.059", "correct": false, "feedback": "Revisit which states count in Equation 5 (Section 8.1)."}
+      ],
+      "explanation": "Equation 5: \\( p = \\frac{1}{N} \\sum_j \\mathbf{1}[r_j \\geq r_1] \\), where the treated state counts itself. With rank 2 among 18 states, p = 2 / 18 = 0.111."
+    },
+    {
+      "id": "E20",
+      "type": "tf",
+      "concept": "Reading the permutation p-value (Sections 8.1 and 12)",
+      "stem": "Between two estimators fitted to the same data, the one whose placebo test gives the smaller permutation p-value must also give the larger estimated reduction in packs.",
+      "options": [
+        {"text": "True", "correct": false, "feedback": "Revisit what the permutation p-value measures, and compare the estimates and placebo ranks of Section 12."},
+        {"text": "False", "correct": true, "feedback": "Correct. The p-value reflects a rank among placebo ratios, not the size of the effect; in Section 12, the outcome-only fit has a larger ATT but a weaker placebo rank than the baseline."}
+      ],
+      "explanation": "Sections 8.1 and 12: the p-value depends on how the treated ratio ranks among placebo ratios. The outcome-only fit gives −19.51 packs with rank 3 of 39 (p = 0.077), while the baseline gives −18.98 with rank 1 (p = 0.026)."
+    },
+    {
+      "id": "E21",
+      "type": "single",
+      "concept": "Two designs of the placebo test (Section 8.2)",
+      "stem": "The built-in placebo test of mlsynth leaves California out of the donor pool of every placebo fit. What is the reason for this design?",
+      "options": [
+        {"text": "The data contain no sales for California after 1988, so it cannot serve as a placebo donor.", "correct": false, "feedback": "Revisit why the treated state might matter inside a placebo donor pool (Section 8.2)."},
+        {"text": "Otherwise the effect of the program could leak into the placebo counterfactuals.", "correct": true, "feedback": "Correct. After 1988, the sales of California contain the effect, so a placebo control that used California would inherit part of it."},
+        {"text": "California would otherwise receive the largest weight in every placebo fit.", "correct": false, "feedback": "Revisit why the treated state might matter inside a placebo donor pool (Section 8.2)."},
+        {"text": "Leaving California out guarantees that California ranks first.", "correct": false, "feedback": "Revisit what the design protects against, and what decides the rank (Sections 8.2 and 8.3)."}
+      ],
+      "explanation": "Section 8.2: the built-in test keeps the treated unit out of the placebo pools, so its post-1988 sales cannot contaminate them. The loop of the tutorial keeps California in the pools only to match the Stata design."
+    },
+    {
+      "id": "E22",
+      "type": "single",
+      "concept": "The cut(2) filter (Section 8.4)",
+      "stem": "Suppose the treated state has a pre-treatment MSPE of 2.4, and five placebo states have pre-treatment MSPEs of 1.0, 3.5, 4.6, 5.0, and 9.6. How many of these placebo states does the cut(2) filter remove?",
+      "options": [
+        {"text": "4 states", "correct": false, "feedback": "Revisit how the cut(2) rule turns the fit of the treated state into a threshold, and which states it drops (Section 8.4)."},
+        {"text": "3 states", "correct": false, "feedback": "Revisit how the cut(2) rule turns the fit of the treated state into a threshold, and which states it drops (Section 8.4)."},
+        {"text": "2 states", "correct": true, "feedback": "Correct. The threshold is 2 × 2.4 = 4.8, and only 5.0 and 9.6 exceed it."},
+        {"text": "1 state", "correct": false, "feedback": "Revisit how the cut(2) rule turns the fit of the treated state into a threshold, and which states it drops (Section 8.4)."}
+      ],
+      "explanation": "Section 8.4: cut(2) drops every placebo whose pre-treatment MSPE exceeds twice that of the treated state. Here the threshold is 2 × 2.4 = 4.8, so the states at 5.0 and 9.6 are removed."
+    },
+    {
+      "id": "E23",
+      "type": "multi",
+      "concept": "The placebo cutoff (Section 8.4)",
+      "stem": "An analyst tightens the placebo cutoff from 2 to 1.5, so a placebo state is kept only if its pre-treatment MSPE is at most 1.5 times that of California. Which consequences follow? (Select all that apply.)",
+      "options": [
+        {"text": "The smallest attainable p-value cannot fall.", "correct": true, "feedback": "Correct. The floor is one over the number of remaining states, and that number cannot grow."},
+        {"text": "Placebo states with large MSPE ratios are the first to be removed.", "correct": false, "feedback": "Revisit which statistic the cutoff looks at (Section 8.4)."},
+        {"text": "California may lose its first place in the ranking.", "correct": false, "feedback": "Revisit whether removing placebo states can push the treated state down the ranking (Section 8.4)."},
+        {"text": "The remaining placebo states are, on average, at least as well fitted before 1989 as under cut(2).", "correct": true, "feedback": "Correct. Only states with a pre-treatment MSPE up to 1.5 times that of California survive."},
+        {"text": "The pre-treatment MSPE of California can change, because the filter refits the model.", "correct": false, "feedback": "Revisit what the filter does and does not change (Section 8.4)."}
+      ],
+      "explanation": "Section 8.4: a stricter cutoff removes more poorly fitted placebos, judged by their pre-treatment MSPE. The comparison set cannot grow, so the floor of the p-value cannot fall, and the remaining gaps are more comparable. The fit and the rank of California are unchanged."
+    },
+    {
+      "id": "E24",
+      "type": "single",
+      "concept": "Pointwise p-values (Section 8.6)",
+      "stem": "Suppose that in one post-treatment year, 25 states remain, and the treated state has a gap of −20 packs. One placebo state has a gap of +24 packs, and all other placebo gaps lie between −15 and +15. Which statement is correct for that year?",
+      "options": [
+        {"text": "The right-sided p-value is the relevant one, because the most extreme placebo gap is positive.", "correct": false, "feedback": "Revisit which gaps each version of the pointwise test counts (Section 8.6)."},
+        {"text": "Both p-values are at their floor, because no placebo has a gap below −20.", "correct": false, "feedback": "Revisit which gaps each version of the pointwise test counts (Section 8.6)."},
+        {"text": "The two-sided p-value is at its floor, while the left-sided p-value is twice as large.", "correct": false, "feedback": "Revisit which gaps each version of the pointwise test counts (Section 8.6)."},
+        {"text": "The left-sided p-value is at its floor, while the two-sided p-value is twice as large.", "correct": true, "feedback": "Correct. Only the treated state has a gap of −20 or less (p = 1/25), but two states have an absolute gap of 20 or more (−20 and +24) (p = 2/25)."}
+      ],
+      "explanation": "Section 8.6: the left-sided version counts gaps at or below −20 (only the treated state, 1/25), while the two-sided version counts absolute gaps of 20 or more (2/25)."
+    },
+    {
+      "id": "E25",
+      "type": "single",
+      "concept": "Designing the in-time placebo (Section 9.1)",
+      "stem": "With a fake start in 1985, why do sales in 1988 leave the list of predictors?",
+      "options": [
+        {"text": "Sales in 1988 already contain the effect of Proposition 99.", "correct": false, "feedback": "Revisit how Section 9.1 builds the predictors for a fake start."},
+        {"text": "The fake-date design drops every lagged sales predictor and keeps only the four covariates.", "correct": false, "feedback": "Revisit how Section 9.1 builds the predictors for a fake start."},
+        {"text": "Every predictor must be measured before the fake start, and 1988 lies after it.", "correct": true, "feedback": "Correct. Under the fake design, 1985–1988 play the role of treatment years, so they cannot serve as predictors."},
+        {"text": "A fake start shortens every predictor window to a single year.", "correct": false, "feedback": "Revisit how Section 9.1 builds the predictors for a fake start."}
+      ],
+      "explanation": "Section 9.1: the in-time placebo treats 1985 as the start, so every predictor must be measured before 1985. The covariate windows end in 1984, and the lag for 1988 is dropped."
+    },
+    {
+      "id": "E26",
+      "type": "single",
+      "concept": "Reading the in-time placebo (Section 9.2)",
+      "stem": "Suppose an in-time placebo gives a mean fake gap of −2 packs before the real start and a mean gap of −20 packs after it, close to its baseline ATT. How does this compare with the tutorial, where the mean fake gap was 0.31 times the baseline ATT?",
+      "options": [
+        {"text": "The ratio is 0.10, smaller than in the tutorial, so the support for the timing is stronger.", "correct": true, "feedback": "Correct. −2 / −20 = 0.10, a fake gap one tenth as large as the effect, against about one third in the tutorial."},
+        {"text": "The ratio is 10, larger than in the tutorial, so the support for the timing is weaker.", "correct": false, "feedback": "Revisit how Section 9.2 compares the fake gaps with the effect, and what a smaller or a larger comparison means for the timing."},
+        {"text": "The ratio is 0.10, smaller than in the tutorial, so the support for the timing is weaker.", "correct": false, "feedback": "Revisit how Section 9.2 compares the fake gaps with the effect, and what a smaller or a larger comparison means for the timing."},
+        {"text": "The ratio is 10, larger than in the tutorial, so the support for the timing is stronger.", "correct": false, "feedback": "Revisit how Section 9.2 compares the fake gaps with the effect, and what a smaller or a larger comparison means for the timing."}
+      ],
+      "explanation": "Section 9.2: the tutorial compares the mean fake gap with the effect: −5.97 / −18.98 ≈ 0.31. A ratio of 0.10 means smaller fake gaps relative to the effect, which supports the timing more strongly."
+    },
+    {
+      "id": "E27",
+      "type": "single",
+      "concept": "Leave-one-out robustness (Section 10)",
+      "stem": "The five leave-one-out refits give ATTs between −19.29 and −17.52 packs, against a baseline of −18.98. What does this range show?",
+      "options": [
+        {"text": "The true effect lies between −19.29 and −17.52 packs with 95 percent probability.", "correct": false, "feedback": "Revisit what the leave-one-out check changes and what it tests (Section 10)."},
+        {"text": "No single donor drives the estimate: dropping any one moves the ATT by less than 1.5 packs.", "correct": true, "feedback": "Correct. The largest change, without Utah, is 1.46 packs."},
+        {"text": "The range shows that the effect of Proposition 99 grew steadily over time, from 1989 to 2000.", "correct": false, "feedback": "Revisit what the leave-one-out check changes and what it tests (Section 10)."},
+        {"text": "The estimate no longer depends on the choice of predictors, since the ATT barely moves.", "correct": false, "feedback": "Revisit what the leave-one-out check changes and what it tests (Section 10)."}
+      ],
+      "explanation": "Section 10: each refit drops one positive-weight donor. The ATT stays within 1.46 packs of the baseline, so the result does not rest on any single donor. The range is not a confidence interval."
+    },
+    {
+      "id": "E28",
+      "type": "tf",
+      "concept": "The Stata cross-check (Section 11)",
+      "stem": "The R-squared values of Stata (0.974) and mlsynth (0.976) differ because the two programs use different definitions, not because their fits differ.",
+      "options": [
+        {"text": "True", "correct": true, "feedback": "Correct. With the same definition, the two programs agree to four decimals."},
+        {"text": "False", "correct": false, "feedback": "Revisit how Section 11 reconciles the two R-squared values."}
+      ],
+      "explanation": "Section 11: mlsynth divides by the variation of actual sales in California, while synth2 divides by the variation of synthetic California. Computed both ways from the same gaps, the values are 0.976 and 0.974."
+    },
+    {
+      "id": "E29",
+      "type": "multi",
+      "concept": "Comparing estimators (Section 12)",
+      "stem": "Four estimators give ATTs of −18.98 (baseline), −19.51 (outcome only), −15.61 (SDID), and −21.39 (CLUSTERSC with PCR). Which conclusions are supported? (Select all that apply.)",
+      "options": [
+        {"text": "All four estimators find a large reduction in sales.", "correct": true, "feedback": "Correct. Every estimate is a reduction of more than 15 packs per capita per year."},
+        {"text": "On the same data, the choice of estimator moves the answer by several packs.", "correct": true, "feedback": "Correct. The estimates span almost 6 packs, from −21.39 to −15.61."},
+        {"text": "The baseline is the true effect, and the other three estimates are wrong.", "correct": false, "feedback": "Revisit what the tour can and cannot say about which estimate is right (Section 12)."},
+        {"text": "The most negative estimate comes from an estimator that allows negative weights.", "correct": true, "feedback": "Correct. CLUSTERSC with PCR places no sign constraint on its weights."},
+        {"text": "Because the estimates differ, none of them is informative about the program.", "correct": false, "feedback": "Revisit what the four estimates agree on (Section 12)."}
+      ],
+      "explanation": "Section 12: all four estimators target the ATT for California, and all find a large reduction, but their weighting rules put their answers several packs apart."
+    },
+    {
+      "id": "E30",
+      "type": "multi",
+      "concept": "Limitations and external validity (Sections 15.2 and 15.3)",
+      "stem": "A health agency in another state wants to use the result of the tutorial to forecast the effect of a similar program at home. Which cautions are justified? (Select all that apply.)",
+      "options": [
+        {"text": "Because 38 donor states built the counterfactual, the estimate already averages the effect over those states.", "correct": false, "feedback": "Revisit which unit the estimate describes and what role the donors play (Sections 5.4 and 15.2)."},
+        {"text": "Because the leave-one-out ATTs stay between −19.29 and −17.52 packs, the effect at home would fall in that range.", "correct": false, "feedback": "Revisit what the leave-one-out check tests, and for which unit (Sections 10 and 15.2)."},
+        {"text": "The estimate covers a tax combined with anti-smoking education, not a tax alone.", "correct": true, "feedback": "Correct. The program bundled both measures, so the estimate speaks to the combination."},
+        {"text": "Smoking habits and cigarette prices differ across states, so the same program could have a smaller or a larger effect at home.", "correct": true, "feedback": "Correct. The ATT describes California; other states could respond differently."}
+      ],
+      "explanation": "Sections 15.2 and 15.3: the estimate is an ATT for one state and one bundled program. It is a benchmark from one case, not a forecast for every state."
+    }
+  ]
+}
