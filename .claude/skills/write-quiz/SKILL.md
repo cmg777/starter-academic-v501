@@ -294,6 +294,6 @@ Every quiz page this skill builds includes the focus sounds player. It is part o
 - A run changes no other files.
 
 ## Version
-- **Version:** 3.2 (site tutorials, 2026-12-07; 3.1 adds focus sounds; 3.2 makes the eight-sound player a required part of every quiz)
+- **Version:** 3.3 (site tutorials, 2026-12-07; 3.1 adds focus sounds; 3.2 makes the eight-sound player a required part of every quiz; 3.3: `inspect_tutorial.py` reads numbered learning-objective lists and skips "Key concepts at a glance")
 - **History:** metricsAI write-quiz v1.0 (2026-10-15) → macro102 v2.1 (2026-11-18, 21 chapters) →
   carlos-mendez.org tutorials v3.0 (pilot: python_sc101)

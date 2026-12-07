@@ -35,7 +35,7 @@ MIN_ITEMS, MAX_ITEMS, PASS_PCT, MIN_PER_ITEM = 20, 30, 80, 1.5
 # "##" sections that are not thematic units (matched on the title without its number)
 NOT_THEMATIC = re.compile(
     r"^(abstract|overview|introduction|setup.*|.*imports?|try it yourself.*|.*interactive.*lab.*|"
-    r"common misconceptions|summary.*|key takeaways|takeaways|exercises|references|further reading|"
+    r"common misconceptions|summary.*|key takeaways|takeaways|key concepts.*|exercises|references|further reading|"
     r"appendix.*|acknowledg.*)$", re.I)
 OUT_OF_SCOPE = re.compile(r"^(references|further reading|setup.*|.*imports?)$", re.I)
 CARD_RE = re.compile(r'class="learn-card[^"]*\b(predict|proof|misconception|solution)-card')
@@ -117,7 +117,7 @@ def inspect(slug: str) -> dict:
         elif not NOT_THEMATIC.match(bare):
             sections.append({"title": title, "lines": [a, b], "stata_only": bool(STATA_RE.search(bare))})
 
-    # Learning objectives: bullets under a heading that mentions "learning objectives" / "learning goals"
+    # Learning objectives: bullets or numbered items under a heading that mentions "learning objectives" / "learning goals"
     goals = []
     for i, line in enumerate(lines, start=1):
         if i not in mask and re.match(r"^#{2,4} .*learning (objectives|goals)", line, re.I):
@@ -125,8 +125,9 @@ def inspect(slug: str) -> dict:
                 nxt = lines[j]
                 if nxt.startswith("#"):
                     break
-                if re.match(r"^\s*[-*] ", nxt):
-                    goals.append({"line": j + 1, "text": re.sub(r"\*\*|`", "", nxt.strip()[2:])})
+                m = re.match(r"^\s*(?:[-*]|\d+\.) +(.*)$", nxt)   # bullets or a numbered list
+                if m:
+                    goals.append({"line": j + 1, "text": re.sub(r"\*\*|`", "", m.group(1).strip())})
             break
 
     cards = {"predict": [], "proof": [], "misconception": [], "solution": []}
