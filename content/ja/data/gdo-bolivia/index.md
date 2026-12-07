@@ -1,6 +1,10 @@
 ---
 data_type: portal
 region: bolivia
+# DS4Bolivia (retired 2026-12-08; this observatory is its successor)
+aliases:
+  - "/ja/data/ds4bolivia/"
+  - "/ja/projects/ds4bolivia/"
 date: "2026-10-29T00:00:00Z"
 external_link: ""
 image:

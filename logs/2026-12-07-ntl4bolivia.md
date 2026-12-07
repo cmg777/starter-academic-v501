@@ -21,9 +21,11 @@ cards): a 2560×1440 WebP (q90, ~200 KB) composed in three layers.
   municipal, departmental and national boundaries from `datasets/_shared/boundaries/bolivia343.geojson`; x squeezed
   by cos(mid-latitude). City labels at their real coordinates (La Paz, Cochabamba, Santa Cruz, Sucre, Tarija,
   Trinidad).
-- Background, AI: "twilight limb" (dark Earth disk with a teal rim and a gold dawn tint), one of three candidates
-  generated with the Codex CLI (`codex exec`, `image_generation` feature, ChatGPT login), 1672×941, upscaled; no
-  text, map or lights in it. The post's credit line says the background is AI-made and holds no data.
+- Background, AI: "flowing contours" (abstract teal topographic lines over navy, warmed by an amber glow at the lower
+  right; replaced the "twilight limb" on 2026-12-08 at the owner's request for a more modern look), one of three
+  candidates generated with the Codex CLI (`codex exec`, `image_generation` feature, ChatGPT login), 1672×941,
+  upscaled; no text, map, stars or lights in it. The map carries a soft teal and amber halo (CSS drop-shadow). The
+  post's credit line says the background is AI-made and holds no data.
 - Text, HTML (Inter, the NTL4Bolivia site's font; headless Chrome at 1920×1080 × 4/3): eyebrow "OPEN DATA · EVERY
   MUNICIPALITY · CC BY 4.0", "NTL4Bolivia" with the amber 4 of the site logo, the project's name "The Subnational
   Nighttime Lights Atlas of Bolivia" ("Nighttime Lights" in the site's turquoise-to-gold gradient), "Yearly ·
@@ -52,3 +54,9 @@ datasets 1992–2024; monthly: two datasets April 1992 – December 2024; daily:
 Black Marble Google Earth Engine app, a viewer and not one of the datasets) in the summary and the first paragraph,
 with a new "Daily App (GEE)" button (ES "App diaria (GEE)" opening the app in Spanish; JA "日次アプリ（GEE）"). The CV
 lists NTL4Bolivia first under Databases (`content/cv/main.tex`, recompiled to `static/media/CV.pdf`, 11 pages).
+
+DS4Bolivia retired the same day (owner: the GeoDevelopment Observatory of Bolivia is its successor): its Data entry
+removed in EN/ES/JA; `/data/ds4bolivia/` and `/projects/ds4bolivia/` (and the `/es/`, `/ja/` forms) redirect to
+`/data/gdo-bolivia/` through aliases on the GDO-Bolivia entry; the GeoExplorer Bolivia web-app card links GDO-Bolivia
+instead; its CV line removed (CV.pdf rebuilt). The python_ml_random_forest tutorial still reads its data from the
+DS4Bolivia GitHub repository (code, not a link to the entry) and was left as is.

@@ -11,8 +11,8 @@ _build:
   render: never
   list: always
 links:
-  - name: "DS4Bolivia"
-    url: "/ja/data/ds4bolivia/"
+  - name: "GDO-Bolivia"
+    url: "/ja/data/gdo-bolivia/"
     icon_pack: fas
     icon: database
 ---
