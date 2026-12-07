@@ -327,28 +327,28 @@
     {
       "id": "P26",
       "type": "single",
-      "concept": "A violation of parallel trends (Section 12)",
-      "stem": "In the 2×2 lab, the true effect stays at 25.31 points, and the treated schools are set to improve 5 points more than the comparison schools even without the program. What does the DiD estimate report?",
+      "concept": "Collapsing the event study (Exercise 2)",
+      "stem": "Exercise 2 averages the GPA of each school over the four pre-treatment and the four post-treatment periods of the event-study data, then estimates a DiD. It finds 24.897 instead of the 2×2 estimate of 25.315. Why do the two differ?",
       "options": [
-        {"text": "About 25.31 points, because DiD removes the trend.", "correct": false, "feedback": "Not quite. DiD removes only the trend shared by both groups. An extra trend of the treated schools stays in the estimate."},
-        {"text": "About 20.31 points, because the extra trend is subtracted.", "correct": false, "feedback": "Not quite. The comparison group cannot reveal a trend that only the treated schools have, so nothing subtracts it."},
-        {"text": "About 30.31 points, and a much larger standard error flags the problem.", "correct": false, "feedback": "Not quite. The slider moves group means, not noise, so the standard error stays at 0.585. Nothing in the output warns you."},
-        {"text": "About 30.31 points, a bias of +5 that the standard error does not reveal.", "correct": true, "feedback": "Correct. The violation passes one for one into the estimate, and the standard error stays at 0.585."}
+        {"text": "The collapsed estimate is biased, because averaging four periods discards information.", "correct": false, "feedback": "Not quite. Averaging smooths noise: the collapsed standard error (0.282) is about half the 2×2 one."},
+        {"text": "The two must be equal, so the difference reveals an error in the code.", "correct": false, "feedback": "Not quite. They need not match, because they come from different datasets."},
+        {"text": "Collapsing removes the school fixed effects, which changes the estimate.", "correct": false, "feedback": "Not quite. The collapsed regression still includes school effects."},
+        {"text": "The event-study file is a separate dataset; the collapsed DiD is the mean post-period minus the mean pre-period coefficient.", "correct": true, "feedback": "Correct. 25.05 − 0.15 ≈ 24.90, counting the zero reference period among the pre-period coefficients."}
       ],
-      "explanation": "Section 12: DiD rises to 30.31, a bias of exactly +5, with an unchanged standard error. Parallel trends must be argued from the design."
+      "explanation": "Exercise 2: the collapsed DiD (24.897) is the average of the four post-period event-study coefficients (25.05) minus the average of the four pre-period ones, counting the zero reference period (0.15). It comes from the eight-period file, not from the 2×2 data."
     },
     {
       "id": "P27",
       "type": "single",
-      "concept": "Anticipation (Section 12)",
-      "stem": "In the event-study lab, schools respond to the program one period early, so GPA in the treated schools already rises at \\( t = -1 \\). Why does this bias the event-study coefficients?",
+      "concept": "Event time in the event-study data (Section 11.1)",
+      "stem": "In the event-study data, the variable timeToTreat measures periods relative to the start of the program. What does it equal for the 25 comparison schools?",
       "options": [
-        {"text": "The program then has a larger true effect once it starts, which inflates the later coefficients.", "correct": false, "feedback": "Not quite. Anticipation changes the timing of the response, not the size of the true effect after the start."},
-        {"text": "The reference period already contains part of the effect, distorting every comparison with it.", "correct": true, "feedback": "Correct. Anticipation contaminates the period that every coefficient is compared with."},
-        {"text": "The comparison schools also start the program early, which removes the contrast between groups.", "correct": false, "feedback": "Not quite. Anticipation concerns the treated schools; the comparison schools never receive the program."},
-        {"text": "The leads stop being estimated, because the reference period \\( t = -1 \\) is dropped.", "correct": false, "feedback": "Not quite. The leads are still estimated; they are measured relative to a reference period that is no longer clean."}
+        {"text": "Zero in every period, because they never start the program.", "correct": false, "feedback": "Not quite. Zero marks the first treated period of a treated school."},
+        {"text": "Missing, because the comparison schools are never treated.", "correct": true, "feedback": "Correct. Event time is defined only for schools that adopt the program."},
+        {"text": "−1 in every period, so that they act as the reference period.", "correct": false, "feedback": "Not quite. The reference period is an event time of the treated schools, not a label for the comparison schools."},
+        {"text": "The same values as for the treated schools, from −4 to 3.", "correct": false, "feedback": "Not quite. Comparison schools have no treatment date to count from."}
       ],
-      "explanation": "Section 12: anticipation contaminates the reference period \\( t = -1 \\). Because every coefficient is measured relative to it, the event study and the pooled DiD are biased."
+      "explanation": "Section 11.1: timeToTreat runs from −4 to 3 for the 10 treated schools and is missing for the comparison schools, which are never treated."
     },
     {
       "id": "P28",
@@ -649,7 +649,7 @@
       "concept": "Comparing specifications in one table (Section 9.4)",
       "stem": "The table of Section 9.4 has three columns. Column (1), OLS with HC1: Treatment × Post 25.315 (0.615), R² 0.989. Column (2), TWFE with CRV1: Treatment × Post 25.315 (0.585), R² 0.995. Column (3), TWFE with CRV1 and the covariate: Treatment × Post 25.328 (0.605), Female Share −3.216 (8.700), R² 0.995. Which statements are correct? (Select all that apply.)",
       "options": [
-        {"text": "Columns (1) and (2) report the same estimate only by coincidence of rounding.", "correct": false, "feedback": "Revisit why the OLS and TWFE estimates agree in a balanced 2×2 panel (Section 7.2)."},
+        {"text": "Columns (1) and (2) report the same estimate only because both models use the same standard errors.", "correct": false, "feedback": "Revisit why the OLS and TWFE estimates agree in a balanced 2×2 panel (Section 7.2)."},
         {"text": "Column (3) adds a covariate and moves the DiD estimate by less than 0.02 points.", "correct": true, "feedback": "Correct. The estimate moves from 25.315 to 25.328."},
         {"text": "The standard error of the DiD estimate is largest in column (1).", "correct": true, "feedback": "Correct. 0.615 is larger than 0.585 and 0.605."},
         {"text": "The higher R² of the two fixed-effects columns shows that their DiD estimate is the more credible one.", "correct": false, "feedback": "Revisit what the fit of a model does and does not show about a DiD design (Sections 7.5 and 14.2)."},
@@ -699,39 +699,39 @@
     {
       "id": "E25",
       "type": "tf",
-      "concept": "Pre-trend tests (Sections 11.4 and 12)",
+      "concept": "Pre-trend tests (Sections 5.1 and 11.4)",
       "stem": "Suppose three pre-treatment coefficients are −0.6, −0.4, and −0.2 at \\( t = -4, -3, -2 \\), and none of them is statistically significant. If the same trend continues after the program, the DiD estimate from these data is biased upward.",
       "options": [
         {"text": "True", "correct": true, "feedback": "Correct. A steady pre-trend can stay inside the confidence intervals and, if it continues, pass into the estimate as an upward bias."},
-        {"text": "False", "correct": false, "feedback": "Revisit what a pre-trend test that passes does and does not show (Sections 11.4 and 12)."}
+        {"text": "False", "correct": false, "feedback": "Revisit what a pre-trend test that passes does and does not show (Section 11.4)."}
       ],
-      "explanation": "Sections 11.4 and 12: the treated schools gain about 0.2 points per period on the comparison schools before the program. If that continues, DiD attributes the extra gain to the program; in the lab, a slope of +0.2 leaves every lead insignificant but biases the pooled DiD by +0.70."
+      "explanation": "Sections 5.1 and 11.4: the treated schools gain about 0.2 points per period on the comparison schools before the program, yet no lead is significant, because pre-trend tests have limited power. If that gain continues, DiD attributes it to the program, so the estimate is biased upward."
     },
     {
       "id": "E26",
       "type": "single",
-      "concept": "Trends and the DiD estimate (Section 12)",
+      "concept": "Trends and the DiD estimate (Section 5.1)",
       "stem": "Suppose a program raises the outcome of the treated towns by 10 points, but without it the treated towns would have grown 3 points less than the comparison towns. About what will the DiD estimate report?",
       "options": [
-        {"text": "About 10 points, because the comparison group removes every trend.", "correct": false, "feedback": "Revisit what DiD assumes about the trends of the two groups (Sections 5.1 and 12)."},
+        {"text": "About 10 points, because the comparison group removes every trend.", "correct": false, "feedback": "Revisit what DiD assumes about the trends of the two groups (Section 5.1)."},
         {"text": "About 7 points, because the slower trend of the treated towns offsets part of the effect.", "correct": true, "feedback": "Correct. The violation of parallel trends passes one for one into the estimate: 10 − 3 = 7."},
-        {"text": "About 13 points, because the slower trend of the treated towns is added to the effect.", "correct": false, "feedback": "Revisit what DiD assumes about the trends of the two groups (Sections 5.1 and 12)."},
-        {"text": "About −3 points, because only the gap in trends is measured.", "correct": false, "feedback": "Revisit what DiD assumes about the trends of the two groups (Sections 5.1 and 12)."}
+        {"text": "About 13 points, because the slower trend of the treated towns is added to the effect.", "correct": false, "feedback": "Revisit what DiD assumes about the trends of the two groups (Section 5.1)."},
+        {"text": "About −3 points, because only the gap in trends is measured.", "correct": false, "feedback": "Revisit what DiD assumes about the trends of the two groups (Section 5.1)."}
       ],
-      "explanation": "Section 12: a violation of parallel trends passes one for one into the estimate. The treated towns would have fallen 3 points behind, so DiD reports about 10 − 3 = 7 points and understates the effect."
+      "explanation": "Section 5.1: DiD removes only the trend that both groups share. The treated towns would have fallen 3 points behind, so DiD reports about 10 − 3 = 7 points and understates the effect."
     },
     {
       "id": "E27",
       "type": "single",
-      "concept": "Anticipation (Section 12)",
-      "stem": "Suppose treated schools respond one period early, which raises their GPA by 2 points at \\( t = -1 \\), and from \\( t = 0 \\) on the program has its full effect. The event study uses \\( t = -1 \\) as the reference period. How does this change the estimated coefficients?",
+      "concept": "The study design (Section 3.1)",
+      "stem": "The tutorial calls its setting a clean 2×2 design. Which description fits it?",
       "options": [
-        {"text": "Every coefficient, leads included, rises by about 2 points.", "correct": false, "feedback": "Revisit how the event-study coefficients are normalized (Sections 11.2 and 12)."},
-        {"text": "Only the post-treatment coefficients fall by about 2 points.", "correct": false, "feedback": "Revisit how the event-study coefficients are normalized (Sections 11.2 and 12)."},
-        {"text": "Every coefficient, leads included, falls by about 2 points.", "correct": true, "feedback": "Correct. All coefficients are measured relative to a reference period that is 2 points too high."},
-        {"text": "Only the pre-treatment coefficients fall by about 2 points.", "correct": false, "feedback": "Revisit how the event-study coefficients are normalized (Sections 11.2 and 12)."}
+        {"text": "All 10 treated schools start the program at the same time, but a school may drop it again later.", "correct": false, "feedback": "Revisit how the tutorial describes its design (Section 3.1)."},
+        {"text": "The treated schools start the program at different times, and once a school starts, it stays treated.", "correct": false, "feedback": "Revisit how the tutorial describes its design (Section 3.1)."},
+        {"text": "All 10 treated schools start the program at the same time, and once a school starts, it stays treated.", "correct": true, "feedback": "Correct. Treatment timing is simultaneous, and treatment is an absorbing state."},
+        {"text": "All 10 treated schools start the program at the same time, and some comparison schools adopt it later.", "correct": false, "feedback": "Revisit how the tutorial describes its design (Section 3.1)."}
       ],
-      "explanation": "Section 12: anticipation contaminates the reference period, so every coefficient shifts down by the anticipation effect; in the lab, +5 of anticipation lowers every coefficient by 5."
+      "explanation": "Section 3.1: the design is clean because all 10 schools start at the same time (simultaneous timing) and treatment is absorbing: no treated school stops and no comparison school ever adopts it."
     },
     {
       "id": "E28",
@@ -760,15 +760,15 @@
     {
       "id": "E30",
       "type": "single",
-      "concept": "Pooled and dynamic effects (Sections 11 and 12)",
-      "stem": "Suppose a program starts in the same period for every treated school. The event study gives leads near zero and post-treatment coefficients of 30, 32, 34, and 36 points at \\( t = 0, 1, 2, 3 \\). About what will a pooled 2×2 DiD over the same four post-treatment periods report?",
+      "concept": "Manual and regression estimates (Sections 5 and 7.1)",
+      "stem": "The manual DiD from the four group means gives 25.32, while the regression coefficient is 25.315. Why do the two numbers differ?",
       "options": [
-        {"text": "About 33 points", "correct": true, "feedback": "Correct. With one adoption date, the pooled DiD averages the dynamic effects: (30 + 32 + 34 + 36) / 4 = 33."},
-        {"text": "About 30 points", "correct": false, "feedback": "Revisit how a pooled estimate combines the post-treatment periods (Section 12)."},
-        {"text": "About 36 points", "correct": false, "feedback": "Revisit how a pooled estimate combines the post-treatment periods (Section 12)."},
-        {"text": "About 132 points", "correct": false, "feedback": "Revisit how a pooled estimate combines the post-treatment periods (Section 12)."}
+        {"text": "The manual calculation rounds the four group means to two decimals before subtracting them.", "correct": true, "feedback": "Correct. With unrounded means the manual DiD is 25.315, exactly the regression coefficient."},
+        {"text": "The regression adds control variables that the manual calculation leaves out.", "correct": false, "feedback": "Revisit how the manual and the regression estimates are computed (Sections 5 and 7.1)."},
+        {"text": "The regression estimates the trend from both groups, not from the comparison schools alone.", "correct": false, "feedback": "Revisit how the manual and the regression estimates are computed (Sections 5 and 7.1)."},
+        {"text": "The regression weights the 25 comparison schools more heavily than the 10 treated schools.", "correct": false, "feedback": "Revisit how the manual and the regression estimates are computed (Sections 5 and 7.1)."}
       ],
-      "explanation": "Section 12: with a single adoption date, a pooled DiD averages the dynamic effects reasonably; in the lab, growing effects averaging 28.00 give a pooled DiD of 27.90."
+      "explanation": "Sections 5 and 7.1: the manual DiD with rounded means is 25.32; with unrounded means it is 25.315, exactly the regression coefficient of the interaction."
     }
   ]
 }

@@ -13,6 +13,7 @@ Run (from the site root):
 """
 
 import json
+import math
 import re
 import sys
 import warnings
@@ -162,8 +163,6 @@ check("E26 key 7 = 10 − 3; distractors 10 (trend ignored), 13 (trend added), �
 check("E24 scenario: lags 0.3, 0.5, 8.1, 8.4 (delay of about two periods)", max(0.3, 0.5) < 1 < min(8.1, 8.4))
 check("P21 B: female_share t ≈ −0.37 (−3.216 / 8.700)", f(-3.216 / 8.700) == "−0.37" and f(cov.tstat()["female_share"]) == "−0.37")
 check("P30 distractor: the common trend 10.88", f(trend_r) == "10.88")
-# P26: lab violation
-check("P26 key 30.31 = 25.31 + 5; distractors 25.31, 20.31", f(25.31 + 5) == "30.31" and post_has("30.31") and post_has("25.31"))
 # P29: scores above 100
 check("P29: 27 of 280 exceed 100, all treated and post", int((ev["gpa"] > 100).sum()) == 27 and len(ev) == 280
       and bool(((ev["gpa"] > 100) <= ((ev["treated"] == 1) & (ev["post"] == 1))).all()) and post_has("27 of the 280"))
@@ -172,11 +171,26 @@ check("P30 feedback: placebo 0.287 (p = 0.485)", f(plac.coef()["fake_txp"], 3) =
 # E22 / E24: event study
 check("E22 / E24 lags 25.03, 24.71, 24.77, 25.70", [f(esc[k]) for k in (0.0, 1.0, 2.0, 3.0)] == ["25.03", "24.71", "24.77", "25.70"])
 check("P25 explanation leads 0.34, −0.32, 0.59", [f(esc[k]) for k in (-4.0, -3.0, -2.0)] == ["0.34", "−0.32", "0.59"])
-check("E30 key 33 = mean(30, 32, 34, 36); distractors 30 (first), 36 (last), 132 (sum)",
-      sum((30, 32, 34, 36)) / 4 == 33 and sum((30, 32, 34, 36)) == 132)
-check("E30 explanation: lab growth, pooled 27.90 vs true 28.00", post_has("27.90") and post_has("28.00"))
-check("E25 explanation: lab pre-trend +0.2 gives bias +0.70", post_has("+0.70"))
 check("E17: 35 clusters, 10 treated, 70 observations", G == 35 and int(df.groupby("id")["treated"].first().sum()) == 10 and len(df) == 70)
+
+# Revision 2026-12-07 (labs out of scope): P26, P27, E27, E30 replaced; E25, E26 re-anchored
+ev_pre = ev[ev["post"] == 0].groupby(["id"])["gpa"].mean()
+coll = ev.groupby(["id", "post"], as_index=False).agg(gpa=("gpa", "mean"), treated=("treated", "first"))
+coll["txp"] = coll["treated"] * coll["post"]
+fit_col = pf.feols("gpa ~ txp | id + post", data=coll, vcov={"CRV1": "id"})
+post_avg = sum(esc[k] for k in (0.0, 1.0, 2.0, 3.0)) / 4
+pre_avg = sum(esc[k] for k in (-4.0, -3.0, -2.0)) / 4   # the zero reference period counts as the fourth
+check("P26: collapsed DiD 24.897 (SE 0.282) = avg post coefs 25.05 − avg pre coefs with the zero reference 0.15",
+      f(fit_col.coef()["txp"], 3) == "24.897" and f(fit_col.se()["txp"], 3) == "0.282" and f(post_avg) == "25.05"
+      and f(pre_avg) == "0.15" and math.isclose(post_avg - pre_avg, fit_col.coef()["txp"], abs_tol=1e-6) and post_has("24.897"))
+check("P27: timeToTreat is missing for every comparison school and runs −4 to 3 for treated ones",
+      ev.loc[ev["treated"] == 0, "timeToTreat"].isna().all() and sorted(ev.loc[ev["treated"] == 1, "timeToTreat"].unique()) == [-4, -3, -2, -1, 0, 1, 2, 3])
+check("E27: treatment is simultaneous and absorbing (every treated school starts at time 5 and stays treated)",
+      ev.loc[ev["treated"] == 1].groupby("id").apply(lambda g: g.loc[g["txp"] == 1, "time"].min()).nunique() == 1
+      and (ev.loc[(ev["treated"] == 1) & (ev["post"] == 1), "txp"] == 1).all() and (ev.loc[ev["treated"] == 0, "txp"] == 0).all())
+check("E30: manual DiD with rounded means 25.32; with unrounded means 25.315 = the regression coefficient",
+      f(did_r) == "25.32" and f(did, 3) == f(b["txp"], 3) == "25.315" and post_has("With unrounded means, the DiD is 25.315"))
+check("E25 / E26: re-anchored items cite Sections 5.1 and 11.4; the post states limited pre-test power", post_has("limited power to detect small violations"))
 
 # ---------------------------------------------------------------- 3. CLAIMS
 check("CLAIM: the comparison schools rose (P02)", cq > cp)
@@ -196,7 +210,6 @@ check("CLAIM: the post calls the TWFE R² of 0.995 unrealistically high, not a s
       post_has("unrealistically high") and post_has("the credibility comes from the design"))
 check("CLAIM: significant at 5 percent under all four (E16 C)", min(tstat.values()) > tcrit)
 check("CLAIM: post calls the event-study bars pointwise, not simultaneous (E19)", post_has("pointwise 95% confidence interval") and post_has("not a continuous or simultaneous band"))
-check("CLAIM: a continuing positive pre-trend biases DiD upward (E25; lab +0.2 → +0.70)", post_has("bias of +0.70"))
 check("CLAIM: already-treated units serve as controls under staggered TWFE (E28)", post_has("already-treated units end up serving as controls"))
 check("CLAIM: leads insignificant (all p > 0.17)", all(esp[k] > 0.17 for k in (-4.0, -3.0, -2.0)))
 check("CLAIM: lags stay between 24.71 and 25.70, first lag not the smallest (immediate, flat)",
@@ -206,7 +219,6 @@ check("CLAIM: treatment starts in the same period for every treated school (P28)
       ev.loc[ev["treated"] == 1].groupby("id").apply(lambda g: g.loc[g["post"] == 1, "time"].min()).nunique() == 1)
 check("CLAIM: post prints CRV3 is jackknife leave-one-school-out", post_has("leaving out one school at a time"))
 check("CLAIM: post says single-digit effects are typical in real programs (E29 C)", post_has("single-digit effects"))
-check("CLAIM: post says anticipation lowers every coefficient, leads included (E27)", post_has("Every coefficient, leads included, drops by 5"))
 check("CLAIM: post says the 10 treated clusters matter most (E17)", post_has("**10 treated clusters**"))
 
 # ---------------------------------------------------------------- report
