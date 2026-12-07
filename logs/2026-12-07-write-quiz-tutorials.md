@@ -97,3 +97,26 @@ The user asked for optional brain.fm-style background music during Practice and 
 - The pulse visibly deepens from Low to High in every style.
 
 **Tests:** `test_quiz.py` adds 21 focus checks; all 98 pass. The new viewport check found the panel 17 px off-screen at 375 px; that is fixed.
+
+## Follow-up: new focus sounds (same day)
+
+The user did not like the first three sounds (Focus, Calm, Noise) and asked for others to choose from.
+
+**Audition:** a local page offered nine new sounds, all synthesized in the browser, plus the pulse at Off, Low, Medium and High.
+
+**Chosen:**
+- with a beat: Lo-fi beats, Synth arpeggio, Kalimba groove;
+- ambient: Glass bells (the default) and Ambient piano;
+- nature: Ocean waves, Fireplace, Rain on a window.
+
+Deep drone was not chosen. The pulse stays, Off by default.
+
+**Design (`assets/_template.html`):**
+- A sound library (`FocusStyles`) builds each style as a kit: its own bus, a reverb made from a darkening noise impulse, and a ping-pong echo where needed.
+- Instruments: FM electric piano, a soft additive piano, FM glass bells, kalimba, a synth pluck, saw pads, a sine bass and synthesized drums. Nature sounds use seamless noise loops and scheduled events (waves, crackles, drops).
+- Notes are scheduled 3 seconds ahead on the audio clock and refilled every 250 ms.
+- The panel shows the eight sounds in a two-column grid and keeps itself inside the viewport, in width and in height.
+
+**Levels:** each style was rendered offline for 24 seconds and calibrated to about −20 dBFS RMS before the master gain, with peaks below 0.8 and no invalid samples.
+
+**Tests:** `test_quiz.py` checks the defaults (Glass bells, pulse Off), plays all eight sounds, turns the pulse on and off, and checks that the panel fits the viewport height. All 107 checks pass.

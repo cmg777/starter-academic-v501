@@ -46,14 +46,18 @@ real defect.
   - a header with "carlos-mendez.org · Tutorial quiz", the links "Back to the tutorial" (`../`) and
     "All tutorials" (`/tutorials/`), and the site copyright footer;
   - the certificate and report name the tutorial and the issuer "Carlos Mendez · carlos-mendez.org";
-  - **Focus sounds** (2026-12-07): optional background audio, synthesized in the browser with the Web
-    Audio API (no files, no licenses). A headphones button in the header and in the sticky quiz bar opens
-    one panel: Play/Pause, three styles (Focus: slowly changing chords with a 14 Hz amplitude pulse; Calm:
-    darker pads, 8 Hz; Noise: brown noise with a light rain layer, 10 Hz), pulse intensity (Low/Medium/High
-    = depth 0.2/0.4/0.65), and volume. Off by default, settings not stored, neutral wording (no health or
-    performance claims). It fades out over 4 seconds when a quiz ends (submit, finish, or time out).
-    Keys pressed inside the panel never drive the quiz. Levels: about −26 dBFS RMS at the default volume
-    of 40 percent and −19 dBFS at 100 percent, peaks below 0.5. `window.quizFocus.state()` is the test hook.
+  - **Focus sounds** (2026-12-07; sounds replaced the same day, chosen by the user from an audition of
+    nine): optional background audio, synthesized in the browser with the Web Audio API (no files, no
+    licenses). A headphones button in the header and in the sticky quiz bar opens one panel: Play/Pause,
+    eight sounds in a grid (Glass bells, the default; Ambient piano; Lo-fi beats; Synth arpeggio; Kalimba;
+    Ocean waves; Fireplace; Rain), a pulse (Off by default, then Low/Medium/High = amplitude-modulation
+    depth 0.2/0.4/0.65, at 32nd notes of the tempo for the sounds with a beat, 12 Hz for the ambient ones
+    and 10 Hz for nature), and volume. The sound library (`FocusStyles`) builds each style as a kit with
+    its own reverb and echo; notes are scheduled 3 seconds ahead on the audio clock. Each style is
+    calibrated to about −20 dBFS RMS before the master gain (about −26 dBFS at the default volume of 40
+    percent). Off by default, settings not stored, neutral wording (no health or performance claims). It
+    fades out over 4 seconds when a quiz ends (submit, finish, or time out). Keys pressed inside the
+    panel never drive the quiz. `window.quizFocus.state()` is the test hook.
 
   Engine bugs found while testing are fixed in the template, after which every existing quiz is rebuilt
   and retested.

@@ -196,14 +196,25 @@ with sync_playwright() as p:
           f"focus: Play starts the audio and fades in (context {s['context']}, gain {s['masterGain']:.3f})")
     check("playing" in page.get_attribute("#focus-toggle", "class"), "focus: header button marks playback")
     page.screenshot(path=str(OUT / "focus_panel_dark_375.png"))
-    for style, rate in (("calm", 8), ("noise", 10), ("focus", 14)):
+    s = focus_state(page)
+    check(s["style"] == "bells" and s["intensity"] == "off" and s["pulseDepth"] == 0,
+          f"focus: defaults are Glass bells with the pulse off ({s['style']}, {s['intensity']})")
+    styles = page.eval_on_selector_all("#focus-style [data-style]", "els => els.map(e => e.dataset.style)")
+    check(styles == ["bells", "piano", "lofi", "arp", "kalimba", "ocean", "fire", "rain"], f"focus: eight sound styles ({styles})")
+    rates = {"bells": 12, "piano": 12, "lofi": 9.9, "arp": 14.4, "kalimba": 12, "ocean": 10, "fire": 10, "rain": 10}
+    for style in styles[1:] + ["bells"]:
         page.click(f'#focus-style [data-style="{style}"]')
-        page.wait_for_timeout(1200)
+        page.wait_for_timeout(1000)
         s = focus_state(page)
-        check(s["on"] and s["style"] == style and s["pulseRate"] == rate and s["playingNodes"] > 0,
-              f"focus: style {style} plays with a {rate}-per-second pulse")
+        check(s["on"] and s["style"] == style and s["pulseRate"] == rates[style] and s["playingNodes"] > 0,
+              f"focus: style {style} plays (pulse rate {rates[style]} per second)")
     page.click('#focus-intensity [data-intensity="high"]')
     check(focus_state(page)["pulseDepth"] == 0.65, "focus: pulse intensity high")
+    page.click('#focus-intensity [data-intensity="off"]')
+    check(focus_state(page)["pulseDepth"] == 0, "focus: pulse can be turned off again")
+    page.click('#focus-intensity [data-intensity="high"]')
+    box = page.locator("#focus-panel").bounding_box()
+    check(box["y"] + box["height"] <= page.viewport_size["height"], f"focus: panel fits the viewport height ({box['y'] + box['height']:.0f})")
     page.wait_for_timeout(2500)  # let the fade-in after the last style switch finish
     g_before = focus_state(page)["masterGain"]
     page.eval_on_selector("#focus-volume", "el => { el.value = 10; el.dispatchEvent(new Event('input', { bubbles: true })); }")

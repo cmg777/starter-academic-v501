@@ -140,6 +140,11 @@ html:not([data-theme="dark"]) .book-nav a { border-color: #c9a03f; color: #3f6f9
 .fp-label { display: block; margin: .9rem 0 .4rem; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }
 .focus-panel .seg { display: flex; width: 100%; }
 .focus-panel .seg button { flex: 1; }
+.focus-panel { overflow-y: auto; overscroll-behavior: contain; }
+.fp-styles { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.fp-styles button { border: 1px solid var(--border); border-radius: 9px; background: var(--panel); color: var(--text-soft); padding: .42rem .6rem; font-size: .82rem; font-weight: 600; text-align: left; cursor: pointer; }
+.fp-styles button:hover, .fp-styles button:focus-visible { border-color: var(--accent); color: var(--text); }
+.fp-styles button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #050a12; }
 .fp-desc { margin: .45rem 0 0; font-size: .8rem; line-height: 1.4; color: var(--text-soft); min-height: 2.3em; }
 .fp-volume { display: flex; align-items: center; gap: .6rem; }
 .fp-volume i { color: var(--text-muted); font-size: .85rem; }
@@ -677,16 +682,22 @@ html[data-theme="dark"] .toast.warn i { color: #a14a00; }
   <p class="fp-note">Optional background audio to help you concentrate. It is off until you turn it on, and your browser generates it, so nothing is downloaded.</p>
   <button type="button" class="btn btn-primary fp-play" id="focus-play" aria-pressed="false"><i class="fa-solid fa-play" aria-hidden="true"></i><span id="focus-play-label">Play</span></button>
   <span class="fp-label" id="fp-style-label">Sound</span>
-  <div class="seg" role="group" aria-labelledby="fp-style-label" id="focus-style">
-    <button type="button" data-style="focus" aria-pressed="true">Focus</button>
-    <button type="button" data-style="calm" aria-pressed="false">Calm</button>
-    <button type="button" data-style="noise" aria-pressed="false">Noise</button>
+  <div class="fp-styles" role="group" aria-labelledby="fp-style-label" id="focus-style">
+    <button type="button" data-style="bells" aria-pressed="true">Glass bells</button>
+    <button type="button" data-style="piano" aria-pressed="false">Ambient piano</button>
+    <button type="button" data-style="lofi" aria-pressed="false">Lo-fi beats</button>
+    <button type="button" data-style="arp" aria-pressed="false">Synth arpeggio</button>
+    <button type="button" data-style="kalimba" aria-pressed="false">Kalimba</button>
+    <button type="button" data-style="ocean" aria-pressed="false">Ocean waves</button>
+    <button type="button" data-style="fire" aria-pressed="false">Fireplace</button>
+    <button type="button" data-style="rain" aria-pressed="false">Rain</button>
   </div>
   <p class="fp-desc" id="focus-desc"></p>
-  <span class="fp-label" id="fp-pulse-label">Pulse intensity</span>
+  <span class="fp-label" id="fp-pulse-label">Pulse</span>
   <div class="seg" role="group" aria-labelledby="fp-pulse-label" id="focus-intensity">
+    <button type="button" data-intensity="off" aria-pressed="true">Off</button>
     <button type="button" data-intensity="low" aria-pressed="false">Low</button>
-    <button type="button" data-intensity="medium" aria-pressed="true">Medium</button>
+    <button type="button" data-intensity="medium" aria-pressed="false">Medium</button>
     <button type="button" data-intensity="high" aria-pressed="false">High</button>
   </div>
   <label class="fp-label" for="focus-volume">Volume</label>
@@ -1474,11 +1485,465 @@ html[data-theme="dark"] .toast.warn i { color: #a14a00; }
 })();
 </script>
 <script>
-/* ---------- Focus sounds ----------
-   Optional background audio, synthesized live with the Web Audio API (no files, no licenses).
-   Three styles share one chain: source -> pulse (amplitude modulation) -> master (volume, fades)
-   -> compressor -> speakers. The pulse is a steady tremolo whose rate depends on the style and whose
-   depth is the "Pulse intensity" setting. Off by default; settings are not stored. The quiz calls
+/* Focus sounds: the styles, synthesized live with the Web Audio API (no files, no licenses).
+   Each style builds into a "kit": its own bus, reverb and echo, with a tick(until) function that
+   schedules notes on the audio clock up to a time horizon. The same code runs in an
+   OfflineAudioContext for level tests (tick once to the end, then render). */
+var FocusStyles = (function () {
+  "use strict";
+  var hz = function (m) { return 440 * Math.pow(2, (m - 69) / 12); };
+  var rand = function (a, b) { return a + Math.random() * (b - a); };
+  var pick = function (a) { return a[Math.floor(Math.random() * a.length)]; };
+  var clamp = function (x, a, b) { return Math.max(a, Math.min(b, x)); };
+  var expo = function (rate) { return -Math.log(1 - Math.random()) / rate; };
+
+  /* ---------- Buffers (cached per context) ---------- */
+  var cache = typeof WeakMap === "function" ? new WeakMap() : null;
+  function store(ctx) {
+    if (!cache) return ctx.__focusCache || (ctx.__focusCache = {});
+    var c = cache.get(ctx); if (!c) { c = {}; cache.set(ctx, c); } return c;
+  }
+
+  // Seamless noise loop: the last quarter second is crossfaded into the start.
+  function noiseBuffer(ctx, kind) {
+    var c = store(ctx), key = "noise-" + kind;
+    if (c[key]) return c[key];
+    var sr = ctx.sampleRate, n = Math.floor(sr * 6), f = Math.floor(sr * 0.25);
+    var b = ctx.createBuffer(2, n - f, sr);
+    for (var ch = 0; ch < 2; ch++) {
+      var r = new Float32Array(n), last = 0, b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+      for (var i = 0; i < n; i++) {
+        var w = Math.random() * 2 - 1;
+        if (kind === "brown") { last = (last + 0.02 * w) / 1.02; r[i] = last * 3.5; }
+        else if (kind === "pink") {
+          b0 = 0.99886 * b0 + w * 0.0555179; b1 = 0.99332 * b1 + w * 0.0750759; b2 = 0.969 * b2 + w * 0.153852;
+          b3 = 0.8665 * b3 + w * 0.3104856; b4 = 0.55 * b4 + w * 0.5329522; b5 = -0.7616 * b5 - w * 0.016898;
+          r[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.11; b6 = w * 0.115926;
+        } else r[i] = w;
+      }
+      var d = b.getChannelData(ch);
+      for (var j = 0; j < n - f; j++) d[j] = r[j];
+      for (var k = 0; k < f; k++) { var g = k / f; d[k] = r[k] * Math.sqrt(g) + r[n - f + k] * Math.sqrt(1 - g); }
+    }
+    return (c[key] = b);
+  }
+
+  // Reverb impulse: decaying noise that gets darker over time (a warm room, not a metallic one).
+  function impulse(ctx, sec, decay) {
+    var c = store(ctx), key = "ir-" + sec + "-" + decay;
+    if (c[key]) return c[key];
+    var sr = ctx.sampleRate, n = Math.floor(sr * sec), b = ctx.createBuffer(2, n, sr), pre = Math.floor(sr * 0.006);
+    for (var ch = 0; ch < 2; ch++) {
+      var d = b.getChannelData(ch), y = 0;
+      for (var i = 0; i < n; i++) {
+        var p = i / n, a = 0.75 - 0.65 * p;
+        y += a * ((Math.random() * 2 - 1) - y);
+        d[i] = y * Math.pow(1 - p, decay) * (i < pre ? i / pre : 1);
+      }
+    }
+    return (c[key] = b);
+  }
+
+  // Vinyl crackle: sparse clicks of random size over a faint hiss.
+  function crackleBuffer(ctx) {
+    var c = store(ctx);
+    if (c.crackle) return c.crackle;
+    var sr = ctx.sampleRate, n = Math.floor(sr * 7), b = ctx.createBuffer(2, n, sr);
+    for (var ch = 0; ch < 2; ch++) {
+      var d = b.getChannelData(ch);
+      for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * 0.012;
+      var clicks = Math.floor(7 * 9);
+      for (var k = 0; k < clicks; k++) {
+        var at = Math.floor(Math.random() * (n - 80)), amp = Math.pow(Math.random(), 3) * 0.9 + 0.05, s = Math.random() < 0.5 ? -1 : 1;
+        for (var j = 0; j < 60; j++) d[at + j] += s * amp * Math.exp(-j / 6) * (j % 2 ? -0.6 : 1);
+      }
+    }
+    return (c.crackle = b);
+  }
+
+  /* ---------- Kit: a style's bus, reverb and stereo echo ---------- */
+  function Kit(ctx, dest, opt) {
+    this.ctx = ctx; this.persist = []; this.t0 = ctx.currentTime + 0.06;
+    this.out = ctx.createGain(); this.out.gain.value = opt.level; this.out.connect(dest);
+    this.input = ctx.createGain(); this.input.connect(this.out);
+    this.persist.push(this.input);
+    if (opt.reverb) {
+      var conv = ctx.createConvolver(); conv.buffer = impulse(ctx, opt.reverb[0], opt.reverb[1]);
+      conv.connect(this.out); this.rv = conv; this.persist.push(conv);
+    }
+    if (opt.echo) {   // ping-pong: left at t, right at 2t, left at 3t, ...
+      var inp = ctx.createGain(), dl = ctx.createDelay(3), dr = ctx.createDelay(3), fb = ctx.createGain();
+      var m = ctx.createChannelMerger(2), tone = ctx.createBiquadFilter();
+      dl.delayTime.value = opt.echo[0]; dr.delayTime.value = opt.echo[0]; fb.gain.value = opt.echo[1];
+      tone.type = "lowpass"; tone.frequency.value = 2800;
+      inp.connect(dl); dl.connect(dr); dr.connect(fb); fb.connect(dl);
+      dl.connect(m, 0, 0); dr.connect(m, 0, 1); m.connect(tone); tone.connect(this.input);
+      if (this.rv) { var s = ctx.createGain(); s.gain.value = 0.5; tone.connect(s); s.connect(this.rv); this.persist.push(s); }
+      this.echo = inp; this.persist.push(inp, dl, dr, fb, m, tone);
+    }
+  }
+  Kit.prototype.node = function (n) { this.persist.push(n); return n; };
+  Kit.prototype.gain = function (v) { var g = this.ctx.createGain(); g.gain.value = v; return this.node(g); };
+  Kit.prototype.filter = function (type, f, q) {
+    var b = this.ctx.createBiquadFilter(); b.type = type; b.frequency.value = f; if (q != null) b.Q.value = q; return this.node(b);
+  };
+  // A mixer channel: gain, optional filters, then dry + reverb send + echo send.
+  Kit.prototype.channel = function (o) {
+    var inp = this.gain(o.gain == null ? 1 : o.gain), node = inp;
+    if (o.highpass) { var h = this.filter("highpass", o.highpass, 0.7); node.connect(h); node = h; }
+    if (o.lowpass) { var l = this.filter("lowpass", o.lowpass, o.q == null ? 0.7 : o.q); node.connect(l); node = l; inp.lp = l; }
+    node.connect(this.input);
+    if (o.rev && this.rv) { var s = this.gain(o.rev); node.connect(s); s.connect(this.rv); }
+    if (o.echo && this.echo) { var e = this.gain(o.echo); node.connect(e); e.connect(this.echo); }
+    return inp;
+  };
+  Kit.prototype.loop = function (kind, dest, offset) {
+    var s = this.ctx.createBufferSource();
+    s.buffer = kind === "crackle" ? crackleBuffer(this.ctx) : noiseBuffer(this.ctx, kind);
+    s.loop = true; s.connect(dest); s.start(this.t0, offset == null ? Math.random() * 5 : offset);
+    return this.node(s);
+  };
+  Kit.prototype.lfo = function (rate, depth, param, type) {
+    var o = this.ctx.createOscillator(), g = this.ctx.createGain();
+    o.type = type || "sine"; o.frequency.value = rate; g.gain.value = depth;
+    o.connect(g); g.connect(param); o.start(this.t0);
+    this.node(o); this.node(g);
+    return o;
+  };
+  Kit.prototype.kill = function () {
+    this.persist.forEach(function (n) { try { if (n.stop) n.stop(); } catch (e) {} try { n.disconnect(); } catch (e) {} });
+    try { this.out.disconnect(); } catch (e) {}
+    this.persist = [];
+  };
+
+  /* ---------- Per-note helpers ---------- */
+  function routed(K, node, dest, pan) {
+    if (pan && K.ctx.createStereoPanner) {
+      var p = K.ctx.createStereoPanner(); p.pan.value = pan; node.connect(p); p.connect(dest);
+    } else node.connect(dest);
+  }
+  function osc(K, type, f, t, end, dest) {
+    var o = K.ctx.createOscillator(); o.type = type; o.frequency.value = f;
+    o.connect(dest); o.start(t); o.stop(end);
+    return o;
+  }
+  function noiseHit(K, kind, t, end, dest) {
+    var s = K.ctx.createBufferSource(); s.buffer = noiseBuffer(K.ctx, kind);
+    s.connect(dest); s.start(t, Math.random() * 5); s.stop(end);
+    return s;
+  }
+  function amp(K, t, peak, attack, tau) {
+    var g = K.ctx.createGain();
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(peak, t + attack);
+    g.gain.setTargetAtTime(0, t + attack, tau);
+    return g;
+  }
+
+  /* ---------- Instruments ---------- */
+  // Electric piano: two-operator FM (ratio 1) with a short metallic tine on the attack.
+  function epiano(K, dest, t, m, v, dur, pan) {
+    var f = hz(m), end = t + dur + 0.9, a = amp(K, t, 0.2 * v, 0.006, 1.5);
+    a.gain.setTargetAtTime(0, t + dur, 0.14);
+    var car = osc(K, "sine", f, t, end, a), mod = K.ctx.createOscillator(), mg = K.ctx.createGain();
+    mod.frequency.value = f; mg.gain.setValueAtTime(f * (0.5 + 1.4 * v), t); mg.gain.setTargetAtTime(f * 0.07, t, 0.3);
+    mod.connect(mg); mg.connect(car.frequency); mod.start(t); mod.stop(end);
+    var tg = K.ctx.createGain(); tg.gain.setValueAtTime(0.035 * v, t); tg.gain.setTargetAtTime(0, t, 0.025);
+    tg.connect(a); osc(K, "sine", f * 7, t, t + 0.3, tg);
+    routed(K, a, dest, pan);
+  }
+  // Soft piano: a few harmonic partials, the higher ones dying first.
+  var PIANO = [[1, 1, 3.2], [2, 0.38, 2.0], [3, 0.16, 1.2], [4.02, 0.08, 0.75], [5.03, 0.04, 0.45]];
+  function piano(K, dest, t, m, v, pan) {
+    var f = hz(m), s = Math.pow(2, -(m - 60) / 24), out = K.ctx.createGain();
+    out.gain.setValueAtTime(0, t); out.gain.linearRampToValueAtTime(0.11 * v, t + 0.005);
+    PIANO.forEach(function (p) {
+      var g = K.ctx.createGain(); g.gain.setValueAtTime(p[1], t); g.gain.setTargetAtTime(0, t, p[2] * s);
+      g.connect(out); osc(K, "sine", f * p[0], t, t + 9 * s + 1, g);
+    });
+    routed(K, out, dest, pan);
+  }
+  // Glass bell: FM with an inharmonic modulator.
+  function bell(K, dest, t, m, v, pan) {
+    var f = hz(m), end = t + 7, a = amp(K, t, 0.075 * v, 0.003, 1.3);
+    var car = osc(K, "sine", f, t, end, a), mod = K.ctx.createOscillator(), mg = K.ctx.createGain();
+    mod.frequency.value = f * 3.5; mg.gain.setValueAtTime(f * 1.6 * v, t); mg.gain.setTargetAtTime(f * 0.1, t, 0.45);
+    mod.connect(mg); mg.connect(car.frequency); mod.start(t); mod.stop(end);
+    routed(K, a, dest, pan);
+  }
+  // Kalimba: a sine tine with a quick inharmonic overtone and a tiny click.
+  function kalimba(K, dest, t, m, v, pan) {
+    var f = hz(m), out = K.ctx.createGain(); out.gain.value = v;
+    var g1 = amp(K, t, 0.2, 0.002, 0.5); g1.connect(out); osc(K, "sine", f, t, t + 3, g1);
+    var g2 = amp(K, t, 0.05, 0.001, 0.05); g2.connect(out); osc(K, "sine", f * 5.9, t, t + 0.5, g2);
+    var g3 = amp(K, t, 0.04, 0.0005, 0.004), hp = K.ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 3000;
+    hp.connect(g3); g3.connect(out); noiseHit(K, "white", t, t + 0.05, hp);
+    routed(K, out, dest, pan);
+  }
+  // Synth pluck: two detuned saws through a resonant lowpass with a fast filter envelope.
+  function pluck(K, dest, t, m, v, pan) {
+    var f = hz(m), end = t + 1.2, a = amp(K, t, 0.07 * v, 0.003, 0.17), lp = K.ctx.createBiquadFilter();
+    lp.type = "lowpass"; lp.Q.value = 3; lp.frequency.setValueAtTime(500 + 2400 * v, t); lp.frequency.setTargetAtTime(320, t, 0.09);
+    lp.connect(a);
+    osc(K, "sawtooth", f, t, end, lp); osc(K, "sawtooth", f, t, end, lp).detune.value = 8;
+    routed(K, a, dest, pan);
+  }
+  // Pad: detuned saws with slow attack and release (filtered by its channel).
+  function pad(K, dest, t, m, dur, v) {
+    var f = hz(m), att = 1.4, rel = 2.2, g = K.ctx.createGain(), end = t + dur + rel * 2.5;
+    g.gain.setValueAtTime(0, t); g.gain.setTargetAtTime(0.035 * v, t, att / 3); g.gain.setTargetAtTime(0, t + dur, rel / 3);
+    g.connect(dest);
+    osc(K, "sawtooth", f, t, end, g).detune.value = -9; osc(K, "sawtooth", f, t, end, g).detune.value = 9;
+  }
+  function bass(K, dest, t, m, v, dur) {
+    var f = hz(m), a = amp(K, t, 0.3 * v, 0.008, 0.7), end = t + dur + 0.5;
+    a.gain.setTargetAtTime(0, t + dur, 0.06);
+    a.connect(dest); osc(K, "sine", f, t, end, a);
+    var tg = K.ctx.createGain(); tg.gain.value = 0.25; tg.connect(a); osc(K, "triangle", f, t, end, tg);
+  }
+  function kick(K, dest, t, v) {
+    var a = amp(K, t, 0.75 * v, 0.003, 0.12), o = osc(K, "sine", 120, t, t + 0.8, a);
+    o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(46, t + 0.11);
+    a.connect(dest);
+  }
+  function hat(K, dest, t, v) {
+    var a = amp(K, t, 0.13 * v, 0.001, 0.022), hp = K.ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 7000;
+    hp.connect(a); a.connect(dest); noiseHit(K, "white", t, t + 0.2, hp);
+  }
+  function snare(K, dest, t, v) {
+    var a = amp(K, t, 0.3 * v, 0.002, 0.07), bp = K.ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 1900; bp.Q.value = 0.7;
+    bp.connect(a); a.connect(dest); noiseHit(K, "white", t, t + 0.5, bp);
+    var b = amp(K, t, 0.18 * v, 0.002, 0.045); b.connect(dest); osc(K, "sine", 185, t, t + 0.4, b);
+  }
+  function shaker(K, dest, t, v) {
+    var a = amp(K, t, 0.1 * v, 0.012, 0.035), bp = K.ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 5500; bp.Q.value = 1.2;
+    bp.connect(a); a.connect(dest); noiseHit(K, "white", t, t + 0.3, bp);
+  }
+  // A held voice for drones: sine + soft triangle, breathing slowly.
+  function droneVoice(K, dest, m, g, breathe) {
+    var v = K.gain(g); v.connect(dest);
+    K.lfo(rand(0.03, 0.08), g * (breathe == null ? 0.45 : breathe), v.gain);
+    var o1 = K.node(K.ctx.createOscillator()), o2 = K.node(K.ctx.createOscillator()), tg = K.gain(0.45);
+    o1.type = "sine"; o2.type = "triangle"; o1.frequency.value = hz(m); o2.frequency.value = hz(m); o2.detune.value = 4;
+    o1.connect(v); o2.connect(tg); tg.connect(v); o1.start(K.t0); o2.start(K.t0);
+    return [o1, o2];
+  }
+
+  /* ---------- Schedulers ---------- */
+  function stepper(K, bpm, perBeat, fn) {
+    var step = 60 / bpm / perBeat, next = K.t0, i = 0;
+    return function (until) { while (next < until) { fn(i, next, step); i += 1; next += step; } };
+  }
+  function events(K, first, fn) {   // fn(t) returns the delay to the next event
+    var next = K.t0 + first;
+    return function (until) { while (next < until) next += Math.max(0.002, fn(next)); };
+  }
+  function all(list) { return function (until) { list.forEach(function (f) { f(until); }); }; }
+
+  /* ---------- Styles ---------- */
+  var S = {};
+
+  S.lofi = {
+    title: "Lo-fi beats", group: "beat", bpm: 74, level: 0.72,
+    desc: "Mellow electric piano chords, soft drums and vinyl crackle at a slow, relaxed tempo.",
+    kit: { reverb: [2.4, 3] },
+    build: function (K) {
+      var keys = K.channel({ rev: 0.22, lowpass: 3600 }), low = K.channel({ lowpass: 420 });
+      var drums = K.channel({ gain: 0.85, rev: 0.05, lowpass: 7000 });
+      K.loop("crackle", K.channel({ gain: 0.5, highpass: 900 }));
+      var CH = [{ b: 38, n: [53, 57, 60, 64] }, { b: 43, n: [53, 57, 59, 64] }, { b: 36, n: [52, 55, 59, 62] }, { b: 45, n: [55, 58, 61, 65] }];
+      var beat = 60 / 74, swing = beat * 0.09, PAN = [-0.3, -0.1, 0.1, 0.3];
+      return stepper(K, 74, 2, function (i, t) {
+        var s = i % 8, ch = CH[Math.floor(i / 8) % 4], tt = t + (s % 2 ? swing : 0) + rand(-0.006, 0.006);
+        if (s === 0 || s === 3) {
+          var dur = s === 0 ? beat * 1.3 : beat * 2.4, v = s === 0 ? rand(0.62, 0.75) : rand(0.45, 0.58);
+          ch.n.forEach(function (m, k) { epiano(K, keys, tt + k * 0.013, m, v * rand(0.9, 1.05), dur, PAN[k]); });
+        }
+        if (s === 0) bass(K, low, tt, ch.b, 0.85, beat * 1.6);
+        if (s === 4) bass(K, low, tt, ch.b + 7, 0.6, beat * 0.9);
+        if (s === 0 || s === 5 || (s === 7 && Math.random() < 0.3)) kick(K, drums, tt, s === 0 ? 0.85 : 0.6);
+        if (s === 2 || s === 6) snare(K, drums, tt, 0.55);
+        if (Math.random() > 0.08) hat(K, drums, tt, s % 2 ? 0.4 : 0.6);
+      });
+    }
+  };
+
+  S.arp = {
+    title: "Synth arpeggio", group: "beat", bpm: 108, level: 0.68,
+    desc: "A steady electronic arpeggio with echoes, a warm pad and a light kick.",
+    kit: { reverb: [3, 3], echo: [60 / 108 * 0.75, 0.38] },
+    build: function (K) {
+      var arp = K.channel({ rev: 0.2, echo: 0.35, lowpass: 5000 }), pads = K.channel({ rev: 0.4, lowpass: 1000 });
+      var low = K.channel({ lowpass: 380 }), drums = K.channel({ gain: 0.7, rev: 0.04 });
+      var CH = [{ b: 45, n: [57, 60, 64, 67] }, { b: 41, n: [53, 57, 60, 64] }, { b: 48, n: [55, 60, 62, 64] }, { b: 43, n: [55, 59, 62, 64] }];
+      var PAT = [0, 1, 2, 3, 4, 3, 2, 1, 0, 2, 1, 3, 2, 4, 3, 5], beat = 60 / 108;
+      return stepper(K, 108, 4, function (i, t, step) {
+        var s = i % 16, ch = CH[Math.floor(i / 32) % 4], tones = ch.n.concat(ch.n.map(function (m) { return m + 12; }));
+        pluck(K, arp, t, tones[PAT[s]], s % 4 === 0 ? 0.8 : 0.55, s % 2 ? 0.25 : -0.25);
+        if (i % 32 === 0) ch.n.forEach(function (m) { pad(K, pads, t, m, beat * 8, 1); });
+        if (s % 2 === 0) bass(K, low, t, ch.b, s % 4 === 0 ? 0.7 : 0.45, step * 1.5);
+        if (s % 4 === 0) kick(K, drums, t, 0.55);
+        if (s % 4 === 2) hat(K, drums, t, 0.4);
+      });
+    }
+  };
+
+  S.kalimba = {
+    title: "Kalimba groove", group: "beat", bpm: 90, level: 0.97,
+    desc: "A bright, slowly changing kalimba pattern over soft bass and shaker.",
+    kit: { reverb: [2.6, 3], echo: [60 / 90 * 0.75, 0.3] },
+    build: function (K) {
+      var kal = K.channel({ rev: 0.28, echo: 0.18 }), low = K.channel({ lowpass: 400 }), perc = K.channel({ gain: 0.8, rev: 0.06 });
+      var SC = [62, 64, 66, 69, 71, 74, 76, 78, 81], BASS = [38, 35, 43, 45], beat = 60 / 90;
+      var BASE = [0, null, 4, 2, 5, null, 4, null, 1, null, 3, 2, 6, 5, null, 3], motif = BASE.slice();
+      return stepper(K, 90, 2, function (i, t) {
+        var s = i % 16, cyc = Math.floor(i / 16), b = BASS[cyc % 4];
+        if (s === 0 && i > 0) {
+          if (cyc % 8 === 0) motif = BASE.slice();
+          else motif = motif.map(function (x) {
+            if (x != null && Math.random() < 0.2) x = clamp(x + pick([-1, 1]), 0, 8);
+            if (Math.random() < 0.06) x = x == null ? Math.floor(rand(0, 7)) : null;
+            return x;
+          });
+        }
+        if (motif[s] != null) kalimba(K, kal, t + rand(-0.004, 0.004), SC[motif[s]], rand(0.55, 0.85), rand(-0.4, 0.4));
+        if (s === 0 || s === 8) bass(K, low, t, b, 0.8, beat * 1.5);
+        if (s === 3 || s === 11) bass(K, low, t, b, 0.45, beat * 0.4);
+        shaker(K, perc, t, s % 2 ? 0.55 : 0.3);
+        if (s % 8 === 0) kick(K, perc, t, 0.45);
+      });
+    }
+  };
+
+  S.piano = {
+    title: "Ambient piano", group: "ambient", level: 1.9,
+    desc: "Soft piano notes that repeat on different cycles and overlap in a large room.",
+    kit: { reverb: [5, 2.6] },
+    build: function (K) {
+      var keys = K.channel({ rev: 0.65, lowpass: 5000 }), hum = K.channel({ rev: 0.5, lowpass: 600 });
+      droneVoice(K, hum, 41, 0.035); droneVoice(K, hum, 48, 0.022);
+      var V = [[53, 17.8], [57, 19.7], [60, 21.3], [64, 23.1], [65, 25.4], [67, 29.9], [72, 31.7], [69, 34.2]];
+      return all(V.map(function (v, k) {
+        return events(K, k === 2 ? 0.3 : rand(1.5, 12), function (t) {
+          piano(K, keys, t, v[0], rand(0.45, 0.75), rand(-0.5, 0.5));
+          return v[1] * rand(0.97, 1.03);
+        });
+      }));
+    }
+  };
+
+  S.bells = {
+    title: "Glass bells", group: "ambient", level: 2.2,
+    desc: "Sparse, high bell tones with echoes over a low drone.",
+    kit: { reverb: [4.5, 2.8], echo: [0.42, 0.35] },
+    build: function (K) {
+      var ch = K.channel({ rev: 0.5, echo: 0.35 }), hum = K.channel({ rev: 0.4, lowpass: 500 });
+      droneVoice(K, hum, 36, 0.04); droneVoice(K, hum, 43, 0.028); droneVoice(K, hum, 52, 0.012);
+      var SC = [72, 74, 76, 79, 81, 84, 86, 88], idx = 3;
+      return events(K, 0.4, function (t) {
+        idx = clamp(idx + pick([-2, -1, 1, 2]), 0, 7);
+        bell(K, ch, t, SC[idx], rand(0.45, 0.8), rand(-0.6, 0.6));
+        if (Math.random() < 0.3) bell(K, ch, t + rand(0.18, 0.35), SC[clamp(idx + pick([-3, -2, 2, 3]), 0, 7)], rand(0.35, 0.6), rand(-0.6, 0.6));
+        return rand(0.9, 3.2);
+      });
+    }
+  };
+
+  S.ocean = {
+    title: "Ocean waves", group: "nature", level: 0.73,
+    desc: "Waves that rise and fall on both sides over a low surf rumble.",
+    kit: {},
+    build: function (K) {
+      var rum = K.gain(0.5), rlp = K.filter("lowpass", 220); K.loop("brown", rlp); rlp.connect(rum); rum.connect(K.input);
+      return all([-0.55, 0.55].map(function (pan, k) {
+        var body = K.gain(0.07), lp = K.filter("lowpass", 320), hiss = K.gain(0.004), hp = K.filter("highpass", 2500);
+        var p = K.ctx.createStereoPanner ? K.node(K.ctx.createStereoPanner()) : K.gain(1);
+        if (p.pan) p.pan.value = pan;
+        K.loop("pink", lp); lp.connect(body); body.connect(p);
+        K.loop("white", hp); hp.connect(hiss); hiss.connect(p);
+        p.connect(K.input);
+        return events(K, k === 0 ? 0.2 : rand(3, 5), function (t) {
+          var P = rand(7, 12), rise = P * rand(0.35, 0.5), peak = rand(0.55, 1), fall = (P - rise) / 3;
+          body.gain.setTargetAtTime(peak, t, rise / 3); lp.frequency.setTargetAtTime(rand(1500, 2600), t, rise / 3);
+          hiss.gain.setTargetAtTime(peak * 0.1, t + rise * 0.5, rise / 4);
+          body.gain.setTargetAtTime(0.07, t + rise, fall); lp.frequency.setTargetAtTime(320, t + rise, fall);
+          hiss.gain.setTargetAtTime(0.004, t + rise * 1.05, fall);
+          return P * rand(0.9, 1.1);
+        });
+      }));
+    }
+  };
+
+  function crack(K, dest, t, scale) {
+    var pop = Math.random() < 0.06, bp = K.ctx.createBiquadFilter();
+    bp.type = "bandpass"; bp.frequency.value = pop ? rand(350, 800) : rand(1500, 6000); bp.Q.value = pop ? 2 : rand(0.8, 2.5);
+    var g = K.ctx.createGain(), a = scale * (pop ? 0.9 : Math.pow(Math.random(), 2) * 0.6 + 0.06);
+    g.gain.setValueAtTime(a, t); g.gain.setTargetAtTime(0, t, pop ? 0.012 : rand(0.0015, 0.005));
+    bp.connect(g); routed(K, g, dest, rand(-0.6, 0.6)); noiseHit(K, "white", t, t + 0.1, bp);
+  }
+
+  S.fire = {
+    title: "Fireplace", group: "nature", level: 1.0,
+    desc: "A low fire rumble with irregular crackles and pops.",
+    kit: { reverb: [1.2, 3] },
+    build: function (K) {
+      var rg = K.gain(0.5), rlp = K.filter("lowpass", 180); K.loop("brown", rlp); rlp.connect(rg); rg.connect(K.input);
+      var hg = K.gain(0.05), hbp = K.filter("bandpass", 900, 0.6); K.loop("pink", hbp); hbp.connect(hg); hg.connect(K.input);
+      var cr = K.channel({ rev: 0.12 }), rate = 8;
+      return all([
+        events(K, 0.5, function (t) { rg.gain.setTargetAtTime(rand(0.35, 0.75), t, 0.25); hg.gain.setTargetAtTime(rand(0.025, 0.07), t, 0.2); return rand(0.3, 1.2); }),
+        events(K, 0.1, function (t) {
+          crack(K, cr, t, 1);
+          if (Math.random() < 0.3) for (var n = 1 + Math.floor(Math.random() * 4), k = 1; k <= n; k++) crack(K, cr, t + rand(0.004, 0.05) * k, 0.5);
+          rate = clamp(rate + rand(-1.5, 1.5), 3, 16);
+          return expo(rate);
+        })
+      ]);
+    }
+  };
+
+  S.rain = {
+    title: "Rain on a window", group: "nature", level: 1.2,
+    desc: "Steady rain with drops ticking on the glass.",
+    kit: { reverb: [1.5, 3] },
+    build: function (K) {
+      var bg = K.gain(0.35), blp = K.filter("lowpass", 500); K.loop("brown", blp); blp.connect(bg); bg.connect(K.input);
+      var sg = K.gain(0.3), shp = K.filter("highpass", 700), slp = K.filter("lowpass", 8000);
+      K.loop("pink", shp); shp.connect(slp); slp.connect(sg); sg.connect(K.input); K.lfo(0.04, 0.08, sg.gain);
+      var drops = K.channel({ rev: 0.15 });
+      return events(K, 0.05, function (t) {
+        var bp = K.ctx.createBiquadFilter(), g = K.ctx.createGain();
+        bp.type = "bandpass"; bp.frequency.value = rand(2500, 7500); bp.Q.value = rand(1.5, 4);
+        g.gain.setValueAtTime(Math.pow(Math.random(), 2) * 0.35 + 0.02, t); g.gain.setTargetAtTime(0, t, rand(0.0015, 0.004));
+        bp.connect(g); routed(K, g, drops, rand(-0.8, 0.8)); noiseHit(K, "white", t, t + 0.05, bp);
+        if (Math.random() < 0.04) {
+          var f = rand(1400, 2600), a = amp(K, t, 0.04, 0.002, 0.025), o = osc(K, "sine", f, t, t + 0.25, a);
+          o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 1.5, t + 0.05);
+          routed(K, a, drops, rand(-0.6, 0.6));
+        }
+        return expo(22);
+      });
+    }
+  };
+
+  // Pulse rate: 32nd notes of the tempo for the styles with a beat, a fixed rate otherwise.
+  Object.keys(S).forEach(function (k) { S[k].rate = S[k].bpm ? Math.round(S[k].bpm / 60 * 8 * 10) / 10 : (S[k].group === "ambient" ? 12 : 10); });
+
+  function start(ctx, dest, name) {
+    var st = S[name], K = new Kit(ctx, dest, { level: st.level, reverb: st.kit.reverb, echo: st.kit.echo });
+    K.tick = st.build(K);
+    return K;
+  }
+  return { styles: S, start: start };
+})();
+</script>
+<script>
+/* ---------- Focus sounds: player ----------
+   Optional background audio. Every style plays into one chain: style kit -> pulse (amplitude
+   modulation) -> master (volume, fades) -> compressor -> speakers. The pulse is a steady tremolo
+   whose rate depends on the style and whose depth is the "Pulse" setting (Off by default).
+   Notes are scheduled on the audio clock a few seconds ahead, so playback survives slow timers in
+   a background tab. Off by default; settings are not stored. The quiz calls
    window.quizFocus.quizEnded() when a quiz ends, which fades the sound out. */
 (function () {
   "use strict";
@@ -1486,26 +1951,15 @@ html[data-theme="dark"] .toast.warn i { color: #a14a00; }
   var $ = function (id) { return document.getElementById(id); };
   var toggles = [$("focus-toggle"), $("bar-focus")];
   var panel = $("focus-panel");
-  if (!AC || !panel) return;  // no Web Audio: the controls stay hidden
+  if (!AC || !panel || !window.FocusStyles) return;  // no Web Audio: the controls stay hidden
   toggles.forEach(function (b) { if (b) b.hidden = false; });
 
-  var STYLES = {
-    focus: { rate: 14, desc: "Warm chords that change slowly, with a steady pulse. Good for reading and calculating." },
-    calm:  { rate: 8,  desc: "Slower, darker pads with a gentle pulse, for a quieter background." },
-    noise: { rate: 10, desc: "Soft brown noise with a light rain layer and no melody." }
-  };
-  var DEPTH = { low: 0.2, medium: 0.4, high: 0.65 };
-  var CHORDS = {   // MIDI notes; four voices plus a bass root
-    focus: [[57, 60, 64, 67, 45], [53, 57, 60, 64, 41], [48, 55, 59, 64, 48], [55, 59, 62, 67, 43]],
-    calm:  [[50, 53, 57, 60, 38], [46, 50, 53, 57, 34], [43, 50, 53, 58, 43], [45, 48, 52, 57, 45]]
-  };
-  var CHORD_SEC = { focus: 9, calm: 14 };
-  var VOLUME_SCALE = 1.2, FADE_IN = 2, FADE_STYLE = 0.6, FADE_END = 4;
+  var STYLES = FocusStyles.styles;
+  var DEPTH = { off: 0, low: 0.2, medium: 0.4, high: 0.65 };
+  var VOLUME_SCALE = 1.2, FADE_IN = 2, FADE_STYLE = 0.6, FADE_END = 4, HORIZON = 3, TICK_MS = 250;
 
-  var st = { on: false, style: "focus", intensity: "medium", volume: 0.4 };
-  var ctx = null, master = null, pulse = null, lfoAmt = null, graph = null, refill = null, offTimer = null, token = 0;
-
-  var hz = function (m) { return 440 * Math.pow(2, (m - 69) / 12); };
+  var st = { on: false, style: "bells", intensity: "off", volume: 0.4 };
+  var ctx = null, master = null, pulse = null, lfoAmt = null, kit = null, refill = null, offTimer = null, token = 0;
   var now = function () { return ctx.currentTime; };
 
   function ensureContext() {
@@ -1516,7 +1970,7 @@ html[data-theme="dark"] .toast.warn i { color: #a14a00; }
     master = ctx.createGain(); master.gain.value = 0;
     pulse = ctx.createGain();
     var lfo = ctx.createOscillator(); lfo.type = "sine";
-    lfoAmt = ctx.createGain();
+    lfoAmt = ctx.createGain(); lfoAmt.gain.value = 0;
     lfo.connect(lfoAmt); lfoAmt.connect(pulse.gain);
     pulse.connect(master); master.connect(comp); comp.connect(ctx.destination);
     lfo.start();
@@ -1524,106 +1978,22 @@ html[data-theme="dark"] .toast.warn i { color: #a14a00; }
   }
 
   function setPulse(ramp) {
-    var d = DEPTH[st.intensity], t = now();
-    pulse.lfo.frequency.setTargetAtTime(STYLES[st.style].rate, t, ramp ? 0.3 : 0.01);
-    pulse.gain.setTargetAtTime(1 - d / 2, t, ramp ? 0.3 : 0.01);   // gain swings between 1 - d and 1
-    lfoAmt.gain.setTargetAtTime(d / 2, t, ramp ? 0.3 : 0.01);
-  }
-
-  function noiseBuffer(kind, sec) {
-    var n = Math.floor(ctx.sampleRate * sec), buf = ctx.createBuffer(2, n, ctx.sampleRate);
-    for (var c = 0; c < 2; c++) {
-      var d = buf.getChannelData(c), last = 0;
-      for (var i = 0; i < n; i++) {
-        var w = Math.random() * 2 - 1;
-        if (kind === "brown") { last = (last + 0.02 * w) / 1.02; d[i] = last * 3.5; } else d[i] = w;
-      }
-      var fade = Math.floor(ctx.sampleRate * 0.05);   // soften the loop seam
-      for (var j = 0; j < fade; j++) { var g = j / fade; d[j] *= g; d[n - 1 - j] *= g; }
-    }
-    return buf;
-  }
-
-  function loopNoise(g, kind, filterType, freq, gain) {
-    var src = ctx.createBufferSource(); src.buffer = noiseBuffer(kind, 6); src.loop = true;
-    var f = ctx.createBiquadFilter(); f.type = filterType; f.frequency.value = freq;
-    var v = ctx.createGain(); v.gain.value = gain;
-    src.connect(f); f.connect(v); v.connect(pulse); src.start();
-    g.nodes.push(src, f, v);
-    return v;
-  }
-
-  function buildChords(style) {
-    var g = { nodes: [], voices: [] };
-    var sine = style === "calm";
-    var filter = ctx.createBiquadFilter(); filter.type = "lowpass";
-    filter.frequency.value = sine ? 700 : 1300; filter.Q.value = 0.6;
-    var sweep = ctx.createOscillator(); sweep.frequency.value = 0.04;   // the filter opens and closes slowly
-    var sweepAmt = ctx.createGain(); sweepAmt.gain.value = sine ? 180 : 420;
-    sweep.connect(sweepAmt); sweepAmt.connect(filter.frequency); sweep.start();
-    filter.connect(pulse);
-    g.nodes.push(filter, sweep, sweepAmt);
-    var first = CHORDS[style][0];
-    first.forEach(function (m, k) {
-      var bass = k === 4, v = ctx.createGain();
-      v.gain.value = bass ? 0.11 : 0.055;
-      var dest = v;
-      if (ctx.createStereoPanner && !bass) {
-        var p = ctx.createStereoPanner(); p.pan.value = [-0.5, -0.15, 0.15, 0.5][k]; v.connect(p); p.connect(filter); g.nodes.push(p);
-      } else v.connect(filter);
-      var oscs = (bass ? [0] : [-6, 6]).map(function (cents) {
-        var o = ctx.createOscillator();
-        o.type = bass || sine ? "sine" : "triangle";
-        o.frequency.value = hz(m); o.detune.value = cents;
-        o.connect(dest); o.start();
-        g.nodes.push(o);
-        return o;
-      });
-      g.nodes.push(v);
-      g.voices.push(oscs);
-    });
-    loopNoise(g, "white", "bandpass", sine ? 900 : 1800, sine ? 0.004 : 0.006);   // a little air
-    return g;
-  }
-
-  /* Chord changes are scheduled ahead on the audio clock, so they continue in a background tab
-     (where timers slow down). A refill timer keeps ten minutes of changes queued. */
-  function scheduleChords(g, style) {
-    var seq = CHORDS[style], step = CHORD_SEC[style], horizon = 600;
-    g.next = g.next || now() + step; g.idx = g.idx || 1;
-    while (g.next < now() + horizon) {
-      var chord = seq[g.idx % seq.length];
-      g.voices.forEach(function (oscs, k) {
-        oscs.forEach(function (o) { o.frequency.setTargetAtTime(hz(chord[k]), g.next, step / 6); });
-      });
-      g.next += step; g.idx += 1;
-    }
+    var d = DEPTH[st.intensity], t = now(), tau = ramp ? 0.3 : 0.01;
+    pulse.lfo.frequency.setTargetAtTime(STYLES[st.style].rate, t, tau);
+    pulse.gain.setTargetAtTime(1 - d / 2, t, tau);   // gain swings between 1 - d and 1
+    lfoAmt.gain.setTargetAtTime(d / 2, t, tau);
   }
 
   function build() {
-    graph = st.style === "noise" ? (function () {
-      var g = { nodes: [] };
-      loopNoise(g, "brown", "lowpass", 900, 0.7);
-      var rain = loopNoise(g, "white", "bandpass", 3200, 0.035);
-      var drift = ctx.createOscillator(); drift.frequency.value = 0.07;   // the rain swells and fades slowly
-      var driftAmt = ctx.createGain(); driftAmt.gain.value = 0.015;
-      drift.connect(driftAmt); driftAmt.connect(rain.gain); drift.start();
-      g.nodes.push(drift, driftAmt);
-      return g;
-    })() : buildChords(st.style);
-    if (graph.voices) {
-      var style = st.style, g = graph;
-      scheduleChords(g, style);
-      refill = setInterval(function () { if (graph === g) scheduleChords(g, style); }, 60000);
-    }
+    var k = kit = FocusStyles.start(ctx, pulse, st.style);
+    k.tick(now() + HORIZON);
+    refill = setInterval(function () { if (kit === k) k.tick(now() + HORIZON); }, TICK_MS);
     setPulse(false);
   }
 
   function teardown() {
     if (refill) { clearInterval(refill); refill = null; }
-    if (!graph) return;
-    graph.nodes.forEach(function (n) { try { if (n.stop) n.stop(); } catch (e) {} try { n.disconnect(); } catch (e) {} });
-    graph = null;
+    if (kit) { kit.kill(); kit = null; }
   }
 
   function fadeTo(value, sec) {
@@ -1637,7 +2007,7 @@ html[data-theme="dark"] .toast.warn i { color: #a14a00; }
     ensureContext();
     clearTimeout(offTimer); token += 1;
     if (ctx.resume) ctx.resume();
-    if (!graph) build();
+    if (!kit) build();
     st.on = true;
     fadeTo(st.volume * VOLUME_SCALE, FADE_IN);
     render();
@@ -1672,7 +2042,7 @@ html[data-theme="dark"] .toast.warn i { color: #a14a00; }
   }
 
   function setIntensity(level) {
-    if (!DEPTH[level]) return;
+    if (!Object.prototype.hasOwnProperty.call(DEPTH, level)) return;
     st.intensity = level;
     if (ctx) setPulse(true);
     render();
@@ -1700,6 +2070,7 @@ html[data-theme="dark"] .toast.warn i { color: #a14a00; }
     if (!opener) return;
     var r = opener.getBoundingClientRect();
     panel.style.top = Math.round(r.bottom + 8) + "px";
+    panel.style.maxHeight = Math.max(200, window.innerHeight - Math.round(r.bottom + 8) - 12) + "px";
     // Align with the button, but keep the whole panel inside the viewport (12 px margins).
     var maxRight = Math.max(12, window.innerWidth - panel.offsetWidth - 12);
     panel.style.right = Math.min(maxRight, Math.max(12, Math.round(window.innerWidth - r.right))) + "px";
@@ -1742,7 +2113,7 @@ html[data-theme="dark"] .toast.warn i { color: #a14a00; }
     quizEnded: function () { stop(FADE_END); },
     state: function () {
       return { on: st.on, style: st.style, intensity: st.intensity, volume: st.volume,
-               context: ctx ? ctx.state : "none", playingNodes: graph ? graph.nodes.length : 0,
+               context: ctx ? ctx.state : "none", playingNodes: kit ? kit.persist.length : 0,
                pulseRate: STYLES[st.style].rate, pulseDepth: DEPTH[st.intensity],
                masterGain: master ? master.gain.value : 0 };
     }
