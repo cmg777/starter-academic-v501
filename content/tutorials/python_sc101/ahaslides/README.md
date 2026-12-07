@@ -11,19 +11,18 @@
 | **Public view link** | https://presenter.ahaslides.com/share/1791196372251-qpgn4k0rq1 |
 | **Join code** | `KROUI` |
 | **Theme** | Meeting (`#000000`, theme id 18468), the nearest preset to the `#0f1729` navy of the deck |
-| **Source deck** | `../slides/slides.qmd`, rendered to 36 printed pages |
-| **Composition** | 36 image slides plus 5 interactive slides, for a total of **41** |
+| **Source deck** | `../slides/slides.qmd`, rendered to 37 printed pages |
+| **Composition** | 37 image slides plus 5 interactive slides, for a total of **42** |
 
-## Prepared revision: December 7, 2026
+## Refreshed December 7, 2026
 
-The revised Quarto deck has **37 printed pages**. The regenerated source plan has
-**42 slides** including the same five quiz prompts. This is the planned import;
-the 36-page / 41-slide figures below describe the prior AhaSlides build. Verify
-the existing editor and the public share URL before recording the sync as done.
+Imported the revised 37-page Quarto PDF in place and kept the five original
+native quizzes, without resetting responses. Editor order and the existing
+public view were verified. The join code and share URL did not change.
 
 ## Architecture
 
-The content slides are images of the real Quarto slides. The deck was printed to a 36-page PDF and imported through the editor with **"Import slides"**, not with either AI option. This route keeps the typography, the equations, the code, the takeaway boxes, and the divider colors exactly as they appear in the Quarto deck.
+The content slides are images of the real Quarto slides. The deck was printed to a 37-page PDF and imported through the editor with **"Import slides"**, not with either AI option. This route keeps the typography, the equations, the code, the takeaway boxes, and the divider colors exactly as they appear in the Quarto deck.
 
 AhaSlides contributes only the audience layer. The five scored quizzes are native `pick_answer_quiz` slides created through the MCP tools. Each one sits directly after the image of its "Before you look" cue slide, so the vote happens before the reveal.
 
@@ -38,11 +37,11 @@ CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
   "http://127.0.0.1:1363/slides/index.html?print-pdf&pdfSeparateFragments=false"
 ```
 
-After the deck is deployed, print from `https://carlos-mendez.org/tutorials/python_sc101/slides/?print-pdf&pdfSeparateFragments=false` instead. `pdfinfo deck.pdf` must report 36 pages, which equals `Reveal.getTotalSlides()`. Work in a scratch directory and delete the PDF afterwards.
+After the deck is deployed, print from `https://carlos-mendez.org/tutorials/python_sc101/slides/?print-pdf&pdfSeparateFragments=false` instead. `pdfinfo deck.pdf` must report 37 pages, which equals `Reveal.getTotalSlides()`. Work in a scratch directory and delete the PDF afterwards.
 
-## Free plan: no participant cap observed yet
+## Historical plan observation (October 2026)
 
-The account is on the free plan. A fresh editor load on 2026-10-05, about ten minutes after the five quizzes were created, read **0 / 50** with the line "As a free user, you can host up to 50 live participants". No quiz carried a crown at that moment. The procedure document warns that crowns are computed lazily, so this reading is evidence rather than a rule, and a live test should precede any class session.
+The account was on the free plan during the original build. On December 7 the editor displayed a 200-participant limit. A fresh editor load on 2026-10-05, about ten minutes after the five quizzes were created, read **0 / 50** with the line "As a free user, you can host up to 50 live participants". No quiz carried a crown at that moment. The procedure document warns that crowns are computed lazily, so this reading is evidence rather than a rule, and a live test should precede any class session.
 
 ## Interactive slides
 
@@ -51,10 +50,10 @@ The five quizzes answer the five cue slides of the Quarto deck, and the cues mir
 | # | Final slide | Follows source page | Question (short form) | Correct |
 |---|---|---|---|---|
 | I1 | 5 | 4 | How large is the gap between California and the donor average in 1988? | C, far larger |
-| I2 | 14 | 12 | How much of synthetic California does Utah supply? | B, about one third |
-| I3 | 17 | 14 | What will mlsynth report for the predictor weights? | A, very different V, same W |
-| I4 | 24 | 20 | Which states rank just below California in the placebo test? | C, well-fitted states |
-| I5 | 30 | 25 | What happens when Utah is dropped and the model is refit? | A, New Mexico takes over |
+| I2 | 15 | 13 | How much of synthetic California does Utah supply? | B, about one third |
+| I3 | 18 | 15 | What will mlsynth report for the predictor weights? | A, very different V, same W |
+| I4 | 25 | 21 | Which states rank just below California in the placebo test? | C, well-fitted states |
+| I5 | 31 | 26 | What happens when Utah is dropped and the model is refit? | A, New Mexico takes over |
 
 The correct letters are spread across the options: A twice, B once, and C twice. This spread keeps the audience from guessing a pattern in the answers. Interactive slide `k` sits right after source page `p`, so its final position is `p + k`.
 
@@ -70,4 +69,5 @@ The three generators run in order: `python3 make_deck_md.py`, then `python3 buil
 
 ## Import gotcha observed on this deck
 
-The first Start click in the import dialog was silently lost, and the deck stayed empty with no error. The dialog had re-rendered after the upload, so the recorded reference to the Start button had gone stale. Reopening the dialog, uploading the PDF again, waiting until the file row was stable, and clicking Start through a fresh reference imported all 36 pages within about a minute.
+The first Start click in the import dialog was silently lost, and the deck stayed empty with no error. The dialog had re-rendered after the upload, so the recorded reference to the Start button had gone stale. Reopening the dialog, uploading the PDF again, waiting until the file row was stable, and clicking Start through a fresh reference imported all 36 original pages within about a minute.
+
