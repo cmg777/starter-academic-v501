@@ -101,6 +101,7 @@ EN at `/` (`content/`), ES at `/es/` (`content/es/`, neutral Latin American Span
 - **AI Podcast Player:** "Add AI Podcast to `<post slug>`" → `.claude/docs/ai-podcast-player.md`.
 - **Post resource buttons** (Slides PDF/HTML, tutorial `.zip`; relative vs absolute URL rules) → `.claude/docs/post-resource-buttons.md`.
 - **AhaSlides deck:** "Make an AhaSlides deck for `<post slug>`". Content slides are **images of the real slides** (never API text types or `content-v2`). → `.claude/docs/ahaslides.md`.
+- **Tutorial quiz:** "Write the quiz for `<tutorial slug>`" (`/write-quiz <slug>`): Practice + Exam self-assessment at `content/tutorials/<slug>/quiz/index.html` (site palette, certificate at 80%), with a fact-check, two adversarial reviews and Playwright tests. Sources stay in `.claude/skills/write-quiz/` → `.claude/skills/write-quiz/SKILL.md`.
 - **Learning components and labs** (`.learn-card` in `custom.scss` §24; `fwl-lab`, `panel-lab`, `did-lab`, `sc-lab` shortcodes + JS/CSS; `node --test tests/sc-lab.test.cjs`): "Add learning components to `<post slug>`" → `.claude/docs/learning-components.md`.
 - **Other components:**
   - `layouts/partials/page_header.html` (image above the title).
@@ -120,7 +121,7 @@ Pipeline: script → results report → post → infographic → web app. Each s
 | Infographic / Web app (static D3) / Slides (Quarto reveal.js) | `write-infographic` / `write-app` / `write-slides` | `review-infographic` / `review-app` / `review-slides` |
 | Quarto notebook (R/Py/Stata; Python bundle) / Data dictionary | `write-quarto-notebook`, `write-quarto-notebook-python` / `write-data-dictionary` | — |
 
-- **Standalone skills:** `add-publication` (paper PDF → entry), `add-presentation` (slides → entry), `translate-content`, `update-author-profile`, `update-cv`, `write-paper-infographic` (paper infographic brief), `draw-sketchy-diagram`.
+- **Standalone skills:** `add-publication` (paper PDF → entry), `add-presentation` (slides → entry), `translate-content`, `update-author-profile`, `update-cv`, `write-paper-infographic` (paper infographic brief), `write-quiz` (tutorial quiz), `draw-sketchy-diagram`.
 - **Reference posts:**
   - Python: `python_ml_random_forest`, `python_dowhy`, `python_fwl` (dark figures, learning components, lab), `python_pyfixest`, `python_esda2`, `python_mgwr`.
   - Stata: `stata_rct`.
