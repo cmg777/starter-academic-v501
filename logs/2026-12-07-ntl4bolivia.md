@@ -71,3 +71,8 @@ toward the map, faint edges, a cool-white starfield, nine constellations of 3-6 
 is sharp at 2560x1440 with no upscaling. Stars are cool white and blue, never amber, so none reads as a city light;
 the map keeps its soft teal halo. Credit lines now say the background was drawn by a script and holds no data.
 
+Owner's choice, the same day: Codex's "constellation network" (cool teal and white stars joined by thin lines over a
+faint nebula, 1672x941; Lanczos-upscaled to 2560x1440 with a mild unsharp mask; no warm or amber pixels in it, so no
+star reads as a city light). It replaced the script-drawn tessellation; the map keeps its soft halo. Credit lines say
+the background was generated with AI and holds no data.
+
