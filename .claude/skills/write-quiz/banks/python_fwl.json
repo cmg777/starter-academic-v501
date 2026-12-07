@@ -1,0 +1,774 @@
+{
+  "meta": {
+    "slug": "python_fwl",
+    "tutorial_title": "The FWL Theorem: Making Multivariate Regressions Intuitive",
+    "minutes": 45,
+    "pass_pct": 80,
+    "n_items": 30
+  },
+  "practice": [
+    {
+      "id": "P01",
+      "type": "single",
+      "concept": "Confounding and the backdoor path (Sections 2 and 3)",
+      "stem": "In the causal graph coupons ← income → sales, with a direct arrow from coupons to sales, which variable must the analysis condition on to block the backdoor path?",
+      "options": [
+        {"text": "Sales, because it is the outcome that the chain cares about.", "correct": false, "feedback": "Not quite. Conditioning on the outcome does not block a backdoor path; the path runs through income."},
+        {"text": "The day of the week, because it also affects sales.", "correct": false, "feedback": "Not quite. In the design, the day of the week is independent of coupons, so it opens no backdoor path."},
+        {"text": "Income, because it affects both the redemption rate and sales.", "correct": true, "feedback": "Correct. Conditioning on income closes the path that runs from coupons back through income to sales."},
+        {"text": "Nothing, because a regression of sales on coupons is already causal.", "correct": false, "feedback": "Not quite. Without income, the regression mixes the coupon effect with the influence of income."}
+      ],
+      "explanation": "Sections 2 and 3: income is a confounder. Conditioning on it blocks the backdoor path, leaving only the direct arrow from coupons to sales."
+    },
+    {
+      "id": "P02",
+      "type": "single",
+      "concept": "The naive slope (Section 6)",
+      "stem": "Before running the naive regression of sales on coupons, which sign should you expect, and why?",
+      "options": [
+        {"text": "Negative, because wealthier neighborhoods redeem fewer coupons and also spend more.", "correct": true, "feedback": "Correct. Restaurants with many redemptions sit in poorer neighborhoods, so the naive slope credits that income gap to coupons."},
+        {"text": "Positive, because the true effect of coupons is +0.2.", "correct": false, "feedback": "Not quite. The naive slope also absorbs the influence of income, which here pushes it below zero."},
+        {"text": "About zero, because income is not included in the regression.", "correct": false, "feedback": "Not quite. Leaving income out is exactly what biases the slope, here to −0.1059."},
+        {"text": "Negative, because coupons reduce sales in the simulated chain of 50 restaurants.", "correct": false, "feedback": "Not quite. The true effect is +0.2; the negative sign comes from confounding, not from coupons."}
+      ],
+      "explanation": "Section 6: the naive slope is −0.1059 although the true effect is +0.2. Income lowers redemption and raises sales, so the naive regression attributes the income gap to coupons."
+    },
+    {
+      "id": "P03",
+      "type": "tf",
+      "concept": "Reading the naive regression (Section 6)",
+      "stem": "The naive coupon coefficient of −0.1059 is statistically significant at the 5 percent level.",
+      "options": [
+        {"text": "True", "correct": false, "feedback": "Not quite. Its p-value is 0.365, and its 95 percent interval [−0.339, 0.127] includes zero."},
+        {"text": "False", "correct": true, "feedback": "Correct. The naive coefficient is not significant (p = 0.365)."}
+      ],
+      "explanation": "Section 6: the naive coefficient is −0.1059 with p = 0.365. It is imprecise, and, more importantly, it points in the wrong direction."
+    },
+    {
+      "id": "P04",
+      "type": "single",
+      "concept": "The causal effect in dollars (Section 5)",
+      "stem": "Sales are measured in thousands of dollars per month, and the redemption rate in percent. The true effect of coupons on sales is +0.2. What does this mean?",
+      "options": [
+        {"text": "One more redeemed coupon out of 100 raises monthly sales by $0.20.", "correct": false, "feedback": "Not quite. Sales are in thousands of dollars, so 0.2 means $200."},
+        {"text": "One more redeemed coupon out of 100 raises monthly sales by $200.", "correct": true, "feedback": "Correct. 0.2 thousand dollars per percentage point is $200."},
+        {"text": "One more redeemed coupon out of 100 raises monthly sales by $2,000.", "correct": false, "feedback": "Not quite. 0.2 thousand dollars is $200, not $2,000."},
+        {"text": "One more redeemed coupon out of 100 raises monthly sales by 20 percent.", "correct": false, "feedback": "Not quite. The effect is in units of sales (thousands of dollars), not in percent."}
+      ],
+      "explanation": "Section 5: the ATE of +0.2 means that each percentage point of redemption (one of the 100 coupons) raises monthly sales by $200."
+    },
+    {
+      "id": "P05",
+      "type": "multi",
+      "concept": "The controlled regression (Section 7.1)",
+      "stem": "The full regression of sales on coupons and income gives a coupon coefficient of 0.2673 (SE 0.120, p = 0.031, 95 percent interval [0.025, 0.509]) and an income coefficient of 0.3836. Which statements are correct? (Select all that apply.)",
+      "options": [
+        {"text": "The coupon coefficient equals the true effect, because income is controlled for.", "correct": false, "feedback": "Not quite. 0.2673 is an estimate; with 50 restaurants it differs from the true 0.2 by sampling noise."},
+        {"text": "The coupon coefficient is positive and significant at the 5 percent level.", "correct": true, "feedback": "Correct. p = 0.031."},
+        {"text": "Income has no effect on sales once coupons are controlled for.", "correct": false, "feedback": "Not quite. Its coefficient is 0.3836 with p &lt; 0.001."},
+        {"text": "The 95 percent interval contains the true effect of 0.2.", "correct": true, "feedback": "Correct. 0.2 lies between 0.025 and 0.509."}
+      ],
+      "explanation": "Section 7.1: controlling for income turns the coupon coefficient positive (0.2673, p = 0.031). Its interval contains the true 0.2, and income itself raises sales."
+    },
+    {
+      "id": "P06",
+      "type": "single",
+      "concept": "The OVB identity (Section 7.2)",
+      "stem": "The gap between the naive and full coupon coefficients is −0.1059 − 0.2673 = −0.3732, and the income coefficient in the full regression is \\( \\hat\\gamma = 0.3836 \\). If the gap equals \\( \\hat\\gamma \\hat\\delta \\), what is \\( \\hat\\delta \\)?",
+      "options": [
+        {"text": "About −0.37", "correct": false, "feedback": "Not quite. That is the gap itself; \\( \\hat\\delta \\) is the gap divided by \\( \\hat\\gamma \\)."},
+        {"text": "About −1.03", "correct": false, "feedback": "Not quite. That divides \\( \\hat\\gamma \\) by the gap; the identity gives \\( \\hat\\delta \\) = gap / \\( \\hat\\gamma \\)."},
+        {"text": "About +0.97", "correct": false, "feedback": "Not quite. The gap is negative and \\( \\hat\\gamma \\) is positive, so \\( \\hat\\delta \\) must be negative."},
+        {"text": "About −0.97", "correct": true, "feedback": "Correct. −0.3732 / 0.3836 ≈ −0.973."}
+      ],
+      "explanation": "Section 7.2: \\( \\hat\\delta \\) = −0.3732 / 0.3836 ≈ −0.973. It is negative because restaurants with more redemptions sit in poorer neighborhoods."
+    },
+    {
+      "id": "P07",
+      "type": "single",
+      "concept": "Direction of the auxiliary regression (Section 7.2)",
+      "stem": "In \\( \\hat\\beta_1^{\\mathrm{naive}} = \\hat\\beta_1 + \\hat\\gamma \\hat\\delta \\), which regression gives \\( \\hat\\delta \\)?",
+      "options": [
+        {"text": "Coupons regressed on income.", "correct": false, "feedback": "Not quite. That reverses the direction; its slope (−0.3935) reconciles nothing."},
+        {"text": "Sales regressed on income.", "correct": false, "feedback": "Not quite. \\( \\hat\\delta \\) links the omitted variable to the treatment, not to the outcome."},
+        {"text": "Sales regressed on coupons.", "correct": false, "feedback": "Not quite. That is the naive regression itself."},
+        {"text": "Income regressed on coupons.", "correct": true, "feedback": "Correct. The omitted variable goes on the left-hand side and the treatment on the right."}
+      ],
+      "explanation": "Section 7.2: \\( \\hat\\delta \\) is the slope from regressing the omitted variable (income) on the treatment (coupons). The reverse regression does not reproduce the naive slope."
+    },
+    {
+      "id": "P08",
+      "type": "multi",
+      "concept": "Sign and size of the bias (Section 7.2)",
+      "stem": "Which statements about the omitted-variable-bias identity in this tutorial are correct? (Select all that apply.)",
+      "options": [
+        {"text": "With enough data, the naive slope would converge to the true effect of 0.2.", "correct": false, "feedback": "Not quite. The naive slope converges to a biased population value, so more data does not rescue it."},
+        {"text": "The identity holds exactly in this sample, not only on average.", "correct": true, "feedback": "Correct. 0.3836 × (−0.9730) = −0.3732 = −0.1059 − 0.2673 to the last digit."},
+        {"text": "It links the naive slope to the full-regression coefficient, not to the true 0.2.", "correct": true, "feedback": "Correct. The identity relates two estimates in the same sample."},
+        {"text": "The day of the week adds to the population bias of the naive slope.", "correct": false, "feedback": "Not quite. The day of the week is independent of coupons in the design, so it adds nothing to the population bias."},
+        {"text": "The bias is negative because income raises sales while moving against coupons.", "correct": true, "feedback": "Correct. γ̂ > 0 and δ̂ &lt; 0, so their product is negative."}
+      ],
+      "explanation": "Section 7.2: the OVB identity is exact in the sample. Here γ̂ > 0 and δ̂ &lt; 0, so the bias is negative and large enough to flip the sign."
+    },
+    {
+      "id": "P09",
+      "type": "single",
+      "concept": "The FWL theorem (Section 8.1)",
+      "stem": "Which statement is the Frisch-Waugh-Lovell theorem?",
+      "options": [
+        {"text": "The coefficient on the treatment in the full regression equals the slope of the outcome on the treatment without any controls.", "correct": false, "feedback": "Not quite. That is the naive slope, which differs whenever γ̂ δ̂ is not zero."},
+        {"text": "The coefficient on the treatment in the full regression equals the slope of the residualized outcome on the residualized treatment.", "correct": true, "feedback": "Correct. Partialling out the controls from both variables reproduces the full-regression coefficient exactly."},
+        {"text": "The coefficient on the treatment in the full regression equals the average of the naive and the controlled slopes.", "correct": false, "feedback": "Not quite. FWL gives an exact equality, not an average."},
+        {"text": "The coefficient on the treatment in the full regression equals the true causal effect once the controls are partialled out.", "correct": false, "feedback": "Not quite. FWL is an algebraic identity about estimates; it says nothing about causality by itself."}
+      ],
+      "explanation": "Section 8.1: FWL says that the full-regression coefficient equals the slope from regressing the residualized outcome on the residualized treatment."
+    },
+    {
+      "id": "P10",
+      "type": "multi",
+      "concept": "Three equivalent estimators (Section 8.1)",
+      "stem": "Which procedures return the same coupon coefficient as the full regression of \\( y \\) on \\( x_1 \\) and \\( x_2 \\)? (Select all that apply.)",
+      "options": [
+        {"text": "Divide the covariance of \\( y \\) and the residualized \\( x_1 \\) by the variance of the residualized \\( x_1 \\).", "correct": true, "feedback": "Correct. This is the Cov / Var form of the partial FWL route."},
+        {"text": "Regress \\( y \\) on the residuals of \\( x_1 \\) on \\( x_2 \\).", "correct": true, "feedback": "Correct. This is the partial FWL route."},
+        {"text": "Regress the residuals of \\( y \\) on \\( x_2 \\) on the raw \\( x_1 \\).", "correct": false, "feedback": "Not quite. The treatment must be residualized; residualizing only \\( y \\) does not reproduce the coefficient."},
+        {"text": "Regress the residuals of \\( y \\) on \\( x_2 \\) on the residuals of \\( x_1 \\) on \\( x_2 \\), without an intercept.", "correct": true, "feedback": "Correct. This is the full FWL route."},
+        {"text": "Regress \\( y \\) on \\( x_1 \\) alone.", "correct": false, "feedback": "Not quite. That is the naive regression."}
+      ],
+      "explanation": "Section 8.1: the full regression, the partial FWL (outcome on residualized treatment), and the full FWL (residual on residual) all return the same coefficient."
+    },
+    {
+      "id": "P11",
+      "type": "tf",
+      "concept": "Orthogonal versus independent (Sections 8.1 and 18)",
+      "stem": "OLS guarantees that the residuals from regressing coupons on income are independent of income.",
+      "options": [
+        {"text": "True", "correct": false, "feedback": "Not quite. OLS residuals are only uncorrelated with the controls; they can still depend on them nonlinearly."},
+        {"text": "False", "correct": true, "feedback": "Correct. Uncorrelated is not the same as independent."}
+      ],
+      "explanation": "Sections 8.1 and 18: OLS makes residuals orthogonal to (uncorrelated with) the controls in the sample, not independent of them."
+    },
+    {
+      "id": "P12",
+      "type": "single",
+      "concept": "The residual-maker matrix (Section 8.2)",
+      "stem": "Which property of \\( M_2 = I_n - X_2 (X_2^\\top X_2)^{-1} X_2^\\top \\) makes the control term vanish when the full regression is premultiplied by \\( M_2 \\)?",
+      "options": [
+        {"text": "\\( M_2 X_2 = 0 \\)", "correct": true, "feedback": "Correct. The residual-maker annihilates the controls."},
+        {"text": "\\( M_2^\\top = M_2 \\)", "correct": false, "feedback": "Not quite. Symmetry is a property of \\( M_2 \\), but it does not by itself make any term vanish."},
+        {"text": "\\( M_2 M_2 = M_2 \\)", "correct": false, "feedback": "Not quite. Idempotence means that applying \\( M_2 \\) twice changes nothing; it does not make any term vanish."},
+        {"text": "\\( M_2 \\) has full rank.", "correct": false, "feedback": "Not quite. \\( M_2 \\) does not have full rank; it projects onto the space orthogonal to the controls."}
+      ],
+      "explanation": "Section 8.2: \\( M_2 X_2 = 0 \\), so premultiplying the full regression by \\( M_2 \\) removes the term \\( X_2 \\hat\\beta_2 \\)."
+    },
+    {
+      "id": "P13",
+      "type": "single",
+      "concept": "The FWL proof (Section 8.2)",
+      "stem": "In Line 2 of the proof, why does \\( M_2 e = e \\), where \\( e \\) is the residual vector of the full regression?",
+      "options": [
+        {"text": "Because \\( M_2 \\) is idempotent, so applying it twice changes nothing.", "correct": false, "feedback": "Not quite. Idempotence concerns applying \\( M_2 \\) twice; the reason here is the orthogonality of e."},
+        {"text": "Because \\( e \\) has mean zero and nothing else is needed.", "correct": false, "feedback": "Not quite. Mean zero is orthogonality to the constant only; \\( e \\) must be orthogonal to all of \\( X_2 \\)."},
+        {"text": "Because \\( X_2^\\top e = 0 \\), so regressing \\( e \\) on \\( X_2 \\) changes nothing.", "correct": true, "feedback": "Correct. The normal equations give \\( X_2^\\top e = 0 \\)."},
+        {"text": "Because \\( X_1^\\top e = 0 \\), the normal equation for the treatment.", "correct": false, "feedback": "Not quite. That fact is used in Line 3; Line 2 needs orthogonality to \\( X_2 \\)."}
+      ],
+      "explanation": "Section 8.2: the normal equations make the residuals orthogonal to every regressor, so \\( M_2 e = e \\)."
+    },
+    {
+      "id": "P14",
+      "type": "single",
+      "concept": "The covariance formula (Section 9.1)",
+      "stem": "With 50 restaurants, the covariance of the residualized sales and coupons is 3.9380 with the divisor n − 1, and the variance of the residualized coupons is 14.4374 with the divisor n. What is the coupon coefficient?",
+      "options": [
+        {"text": "0.2728", "correct": false, "feedback": "Not quite. That divides by the variance on divisor n, mixing the divisors, which inflates the slope by 50/49."},
+        {"text": "3.6662", "correct": false, "feedback": "Not quite. That inverts the ratio; the slope is the covariance over the variance."},
+        {"text": "0.2673", "correct": true, "feedback": "Correct. On the same divisor the variance is 14.4374 × 50/49 = 14.7320, and 3.9380 / 14.7320 = 0.2673."},
+        {"text": "0.2783", "correct": false, "feedback": "Not quite. That corrects the divisor the wrong way."}
+      ],
+      "explanation": "Section 9.1: numerator and denominator must use the same divisor. With both on n − 1, the slope is 3.9380 / 14.7320 = 0.2673; mixing them gives 0.2728."
+    },
+    {
+      "id": "P15",
+      "type": "tf",
+      "concept": "FWL in matrix form (Section 9.2)",
+      "stem": "Applying \\( (x_1^\\top M_2 y)/(x_1^\\top M_2 x_1) \\) to the raw coupon and sales vectors, without residualizing them first, returns the full-regression coefficient.",
+      "options": [
+        {"text": "True", "correct": true, "feedback": "Correct. \\( M_2 \\) does the residualizing inside the product."},
+        {"text": "False", "correct": false, "feedback": "Not quite. The raw vectors are enough; \\( M_2 \\) residualizes them inside the product."}
+      ],
+      "explanation": "Section 9.2: \\( (x_1^\\top M_2 y) / (x_1^\\top M_2 x_1) \\) returns 0.2673 with the raw vectors, because the matrix does the residualizing."
+    },
+    {
+      "id": "P16",
+      "type": "single",
+      "concept": "Residualizing only the treatment (Section 10.1)",
+      "stem": "Step 1 regresses raw sales on the residualized coupons, with no intercept. Compared with the full regression, what happens to the coefficient and the standard error?",
+      "options": [
+        {"text": "The coefficient stays 0.2673, but the standard error jumps to 1.2715.", "correct": true, "feedback": "Correct. The coefficient survives; the standard error does not."},
+        {"text": "Both stay the same as in the full regression.", "correct": false, "feedback": "Not quite. The standard error explodes, mostly because of the missing intercept."},
+        {"text": "The coefficient changes, but the standard error stays near 0.12.", "correct": false, "feedback": "Not quite. It is the other way around."},
+        {"text": "Both change, because raw sales still contain the influence of income.", "correct": false, "feedback": "Not quite. The coefficient is exactly 0.2673; only the standard error changes."}
+      ],
+      "explanation": "Section 10.1: Step 1 returns 0.2673 with a standard error of 1.2715, which would wrongly make coupons look like noise (p = 0.834)."
+    },
+    {
+      "id": "P17",
+      "type": "single",
+      "concept": "The missing intercept (Section 10.2)",
+      "stem": "Without an intercept, the Step 1 sum of squared residuals is 57,181.2. Adding an intercept lowers it by exactly n times the squared mean of sales. With 50 restaurants and mean sales of 33.6054, about how large is that drop?",
+      "options": [
+        {"text": "About 1,129", "correct": false, "feedback": "Not quite. That is the squared mean without multiplying by n."},
+        {"text": "About 1,680", "correct": false, "feedback": "Not quite. That multiplies n by the mean without squaring it."},
+        {"text": "About 57,181", "correct": false, "feedback": "Not quite. That is the whole SSR without an intercept, not the drop."},
+        {"text": "About 56,466", "correct": true, "feedback": "Correct. 50 × 33.6054² ≈ 56,466."}
+      ],
+      "explanation": "Section 10.2: forced through the origin, the line must also explain the level of sales. The extra SSR is exactly n times the squared mean, 56,466."
+    },
+    {
+      "id": "P18",
+      "type": "multi",
+      "concept": "The Step 1 regression (Sections 10.1 and 18)",
+      "stem": "Which statements about Step 1 (raw sales on residualized coupons, no intercept) are correct? (Select all that apply.)",
+      "options": [
+        {"text": "Its residuals are the same as those of the full regression.", "correct": false, "feedback": "Not quite. Step 1 keeps the sales mean and part of the variation that income explains in its residuals, so they are much larger (Section 10.2)."},
+        {"text": "Raw sales have mean zero, so the missing intercept does not matter.", "correct": false, "feedback": "Not quite. The mean of sales is 33.61, so dropping the intercept matters a great deal."},
+        {"text": "Its coefficient equals the full-regression coefficient.", "correct": true, "feedback": "Correct. It is exactly 0.2673."},
+        {"text": "Its coefficient changes when an intercept is added.", "correct": false, "feedback": "Not quite. The coefficient stays at 0.2673; only the standard error changes."},
+        {"text": "Its p-value of 0.834 would wrongly suggest that coupons do nothing.", "correct": true, "feedback": "Correct. The inflated standard error makes the effect look like noise."}
+      ],
+      "explanation": "Sections 10.1 and 18: residualizing only the treatment gives the right coefficient and the wrong standard error."
+    },
+    {
+      "id": "P19",
+      "type": "single",
+      "concept": "Degrees of freedom (Section 10.3)",
+      "stem": "Step 2 leaves exactly the same residuals as the full model. The full model estimates 3 parameters and Step 2 estimates 1, with 50 restaurants. The full-model standard error is 0.1203. What standard error does Step 2 report?",
+      "options": [
+        {"text": "About 0.120", "correct": false, "feedback": "Not quite. The SSR is the same, but it is divided by different degrees of freedom."},
+        {"text": "About 0.118", "correct": true, "feedback": "Correct. 0.1203 × √(47/49) = 0.1203 × 0.9794 ≈ 0.118."},
+        {"text": "About 0.123", "correct": false, "feedback": "Not quite. That multiplies by √(49/47); Step 2 has more degrees of freedom, so its SE is smaller."},
+        {"text": "About 0.115", "correct": false, "feedback": "Not quite. That uses 47/49 without the square root."}
+      ],
+      "explanation": "Section 10.3: Step 2 divides the same SSR by 49 instead of 47, so its SE is the full-model SE times √(47/49) = 0.9794, about 0.118."
+    },
+    {
+      "id": "P20",
+      "type": "single",
+      "concept": "Reporting the standard error (Section 10.3)",
+      "stem": "Which standard error should you report for the coupon coefficient of 0.2673?",
+      "options": [
+        {"text": "The Step 2 standard error, 0.1178, because it is smaller.", "correct": false, "feedback": "Not quite. It slightly overstates precision, because the software ignores the parameters already estimated."},
+        {"text": "The full-model standard error, 0.1203.", "correct": true, "feedback": "Correct. It accounts for the parameters estimated in the partialling-out step."},
+        {"text": "The Step 1 standard error, 1.2715, because it is the most conservative.", "correct": false, "feedback": "Not quite. It is wrong, not conservative: it keeps the sales mean in the residuals."},
+        {"text": "The average of the three standard errors.", "correct": false, "feedback": "Not quite. Averaging mixes a wrong value with a correct one."}
+      ],
+      "explanation": "Section 10.3: report the full-model standard error of 0.1203. The partialled-out regressions are for the coefficient and the picture."
+    },
+    {
+      "id": "P21",
+      "type": "single",
+      "concept": "Visualizing partialling-out (Section 11)",
+      "stem": "In the scatter plot of the coupon redemption rate against income, what do the vertical dashed lines from each point to the fitted line represent?",
+      "options": [
+        {"text": "The effect of coupons on the sales of each restaurant.", "correct": false, "feedback": "Not quite. The plot does not involve sales at all."},
+        {"text": "The monthly sales of each restaurant.", "correct": false, "feedback": "Not quite. The vertical axis is the redemption rate."},
+        {"text": "The part of each redemption rate that income does not predict.", "correct": true, "feedback": "Correct. They are the residuals that FWL keeps."},
+        {"text": "The prediction errors of the naive regression of sales on coupons.", "correct": false, "feedback": "Not quite. These are residuals from regressing coupons on income."}
+      ],
+      "explanation": "Section 11: the dashed lines are the residuals of coupons on income, the variation in redemption that income cannot explain."
+    },
+    {
+      "id": "P22",
+      "type": "single",
+      "concept": "Scaling for interpretability (Section 13)",
+      "stem": "Adding the sample means back to the residualized variables shifts every point up and to the right. What happens to the slope?",
+      "options": [
+        {"text": "Nothing: it stays 0.2673, and the intercept absorbs the shift.", "correct": true, "feedback": "Correct. A constant shift moves the cloud, not its tilt."},
+        {"text": "It grows in proportion to the ratio of the two sample means.", "correct": false, "feedback": "Not quite. Adding a constant does not rescale the variables."},
+        {"text": "It returns to the naive slope of −0.1059.", "correct": false, "feedback": "Not quite. The confounding is not restored by adding constants."},
+        {"text": "It keeps its size but changes sign.", "correct": false, "feedback": "Not quite. Shifting the variables cannot change the direction of the relationship."}
+      ],
+      "explanation": "Section 13: adding the means back changes the intercept, not the slope (0.2673), and restores interpretable units on the axes."
+    },
+    {
+      "id": "P23",
+      "type": "tf",
+      "concept": "Several controls (Sections 14 and 18)",
+      "stem": "Partialling out income and the day of the week together reproduces the full-regression coupon coefficient with both controls, 0.2706.",
+      "options": [
+        {"text": "True", "correct": true, "feedback": "Correct. FWL works with any number of controls."},
+        {"text": "False", "correct": false, "feedback": "Not quite. Section 14 finds 0.2706 both ways."}
+      ],
+      "explanation": "Sections 14 and 18: with two controls, the full regression and the residual-on-residual regression both give 0.2706."
+    },
+    {
+      "id": "P24",
+      "type": "single",
+      "concept": "Decomposing the shift (Section 14; Exercise 2)",
+      "stem": "Adding the day of the week moves the coupon coefficient from 0.2673 to 0.2706. The day-of-week coefficient is \\( \\hat\\gamma_{dow} = 0.3195 \\), and the slope of the day of week on coupons given income is \\( \\hat\\delta = -0.0101 \\). What is \\( \\hat\\gamma_{dow} \\hat\\delta \\)?",
+      "options": [
+        {"text": "About −0.0243", "correct": false, "feedback": "Not quite. That uses the raw correlation (−0.076), which is the wrong quantity."},
+        {"text": "About −0.0067", "correct": false, "feedback": "Not quite. That uses the partial correlation (−0.021) instead of the partial slope."},
+        {"text": "About +0.3094", "correct": false, "feedback": "Not quite. The identity multiplies the two terms; it does not add them."},
+        {"text": "About −0.0032", "correct": true, "feedback": "Correct. 0.3195 × (−0.0101) ≈ −0.0032, exactly the shift from 0.2706 to 0.2673 (−0.0032 before rounding)."}
+      ],
+      "explanation": "Section 14 and Exercise 2: 0.2673 = 0.2706 + 0.3195 × (−0.0101). The shift reflects a tiny chance association that would vanish in large samples."
+    },
+    {
+      "id": "P25",
+      "type": "single",
+      "concept": "The Simpson paradox (Section 15)",
+      "stem": "What does the tutorial call a trend in aggregate data that reverses once the data are conditioned on a relevant variable?",
+      "options": [
+        {"text": "The FWL theorem", "correct": false, "feedback": "Not quite. FWL is the algebra that makes the conditional slope visible; the reversal has its own name."},
+        {"text": "Regression to the mean", "correct": false, "feedback": "Not quite. That concerns extreme values moving toward the average."},
+        {"text": "Reverse causality", "correct": false, "feedback": "Not quite. That concerns the direction of the causal arrow."},
+        {"text": "The Simpson paradox", "correct": true, "feedback": "Correct. The naive slope of −0.106 reverses to +0.267 after partialling out income."}
+      ],
+      "explanation": "Section 15: the sign reversal from −0.106 to +0.267 is a textbook example of the Simpson paradox."
+    },
+    {
+      "id": "P26",
+      "type": "multi",
+      "concept": "Applications of the FWL theorem (Section 19)",
+      "stem": "Which uses of the FWL theorem does the tutorial describe? (Select all that apply.)",
+      "options": [
+        {"text": "Plotting a conditional relationship as a scatter plot.", "correct": true, "feedback": "Correct. This is the visualization use of Section 19.1."},
+        {"text": "Removing the need to argue that no confounder is unmeasured.", "correct": false, "feedback": "Not quite. FWL is algebra, not identification."},
+        {"text": "Showing a regression result to audiences who read plots rather than tables.", "correct": true, "feedback": "Correct. Section 19.1 makes this point."},
+        {"text": "Providing the residual-on-residual logic of Double Machine Learning.", "correct": true, "feedback": "Correct. DML keeps the FWL recipe."},
+        {"text": "Making standard errors independent of the degrees of freedom.", "correct": false, "feedback": "Not quite. Degrees of freedom still matter, as Section 10 shows."}
+      ],
+      "explanation": "Section 19: FWL supports visualization, computational shortcuts with many fixed effects, and Double Machine Learning. It does not settle identification."
+    },
+    {
+      "id": "P27",
+      "type": "single",
+      "concept": "Double Machine Learning (Key concepts, concept 7; Section 19.3)",
+      "stem": "What does Double Machine Learning add to the FWL recipe?",
+      "options": [
+        {"text": "Flexible machine-learning predictions for the partialling-out, plus cross-fitting.", "correct": true, "feedback": "Correct. The final residual-on-residual regression stays the same."},
+        {"text": "A final regression of the treatment on the outcome, instead of the reverse.", "correct": false, "feedback": "Not quite. DML keeps the same final regression of residual outcome on residual treatment."},
+        {"text": "Random assignment of the treatment, which removes the need for controls.", "correct": false, "feedback": "Not quite. DML needs the same no-unmeasured-confounding assumption as OLS."},
+        {"text": "A degrees-of-freedom correction to the standard error, and nothing else.", "correct": false, "feedback": "Not quite. The change is in how the residuals are computed."}
+      ],
+      "explanation": "Section 19.3: DML replaces the OLS partialling-out regressions with flexible learners and uses cross-fitting, then runs the same residual-on-residual regression."
+    },
+    {
+      "id": "P28",
+      "type": "tf",
+      "concept": "Nonlinear confounding (Section 18)",
+      "stem": "Partialling out income linearly fixes any nonlinear confounding by income.",
+      "options": [
+        {"text": "True", "correct": false, "feedback": "Not quite. Linear partialling-out removes only the linear part of the controls (Section 18)."},
+        {"text": "False", "correct": true, "feedback": "Correct. Linear partialling-out has limits when the controls act nonlinearly."}
+      ],
+      "explanation": "Section 18: linear partialling-out removes only the linear part of the controls. Adding the matching terms, or flexible learners as in DML, is the fix."
+    },
+    {
+      "id": "P29",
+      "type": "tf",
+      "concept": "Algebra and identification (Sections 18 and 20)",
+      "stem": "The estimate of +0.2673 has a causal interpretation here only because the simulation guarantees that income is the only confounder and that it is observed.",
+      "options": [
+        {"text": "True", "correct": true, "feedback": "Correct. FWL is algebra; the causal reading comes from the design."},
+        {"text": "False", "correct": false, "feedback": "Not quite. The tutorial stresses that FWL is algebra, not identification."}
+      ],
+      "explanation": "Sections 18 and 20: the causal reading rests on no unmeasured confounding, which the simulation guarantees and real data must argue."
+    },
+    {
+      "id": "P30",
+      "type": "single",
+      "concept": "Sample size: precision and validity (Exercise 4)",
+      "stem": "At n = 50,000, the naive slope is −0.0973 (SE 0.0024) and the controlled slope is 0.1999 (SE 0.0028). What does this show?",
+      "options": [
+        {"text": "Both estimates are now unbiased, because the sample is large.", "correct": false, "feedback": "Not quite. The naive estimate converges to the wrong number."},
+        {"text": "The naive slope is converging to the true effect of 0.2.", "correct": false, "feedback": "Not quite. It is converging to about −0.10."},
+        {"text": "More data buys precision, not validity: the naive slope is precisely wrong.", "correct": true, "feedback": "Correct. The naive slope settles near its biased population value of −0.10."},
+        {"text": "The controlled slope is less credible, because its standard error is larger.", "correct": false, "feedback": "Not quite. A slightly larger SE does not make a consistent estimate less credible."}
+      ],
+      "explanation": "Exercise 4: the controlled slope converges to 0.2, while the naive slope converges, ever more precisely, to its biased value near −0.10."
+    }
+  ],
+  "exam": [
+    {
+      "id": "E01",
+      "type": "single",
+      "concept": "The roles of variables in a causal graph (Sections 2 and 3)",
+      "stem": "Suppose patients who take a new vitamin have shorter hospital stays. Older patients take the vitamin less often and stay longer for reasons unrelated to it. What role does age play in the language of the tutorial?",
+      "options": [
+        {"text": "An outcome of the vitamin that must be left out of the regression of length of stay.", "correct": false, "feedback": "Revisit how a confounder relates to the treatment and the outcome (Sections 2 and 3)."},
+        {"text": "A variable that only widens the confidence interval.", "correct": false, "feedback": "Revisit how a confounder relates to the treatment and the outcome (Sections 2 and 3)."},
+        {"text": "The treatment, because it affects the outcome.", "correct": false, "feedback": "Revisit how a confounder relates to the treatment and the outcome (Sections 2 and 3)."},
+        {"text": "A confounder that opens a backdoor path between the vitamin and the length of stay.", "correct": true, "feedback": "Correct. Age affects both the treatment and the outcome."}
+      ],
+      "explanation": "Sections 2 and 3: a variable that affects both the treatment and the outcome is a confounder; it opens a backdoor path that conditioning on it blocks."
+    },
+    {
+      "id": "E02",
+      "type": "single",
+      "concept": "The sign of the bias (Sections 6 and 7.2)",
+      "stem": "Suppose that in another chain, wealthier neighborhoods redeem more coupons and also spend more, and the true effect is +0.2. Compared with 0.2, what will the naive slope of sales on coupons tend to be?",
+      "options": [
+        {"text": "Smaller than 0.2, because income is left out of the naive regression.", "correct": false, "feedback": "Revisit how the signs of the two links determine the direction of the bias (Section 7.2)."},
+        {"text": "Larger than 0.2, because income pushes both variables in the same direction.", "correct": true, "feedback": "Correct. γ > 0 and δ > 0, so the bias is positive."},
+        {"text": "About 0.2, because the two effects of income cancel.", "correct": false, "feedback": "Revisit how the signs of the two links determine the direction of the bias (Section 7.2)."},
+        {"text": "Negative, as in the tutorial, because income is a confounder.", "correct": false, "feedback": "Revisit how the signs of the two links determine the direction of the bias (Section 7.2)."}
+      ],
+      "explanation": "Section 7.2: the bias is γ δ. With both links positive, the naive slope overstates the effect."
+    },
+    {
+      "id": "E03",
+      "type": "tf",
+      "concept": "Reading the naive regression (Section 6)",
+      "stem": "Because the naive coupon coefficient is not significant (p = 0.365), the naive analysis can safely be read as showing that coupons have no effect.",
+      "options": [
+        {"text": "True", "correct": false, "feedback": "Revisit what the naive regression gets wrong besides precision (Section 6)."},
+        {"text": "False", "correct": true, "feedback": "Correct. The naive estimate is not only imprecise; it points in the wrong direction because of confounding."}
+      ],
+      "explanation": "Section 6: the naive estimate is biased by income, not just noisy. Reading it as no effect would miss a true effect of +0.2."
+    },
+    {
+      "id": "E04",
+      "type": "single",
+      "concept": "Units of the coefficient (Section 5)",
+      "stem": "Suppose a controlled coupon coefficient of 0.35, in the units of the tutorial (sales in thousands of dollars, redemption rate in percent). If the redemption rate of a restaurant rises from 30 to 35 percent, about how much do its predicted monthly sales rise?",
+      "options": [
+        {"text": "About $350", "correct": false, "feedback": "Revisit the units of sales and redemption (Section 5)."},
+        {"text": "About $1,750", "correct": true, "feedback": "Correct. 0.35 × 5 = 1.75 thousand dollars."},
+        {"text": "About $1.75", "correct": false, "feedback": "Revisit the units of sales and redemption (Section 5)."},
+        {"text": "About 1.75 percent", "correct": false, "feedback": "Revisit the units of sales and redemption (Section 5)."}
+      ],
+      "explanation": "Section 5: 0.35 thousand dollars per percentage point, times 5 points, is 1.75 thousand dollars, or about $1,750."
+    },
+    {
+      "id": "E05",
+      "type": "multi",
+      "concept": "Reading a controlled coefficient (Sections 7.1 and 18)",
+      "stem": "Suppose a controlled coefficient is 0.15 with a 95 percent interval of [−0.02, 0.32], and the true effect is 0.2. Which statements are correct? (Select all that apply.)",
+      "options": [
+        {"text": "The estimate is biased, because it differs from 0.2.", "correct": false, "feedback": "Revisit the difference between bias and sampling noise (Sections 7.1 and 18)."},
+        {"text": "The value 0.2 lies inside the reported interval.", "correct": true, "feedback": "Correct. It is between −0.02 and 0.32."},
+        {"text": "Controlling for the confounder must have failed, because the estimate is not exactly 0.2.", "correct": false, "feedback": "Revisit the difference between bias and sampling noise (Sections 7.1 and 18)."},
+        {"text": "The hypothesis of a zero effect would not be rejected at the 5 percent level.", "correct": true, "feedback": "Correct. The interval includes zero."}
+      ],
+      "explanation": "Sections 7.1 and 18: an estimate differs from the truth by sampling noise even when the backdoor is closed. Here the interval contains 0.2 and also zero."
+    },
+    {
+      "id": "E06",
+      "type": "single",
+      "concept": "The OVB identity (Section 7.2)",
+      "stem": "Suppose a full regression gives \\( \\hat\\beta_1 = 0.50 \\) and \\( \\hat\\gamma = 0.40 \\), and the slope of the omitted variable on the treatment is \\( \\hat\\delta = -0.60 \\). What is the naive slope?",
+      "options": [
+        {"text": "0.26", "correct": true, "feedback": "Correct. \\( 0.50 + 0.40 \\times (-0.60) = 0.26 \\)."},
+        {"text": "0.74", "correct": false, "feedback": "Revisit the omitted-variable-bias identity (Section 7.2)."},
+        {"text": "−0.24", "correct": false, "feedback": "Revisit the omitted-variable-bias identity (Section 7.2)."},
+        {"text": "0.50", "correct": false, "feedback": "Revisit the omitted-variable-bias identity (Section 7.2)."}
+      ],
+      "explanation": "Section 7.2: the naive slope equals the full-regression coefficient plus \\( \\hat\\gamma \\hat\\delta \\): 0.50 − 0.24 = 0.26."
+    },
+    {
+      "id": "E07",
+      "type": "single",
+      "concept": "Large-sample behavior of the naive slope (Section 7.2)",
+      "stem": "Suppose that in another design Cov(income, coupons) = −30, Var(coupons) = 60, income raises sales by 0.5, and the true coupon effect is 0.3. Where does the naive slope converge in large samples?",
+      "options": [
+        {"text": "To 0.30", "correct": false, "feedback": "Revisit the population version of the omitted-variable-bias identity (Section 7.2)."},
+        {"text": "To 0.55", "correct": false, "feedback": "Revisit the population version of the omitted-variable-bias identity (Section 7.2)."},
+        {"text": "To 0.05", "correct": true, "feedback": "Correct. δ = −30 / 60 = −0.5, so the naive slope converges to 0.3 + 0.5 × (−0.5) = 0.05."},
+        {"text": "To −0.25", "correct": false, "feedback": "Revisit the population version of the omitted-variable-bias identity (Section 7.2)."}
+      ],
+      "explanation": "Section 7.2: in the population δ = −30 / 60 = −0.5, so the naive slope converges to 0.3 + 0.5 × (−0.5) = 0.05; more data does not remove the bias."
+    },
+    {
+      "id": "E08",
+      "type": "multi",
+      "concept": "The omitted-variable-bias identity (Section 7.2)",
+      "stem": "Suppose ability raises wages and more able workers take more training. A researcher compares the naive slope of wages on training with the slope that controls for ability. Which statements are correct? (Select all that apply.)",
+      "options": [
+        {"text": "The gap between the two slopes equals \\( \\hat\\gamma \\hat\\delta \\) exactly in the sample.", "correct": true, "feedback": "Correct. The identity is exact in any sample."},
+        {"text": "Regressing training on ability, instead of ability on training, gives the slope that enters the bias term.", "correct": false, "feedback": "Revisit which auxiliary regression enters the identity (Section 7.2)."},
+        {"text": "If ability and training were uncorrelated in the sample, the two slopes would coincide.", "correct": true, "feedback": "Correct. Then \\( \\hat\\delta = 0 \\) and the bias term vanishes."},
+        {"text": "The bias term is the coefficient of training times the slope of ability on wages in the full sample.", "correct": false, "feedback": "Revisit which two slopes the bias term multiplies (Section 7.2)."}
+      ],
+      "explanation": "Section 7.2: the gap equals \\( \\hat\\gamma \\hat\\delta \\) exactly; it vanishes when \\( \\hat\\delta \\) = 0, and more data only makes a biased slope more precise."
+    },
+    {
+      "id": "E09",
+      "type": "single",
+      "concept": "The FWL theorem (Section 8.1)",
+      "stem": "Suppose a researcher regresses wages on education and experience and wants to show the education coefficient as a two-variable scatter plot. Which two variables should be plotted?",
+      "options": [
+        {"text": "The residuals of wages on education against the residuals of experience on education.", "correct": false, "feedback": "Revisit which variables FWL residualizes and on what (Section 8.1)."},
+        {"text": "The residuals of wages on experience against the raw education values.", "correct": false, "feedback": "Revisit which variables FWL residualizes and on what (Section 8.1)."},
+        {"text": "The residuals of wages on experience against the residuals of education on experience.", "correct": true, "feedback": "Correct. Its slope is exactly the education coefficient."},
+        {"text": "The residuals of wages on education and experience against the residuals of education on experience.", "correct": false, "feedback": "Revisit which variables FWL residualizes and on what (Section 8.1)."}
+      ],
+      "explanation": "Section 8.1: residualize both the outcome and the variable of interest on the other controls, then plot one residual against the other."
+    },
+    {
+      "id": "E10",
+      "type": "multi",
+      "concept": "The residual-on-residual regression (Sections 8.1 and 10.3)",
+      "stem": "Suppose a full regression of crop yield on fertilizer, rainfall, and an intercept, and the full FWL regression for fertilizer (residualized yield on residualized fertilizer, no intercept). Which statements about this residual-on-residual regression are correct? (Select all that apply.)",
+      "options": [
+        {"text": "Adding the sample means back to both residualized variables, with an intercept, changes its coefficient.", "correct": false, "feedback": "Revisit what a constant shift does to a fitted line (Section 13)."},
+        {"text": "Its coefficient equals the slope of raw yield on raw fertilizer.", "correct": false, "feedback": "Revisit what partialling-out removes before the final regression (Section 8.1)."},
+        {"text": "It leaves exactly the residuals of the full regression.", "correct": true, "feedback": "Correct. Line 2 of the proof shows this for any data."},
+        {"text": "Its sum of squared residuals equals that of the full regression.", "correct": true, "feedback": "Correct. The residuals are identical, so their sum of squares is too."}
+      ],
+      "explanation": "Sections 8.1 and 10.3: the residual-on-residual regression reproduces the coefficient and the residuals of the full regression; only the degrees of freedom differ."
+    },
+    {
+      "id": "E11",
+      "type": "tf",
+      "concept": "The intercept in the residual regression (Section 8.2)",
+      "stem": "A residual-on-residual regression needs no intercept, because both sets of residuals have mean zero when the controls include a constant.",
+      "options": [
+        {"text": "True", "correct": true, "feedback": "Correct. Residuals from a regression with a constant have mean zero."},
+        {"text": "False", "correct": false, "feedback": "Revisit why the residualized variables have mean zero (Section 8.2, corollary c)."}
+      ],
+      "explanation": "Section 8.2, corollary (c): with the constant among the controls, residuals have mean zero, so no intercept is needed."
+    },
+    {
+      "id": "E12",
+      "type": "single",
+      "concept": "The matrix \\( M_2 \\) of the proof (Section 8.2)",
+      "stem": "What does multiplying a vector \\( y \\) by \\( M_2 = I_n - X_2 (X_2^\\top X_2)^{-1} X_2^\\top \\), where \\( X_2 \\) holds the constant and income, return?",
+      "options": [
+        {"text": "The fitted values from regressing \\( y \\) on \\( X_2 \\).", "correct": false, "feedback": "Revisit what the residual-maker keeps and removes (Section 8.2)."},
+        {"text": "The vector \\( y \\) with only its mean removed.", "correct": false, "feedback": "Revisit what the residual-maker keeps and removes (Section 8.2)."},
+        {"text": "The coefficients from regressing \\( y \\) on \\( X_2 \\).", "correct": false, "feedback": "Revisit what the residual-maker keeps and removes (Section 8.2)."},
+        {"text": "The part of \\( y \\) that the columns of \\( X_2 \\) cannot explain.", "correct": true, "feedback": "Correct. These are the residuals of \\( y \\) on \\( X_2 \\), hence the name residual-maker."}
+      ],
+      "explanation": "Section 8.2: \\( M_2 y \\) is the residual vector from regressing \\( y \\) on \\( X_2 \\); with \\( X_2 \\) containing only a constant, it would reduce to demeaning."
+    },
+    {
+      "id": "E13",
+      "type": "single",
+      "concept": "The FWL proof (Section 8.2)",
+      "stem": "Line 5 of the proof rewrites \\( X_1^\\top M_2 y \\) as \\( \\tilde x_1^\\top \\tilde y \\), with \\( \\tilde x_1 = M_2 X_1 \\) and \\( \\tilde y = M_2 y \\). Which properties of \\( M_2 \\) allow this step?",
+      "options": [
+        {"text": "\\( M_2 \\) is symmetric and idempotent.", "correct": true, "feedback": "Correct. \\( X_1^\\top M_2 y = X_1^\\top M_2^\\top M_2 y = (M_2 X_1)^\\top (M_2 y) \\)."},
+        {"text": "\\( M_2 X_2 = 0 \\) and \\( M_2 e = e \\).", "correct": false, "feedback": "Revisit which properties Line 5 uses (Section 8.2)."},
+        {"text": "\\( M_2 \\) is invertible and diagonal.", "correct": false, "feedback": "Revisit which properties Line 5 uses (Section 8.2)."},
+        {"text": "\\( M_2 X_1 = 0 \\) and \\( M_2 y = y \\).", "correct": false, "feedback": "Revisit which properties Line 5 uses (Section 8.2)."}
+      ],
+      "explanation": "Section 8.2, Line 5: because \\( M_2 = M_2^\\top M_2 \\), \\( X_1^\\top M_2 y \\) equals \\( (M_2 X_1)^\\top (M_2 y) = \\tilde x_1^\\top \\tilde y \\)."
+    },
+    {
+      "id": "E14",
+      "type": "single",
+      "concept": "The covariance formula (Section 9.1)",
+      "stem": "Suppose that for 41 restaurants the covariance of the residualized sales and coupons is 2.0, computed with the divisor n, and the variance of the residualized coupons is 8.2, computed with the divisor n − 1. What coefficient do the full regression and the residual-on-residual regression report?",
+      "options": [
+        {"text": "0.244", "correct": false, "feedback": "Revisit how the slope is built from a covariance and a variance (Section 9.1)."},
+        {"text": "0.250", "correct": true, "feedback": "Correct. On the divisor n − 1 the covariance is 2.0 × 41/40 = 2.05, and 2.05 / 8.2 = 0.250."},
+        {"text": "4.100", "correct": false, "feedback": "Revisit how the slope is built from a covariance and a variance (Section 9.1)."},
+        {"text": "0.238", "correct": false, "feedback": "Revisit how the slope is built from a covariance and a variance (Section 9.1)."}
+      ],
+      "explanation": "Section 9.1: the covariance and the variance must share a divisor. Putting the covariance on n − 1 gives 2.05, and 2.05 / 8.2 = 0.250."
+    },
+    {
+      "id": "E15",
+      "type": "tf",
+      "concept": "FWL in matrix form (Sections 8.2 and 9.2)",
+      "stem": "Regressing \\( M_2 y \\) on \\( M_2 X_1 \\) gives a coupon slope that differs from the full-regression coefficient.",
+      "options": [
+        {"text": "True", "correct": false, "feedback": "Revisit what the residual-maker form of FWL returns (Sections 8.2 and 9.2)."},
+        {"text": "False", "correct": true, "feedback": "Correct. It returns exactly the full-regression coefficient, 0.2673 in the tutorial."}
+      ],
+      "explanation": "Sections 8.2 and 9.2: \\( (\\tilde x_1^\\top \\tilde x_1)^{-1} \\tilde x_1^\\top \\tilde y \\) is the FWL coefficient, identical to the full regression."
+    },
+    {
+      "id": "E16",
+      "type": "single",
+      "concept": "Residualizing only the treatment (Section 10.1)",
+      "stem": "Why does the Step 1 coefficient (raw sales on residualized coupons, no intercept) still equal the full-regression coefficient?",
+      "options": [
+        {"text": "Raw sales have mean zero.", "correct": false, "feedback": "Revisit why one number survives in Step 1 and the other does not (Section 10.1)."},
+        {"text": "The standard error absorbs the intercept that Step 1 leaves out.", "correct": false, "feedback": "Revisit why one number survives in Step 1 and the other does not (Section 10.1)."},
+        {"text": "Income is uncorrelated with sales.", "correct": false, "feedback": "Revisit why one number survives in Step 1 and the other does not (Section 10.1)."},
+        {"text": "The residualized coupons are orthogonal to both the constant and income.", "correct": true, "feedback": "Correct. Dropping the intercept therefore does not change the slope."}
+      ],
+      "explanation": "Section 10.1: the residualized coupons are orthogonal to the constant and to income, so the coefficient is unaffected; the standard error is a different story."
+    },
+    {
+      "id": "E17",
+      "type": "single",
+      "concept": "The missing intercept (Section 10.2)",
+      "stem": "Suppose a regression of an outcome with mean 12 on a residualized treatment is run with 40 observations. By how much does dropping the intercept raise the sum of squared residuals?",
+      "options": [
+        {"text": "480", "correct": false, "feedback": "Revisit how the level of the outcome enters the residuals (Section 10.2)."},
+        {"text": "144", "correct": false, "feedback": "Revisit how the level of the outcome enters the residuals (Section 10.2)."},
+        {"text": "230,400", "correct": false, "feedback": "Revisit how the level of the outcome enters the residuals (Section 10.2)."},
+        {"text": "5,760", "correct": true, "feedback": "Correct. n × mean² = 40 × 12² = 5,760."}
+      ],
+      "explanation": "Section 10.2: without an intercept, the line must also explain the level of the outcome, adding exactly n times the squared mean to the SSR."
+    },
+    {
+      "id": "E18",
+      "type": "multi",
+      "concept": "Sources of the standard-error gap (Section 10.2)",
+      "stem": "Step 1 without an intercept has a standard error of 1.2715, Step 1 with an intercept 0.1437, Step 1 with demeaned sales 0.1422, and the full model 0.1203. Which statements are correct? (Select all that apply.)",
+      "options": [
+        {"text": "Adding the intercept and demeaning sales leave the same sum of squared residuals, 715.", "correct": true, "feedback": "Correct. They differ only through the degrees of freedom."},
+        {"text": "Adding the intercept changes the coupon coefficient of Step 1 away from the full-regression value.", "correct": false, "feedback": "Revisit which numbers change across the four regressions (Section 10.2)."},
+        {"text": "Adding the intercept closes about 98 percent of the gap between Step 1 and the full model.", "correct": true, "feedback": "Correct. (1.2715 − 0.1437) / (1.2715 − 0.1203) ≈ 0.98."},
+        {"text": "The remaining step from 0.1437 to 0.1203 reflects the variation of income still left in sales.", "correct": true, "feedback": "Correct. Residualizing sales on income cuts the SSR from 715 to 491."},
+        {"text": "Without the intercept, the residuals have mean zero, as in the full regression.", "correct": false, "feedback": "Revisit what remains in the residuals of each regression (Section 10.2)."}
+      ],
+      "explanation": "Section 10.2: all four regressions share the coefficient. The intercept closes about 98 percent of the SE gap, and the rest comes from income variation left in sales, plus degrees of freedom."
+    },
+    {
+      "id": "E19",
+      "type": "single",
+      "concept": "Degrees of freedom (Section 10.3)",
+      "stem": "Suppose a full regression with 30 observations estimates 4 parameters (an intercept, the treatment, and two controls). The residual-on-residual regression for the treatment estimates 1 parameter and reports a standard error of 0.18. About what standard error does the full regression report for the treatment?",
+      "options": [
+        {"text": "About 0.180", "correct": false, "feedback": "Revisit how the residual degrees of freedom enter the standard error (Section 10.3)."},
+        {"text": "About 0.201", "correct": false, "feedback": "Revisit how the residual degrees of freedom enter the standard error (Section 10.3)."},
+        {"text": "About 0.190", "correct": true, "feedback": "Correct. 0.18 × √(29/26) ≈ 0.190."},
+        {"text": "About 0.170", "correct": false, "feedback": "Revisit how the residual degrees of freedom enter the standard error (Section 10.3)."}
+      ],
+      "explanation": "Section 10.3: the two regressions share the residuals, but the full regression divides the SSR by 26 instead of 29, so its SE is 0.18 × √(29/26) ≈ 0.190, the one to report."
+    },
+    {
+      "id": "E20",
+      "type": "single",
+      "concept": "Reporting the standard error (Section 10.3)",
+      "stem": "Suppose the residual-on-residual regression reports a standard error of 0.090 and the full regression 0.094 for the same coefficient. Which one should be reported?",
+      "options": [
+        {"text": "0.094, because the full regression counts every parameter that was estimated", "correct": true, "feedback": "Correct. The residual-on-residual SE ignores the parameters estimated in the partialling-out step."},
+        {"text": "0.090, because partialling out the controls removed their sampling uncertainty", "correct": false, "feedback": "Revisit the advice on which standard error to report (Section 10.3)."},
+        {"text": "Neither, because no valid standard error exists once controls are partialled out", "correct": false, "feedback": "Revisit the advice on which standard error to report (Section 10.3)."},
+        {"text": "Either, because the difference is only rounding", "correct": false, "feedback": "Revisit the advice on which standard error to report (Section 10.3)."}
+      ],
+      "explanation": "Section 10.3: the residual-on-residual SE slightly overstates precision, because the software ignores the parameters already estimated. Report the full-model SE."
+    },
+    {
+      "id": "E21",
+      "type": "single",
+      "concept": "Reading residualized values (Sections 11 and 13)",
+      "stem": "A restaurant has a residualized redemption rate of −5. What does this mean?",
+      "options": [
+        {"text": "It redeemed −5 percent of its coupons.", "correct": false, "feedback": "Revisit what a residualized value measures (Section 13)."},
+        {"text": "Its redemption rate is 5 percentage points below what its neighborhood income predicts.", "correct": true, "feedback": "Correct. Residuals measure distance from the income-based prediction."},
+        {"text": "It sold $5,000 less in monthly sales than its neighborhood income predicts.", "correct": false, "feedback": "Revisit what a residualized value measures (Section 13)."},
+        {"text": "Its redemption rate is 5 percentage points below the sample mean of all 50 restaurants.", "correct": false, "feedback": "Revisit what a residualized value measures (Section 13)."}
+      ],
+      "explanation": "Section 13: a residualized value of −5 means 5 percentage points (5 of the 100 coupons) below what income alone predicts."
+    },
+    {
+      "id": "E22",
+      "type": "single",
+      "concept": "Adding the means back (Section 13)",
+      "stem": "Why does the tutorial add the sample means back to the residualized variables before plotting them?",
+      "options": [
+        {"text": "To correct the standard error for degrees of freedom.", "correct": false, "feedback": "Revisit what the rescaled plot is for (Section 13)."},
+        {"text": "To show the conditional relationship in the original units.", "correct": true, "feedback": "Correct. The axes become interpretable while the slope stays the same."},
+        {"text": "To restore the confounding influence of income.", "correct": false, "feedback": "Revisit what the rescaled plot is for (Section 13)."},
+        {"text": "To turn the slope into an elasticity.", "correct": false, "feedback": "Revisit what the rescaled plot is for (Section 13)."}
+      ],
+      "explanation": "Section 13: adding the means back is a display device that restores the original units; for inference, the full-model SE is reported."
+    },
+    {
+      "id": "E23",
+      "type": "tf",
+      "concept": "Several controls (Section 14)",
+      "stem": "Suppose a second control is added and its coefficient is not statistically significant. The treatment coefficient can still change when the control is added.",
+      "options": [
+        {"text": "True", "correct": true, "feedback": "Correct. A chance association in the sample shifts the coefficient by a little."},
+        {"text": "False", "correct": false, "feedback": "Revisit what determines the shift in the treatment coefficient (Section 14)."}
+      ],
+      "explanation": "Section 14: the shift equals \\( \\hat\\gamma \\hat\\delta \\). A coefficient that is not significant is still not zero (day of week 0.3195, p = 0.198), and the coupon coefficient moved from 0.2673 to 0.2706."
+    },
+    {
+      "id": "E24",
+      "type": "single",
+      "concept": "Decomposing the shift (Section 14)",
+      "stem": "Suppose the treatment coefficient with one control is 0.30. A second control has coefficient \\( \\hat\\gamma = 0.5 \\) in the regression with both controls, and the slope from regressing the second control on the treatment and the first control is \\( \\hat\\delta = -0.02 \\). What is the treatment coefficient with both controls?",
+      "options": [
+        {"text": "0.31", "correct": true, "feedback": "Correct. One control = two controls + \\( \\hat\\gamma \\hat\\delta \\), so 0.30 = b + 0.5 × (−0.02) and b = 0.31."},
+        {"text": "0.29", "correct": false, "feedback": "Revisit the omitted-variable-bias identity for an added control (Section 14)."},
+        {"text": "0.30", "correct": false, "feedback": "Revisit the omitted-variable-bias identity for an added control (Section 14)."},
+        {"text": "0.80", "correct": false, "feedback": "Revisit the omitted-variable-bias identity for an added control (Section 14)."}
+      ],
+      "explanation": "Section 14: the coefficient with one control equals the coefficient with two controls plus \\( \\hat\\gamma \\hat\\delta \\), so the two-control coefficient is 0.30 + 0.01 = 0.31."
+    },
+    {
+      "id": "E25",
+      "type": "single",
+      "concept": "Comparing aggregate and within-group slopes (Key concepts, concept 5; Section 15)",
+      "stem": "Suppose that across all hospitals, patients who receive a new procedure die more often, but within each group of patients with the same severity, those who receive it die less often. In the language of the tutorial, which statement describes the two slopes?",
+      "options": [
+        {"text": "Both slopes are conditional, because both come from the same hospitals.", "correct": false, "feedback": "Revisit Key concepts, concept 5, and Section 15."},
+        {"text": "The within-severity slope is the causal effect of the procedure, because severity is held fixed.", "correct": false, "feedback": "Revisit Key concepts, concept 5, and Section 15."},
+        {"text": "The all-hospital slope is marginal and the within-severity slope is conditional.", "correct": true, "feedback": "Correct. The aggregate slope averages over severity; the within-severity slope holds it fixed."},
+        {"text": "The two slopes must agree once enough hospitals are observed.", "correct": false, "feedback": "Revisit Key concepts, concept 5, and Section 15."}
+      ],
+      "explanation": "Key concepts, concept 5 and Section 15: the marginal slope averages over the other variables, the conditional slope holds them fixed. Their reversal is the Simpson paradox; holding severity fixed is not, by itself, proof of causality."
+    },
+    {
+      "id": "E26",
+      "type": "multi",
+      "concept": "Many fixed effects (Section 19.2)",
+      "stem": "Suppose a regression includes 500 firm dummies besides the treatment. Which statements follow from the FWL theorem? (Select all that apply.)",
+      "options": [
+        {"text": "Subtracting the overall sample mean of each variable, instead of the firm means, returns the same treatment coefficient.", "correct": false, "feedback": "Revisit what partialling out a full set of group dummies does (Section 19.2 and Exercise 6)."},
+        {"text": "Software can partial the dummies out instead of building them.", "correct": true, "feedback": "Correct. This is how fixed-effects packages save computation."},
+        {"text": "The treatment coefficient can be obtained after subtracting the firm means from each variable.", "correct": true, "feedback": "Correct. Residualizing on a full set of group dummies is the same as subtracting group means."},
+        {"text": "The same shortcut extends to thousands of fixed effects.", "correct": true, "feedback": "Correct. Packages such as pyfixest rely on it."}
+      ],
+      "explanation": "Section 19.2: FWL lets software partial out high-dimensional fixed effects first, which for group dummies means subtracting group means, without changing the coefficient."
+    },
+    {
+      "id": "E27",
+      "type": "single",
+      "concept": "Double Machine Learning (Section 19.3)",
+      "stem": "Why does Double Machine Learning use cross-fitting?",
+      "options": [
+        {"text": "To make the treatment randomly assigned across the folds of the data.", "correct": false, "feedback": "Revisit what cross-fitting protects against (Section 19.3)."},
+        {"text": "To reduce the number of controls before the final regression.", "correct": false, "feedback": "Revisit what cross-fitting protects against (Section 19.3)."},
+        {"text": "To estimate the intercept of the final residual-on-residual regression.", "correct": false, "feedback": "Revisit what cross-fitting protects against (Section 19.3)."},
+        {"text": "To keep each residual from coming from a model trained on that same observation.", "correct": true, "feedback": "Correct. Each residual comes from a model trained on other folds."}
+      ],
+      "explanation": "Section 19.3: cross-fitting computes each residual from models trained on other folds, so a flexible learner cannot fit the noise of an observation into its own residual."
+    },
+    {
+      "id": "E28",
+      "type": "tf",
+      "concept": "Nonlinear confounding (Sections 18 and 21)",
+      "stem": "Suppose the effect of training on wages is the same for every worker, the chance that a worker takes training depends on age squared, and wages depend on age only linearly. A linear control for age then leaves the training coefficient biased.",
+      "options": [
+        {"text": "True", "correct": false, "feedback": "Revisit which equation must be nonlinear for linear partialling-out to fail (Sections 18 and 21)."},
+        {"text": "False", "correct": true, "feedback": "Correct. A curve in the treatment equation alone is harmless, because the outcome equation stays correctly specified."}
+      ],
+      "explanation": "Sections 18 and 21: a curve in the treatment equation alone is harmless, because the outcome equation stays correctly specified. Bias needs a nonlinear term in the outcome equation that moves with the treatment."
+    },
+    {
+      "id": "E29",
+      "type": "tf",
+      "concept": "What a partialled-out coefficient means (Sections 18 and 20)",
+      "stem": "In real data, a partialled-out coefficient can be read as causal only if no confounder is left unmeasured, which the regression itself cannot confirm.",
+      "options": [
+        {"text": "True", "correct": true, "feedback": "Correct. FWL is algebra; identification needs an argument outside the regression."},
+        {"text": "False", "correct": false, "feedback": "Revisit what FWL does and does not establish (Sections 18 and 20)."}
+      ],
+      "explanation": "Sections 18 and 20: FWL is algebra, not identification. In real data the absence of unmeasured confounders must be argued; the regression cannot check it."
+    },
+    {
+      "id": "E30",
+      "type": "single",
+      "concept": "Sample size and standard errors (Exercise 4; Section 21)",
+      "stem": "Suppose a sample grows from 500 to 50,000 observations. By about what factor do the standard errors shrink?",
+      "options": [
+        {"text": "About 10", "correct": true, "feedback": "Correct. Standard errors shrink with the square root of n: √100 = 10."},
+        {"text": "About 100", "correct": false, "feedback": "Revisit how standard errors scale with the sample size (Section 21)."},
+        {"text": "About 3.2", "correct": false, "feedback": "Revisit how standard errors scale with the sample size (Section 21)."},
+        {"text": "About 1, because the bias does not change", "correct": false, "feedback": "Revisit how standard errors scale with the sample size (Section 21)."}
+      ],
+      "explanation": "Section 21 and the sample-size discussion: SEs shrink at the 1/√n rate, so a hundredfold larger sample shrinks them about tenfold; precision is not validity."
+    }
+  ]
+}

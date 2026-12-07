@@ -1,0 +1,774 @@
+{
+  "meta": {
+    "slug": "python_panel_intro",
+    "tutorial_title": "Introduction to Panel Data Methods in Python",
+    "minutes": 45,
+    "pass_pct": 80,
+    "n_items": 30
+  },
+  "practice": [
+    {
+      "id": "P01",
+      "type": "single",
+      "concept": "Why panel data (Section 1.1)",
+      "stem": "What does comparing each worker in 2010 with the same worker in 2012 remove that a pooled comparison of different workers does not?",
+      "options": [
+        {"text": "Every confounder, including shocks that change wages and union status in the same year.", "correct": false, "feedback": "Not quite. A shock that changes both wages and union status between the two years remains in the error term."},
+        {"text": "Every trait that is constant within a worker, such as innate ability or family background.", "correct": true, "feedback": "Correct. Traits that do not change over time cancel when a worker is compared with himself or herself."},
+        {"text": "Any difference in the union premium between men and women.", "correct": false, "feedback": "Not quite. Comparing a worker with himself or herself says nothing about how the premium differs across groups."},
+        {"text": "The sampling noise that comes from observing only 2,199 workers.", "correct": false, "feedback": "Not quite. Within comparisons use less information, so they are usually noisier, not less noisy."}
+      ],
+      "explanation": "Section 1.1: panel data let us compare each worker with the same worker in another year, which removes every trait that is constant within a person. The cost is a smaller effective sample, since only workers who change union status contribute."
+    },
+    {
+      "id": "P02",
+      "type": "single",
+      "concept": "Between and within variance (Section 5)",
+      "stem": "For union status, the between standard deviation is 0.3576 and the within standard deviation is 0.0911. About what share of the variance of union status is within workers?",
+      "options": [
+        {"text": "About 9 percent", "correct": false, "feedback": "Not quite. 0.0911 is a standard deviation, not a share. The share uses squared standard deviations (variances)."},
+        {"text": "About 25 percent", "correct": false, "feedback": "Not quite. 0.0911 / 0.3576 ≈ 0.25 is a ratio of standard deviations, not a share of variance."},
+        {"text": "About 20 percent", "correct": false, "feedback": "Not quite. 0.0911 / (0.3576 + 0.0911) ≈ 0.20 adds standard deviations; shares must be computed from variances."},
+        {"text": "About 6 percent", "correct": true, "feedback": "Correct. 0.0911² / (0.3576² + 0.0911²) = 0.0083 / 0.1362 ≈ 0.061."}
+      ],
+      "explanation": "Section 5 and Exercise 1: the within share is the within variance over the sum of the between and within variances, 0.0083 / 0.1362 ≈ 6.1 percent."
+    },
+    {
+      "id": "P03",
+      "type": "tf",
+      "concept": "Within variation and precision (Section 5)",
+      "stem": "Because only 6.1 percent of the variance of union status is within workers, fixed-effects estimates of the union premium are much less precise than pooled OLS estimates.",
+      "options": [
+        {"text": "True", "correct": true, "feedback": "Correct. Fixed effects use only the within part. Here the FE standard error (0.0812) is about 3.5 times the pooled OLS one (0.0231)."},
+        {"text": "False", "correct": false, "feedback": "Not quite. Fixed effects work with the thin within slice of the variance, so their standard errors are much larger."}
+      ],
+      "explanation": "Section 5: fixed effects use only within variation. A small within share means a much larger standard error unless the sample is very large."
+    },
+    {
+      "id": "P04",
+      "type": "single",
+      "concept": "Who identifies the within estimators (Section 6; Exercise 2)",
+      "stem": "Of the 2,199 workers, 1,805 are never union members, 321 are always members, 36 join, and 37 leave between 2010 and 2012. How many workers identify the fixed-effects coefficient on union status?",
+      "options": [
+        {"text": "73 workers", "correct": true, "feedback": "Correct. Only the 36 joiners and 37 leavers change union status, so only they carry within variation."},
+        {"text": "357 workers", "correct": false, "feedback": "Not quite. The 321 always-members never change status, so demeaning sets their union variable to zero."},
+        {"text": "2,199 workers", "correct": false, "feedback": "Not quite. Workers whose union status never changes contribute nothing to the within slope."},
+        {"text": "394 workers", "correct": false, "feedback": "Not quite. The 321 always-members have no within variation in union status."}
+      ],
+      "explanation": "Section 6 and Exercise 2: only the 73 switchers (3.3 percent of workers) change union status, so every within estimator is identified by them alone."
+    },
+    {
+      "id": "P05",
+      "type": "multi",
+      "concept": "Pooled OLS (Section 7)",
+      "stem": "Pooled OLS reports a union coefficient of 0.0750 (SE 0.0231). Which statements are correct? (Select all that apply.)",
+      "options": [
+        {"text": "Its small standard error shows that the estimate is free of selection bias.", "correct": false, "feedback": "Not quite. A standard error measures sampling noise, not bias. Selection on unobserved traits can bias a precise estimate."},
+        {"text": "It treats the two observations of each worker as if they were independent observations.", "correct": true, "feedback": "Correct. Pooled OLS ignores the panel structure."},
+        {"text": "To a first approximation, it says that union members earn about 7.5 percent more.", "correct": true, "feedback": "Correct. A log point is a difference of 0.01 in log wages, roughly 1 percent."},
+        {"text": "It compares each worker with the same worker in the other year, as fixed effects do.", "correct": false, "feedback": "Not quite. That is what the within estimators do; pooled OLS compares different workers."}
+      ],
+      "explanation": "Section 7: pooled OLS treats every worker-year as independent and compares union with non-union observations. Its 7.5 log points are precise but likely biased by selection."
+    },
+    {
+      "id": "P06",
+      "type": "single",
+      "concept": "The between estimator (Section 8)",
+      "stem": "What does the between estimator do?",
+      "options": [
+        {"text": "It subtracts the mean of each worker from every observation of that worker.", "correct": false, "feedback": "Not quite. That is the within transformation of fixed effects, the mirror image of the between estimator."},
+        {"text": "It regresses the change in wages on the change in union status.", "correct": false, "feedback": "Not quite. That is first differences."},
+        {"text": "It runs OLS across workers on the two-year averages of each variable.", "correct": true, "feedback": "Correct. It uses only the variation between workers."},
+        {"text": "It weights between and within variation by their relative precision.", "correct": false, "feedback": "Not quite. That describes random effects."}
+      ],
+      "explanation": "Section 8: the between estimator collapses each worker to two-year means and runs OLS across workers, so it uses only between variation."
+    },
+    {
+      "id": "P07",
+      "type": "single",
+      "concept": "First differences (Section 9)",
+      "stem": "In \\( \\Delta y_i = \\beta \\Delta x_i + \\Delta u_i \\), why does the worker effect \\( \\alpha_i \\) no longer appear?",
+      "options": [
+        {"text": "It is assumed to be uncorrelated with union status.", "correct": false, "feedback": "Not quite. That is the assumption of random effects. First differences remove the worker effect whether or not it is correlated."},
+        {"text": "It is absorbed by the intercept of the differenced regression.", "correct": false, "feedback": "Not quite. The intercept captures the wage growth that all workers share, not the worker effects."},
+        {"text": "It is constant over time, so it cancels in the difference.", "correct": true, "feedback": "Correct. Any time-invariant trait drops out of the difference."},
+        {"text": "It is estimated with one dummy variable for each worker.", "correct": false, "feedback": "Not quite. That is dummy-variable fixed effects; first differences remove the effect by subtraction."}
+      ],
+      "explanation": "Section 9: differencing removes \\( \\alpha_i \\) because it is constant over time. What remains is identified by the workers who changed union status."
+    },
+    {
+      "id": "P08",
+      "type": "single",
+      "concept": "Reading the first-difference estimate (Section 9)",
+      "stem": "Pooled OLS gave 0.0750 with a standard error of 0.0231. How do the first-difference estimate and its standard error compare?",
+      "options": [
+        {"text": "Both are larger.", "correct": true, "feedback": "Correct. The estimate is 0.2113 (almost three times larger) and the standard error 0.0792 (about 3.4 times larger)."},
+        {"text": "The estimate is larger, but the standard error is smaller.", "correct": false, "feedback": "Not quite. Differencing discards every worker who never changes status, so the standard error grows."},
+        {"text": "Both are smaller, because differencing removes the worker effects.", "correct": false, "feedback": "Not quite. Removing the worker effects raises the estimate here, and the smaller effective sample raises the standard error."},
+        {"text": "The estimate is about the same, but the standard error is larger.", "correct": false, "feedback": "Not quite. The estimate nearly triples, from 0.0750 to 0.2113."}
+      ],
+      "explanation": "Section 9: the FD estimate is 0.2113 (SE 0.0792), against 0.0750 (SE 0.0231) for pooled OLS. Removing fixed traits raises the estimate, and using only 73 switchers raises the standard error."
+    },
+    {
+      "id": "P09",
+      "type": "single",
+      "concept": "The within transformation (Key concepts, concept 3; Section 10)",
+      "stem": "A worker is a union member in both 2010 and 2012. After demeaning, what are the two values of union status for this worker?",
+      "options": [
+        {"text": "1 and 1", "correct": false, "feedback": "Not quite. Those are the raw values; demeaning subtracts the worker mean of 1."},
+        {"text": "−0.5 and 0.5", "correct": false, "feedback": "Not quite. Values of opposite sign arise only when union status changes; this worker has the same status in both years."},
+        {"text": "0.5 and 0.5", "correct": false, "feedback": "Not quite. Demeaning subtracts the mean of the worker, which is 1 here, not 0.5."},
+        {"text": "0 and 0", "correct": true, "feedback": "Correct. The worker mean is 1, so both demeaned values are 1 − 1 = 0. This worker contributes nothing to the FE slope."}
+      ],
+      "explanation": "Key concepts, concept 3: demeaning subtracts each worker mean. A worker who never changes status ends up with zeros and carries no within signal."
+    },
+    {
+      "id": "P10",
+      "type": "single",
+      "concept": "First differences and fixed effects when T = 2 (Section 10)",
+      "stem": "Fixed effects give 0.2103 and first differences give 0.2113. Which feature of the first-difference regression explains the gap?",
+      "options": [
+        {"text": "Its robust standard errors, which change the slope slightly.", "correct": false, "feedback": "Not quite. Standard errors never change a point estimate."},
+        {"text": "Its smaller sample of 2,199 differenced rows instead of 4,398.", "correct": false, "feedback": "Not quite. The differenced rows carry the same information as the demeaned rows when T = 2."},
+        {"text": "Its use of only the 73 switchers, while fixed effects use every worker.", "correct": false, "feedback": "Not quite. Both estimators are identified by the same 73 switchers."},
+        {"text": "Its intercept, which absorbs the common wage growth of 0.0727.", "correct": true, "feedback": "Correct. Dropping the intercept makes FD return exactly 0.2103."}
+      ],
+      "explanation": "Section 10: with T = 2, FD without an intercept equals FE (0.2103). The FD intercept absorbs the common wage growth, which moves the slope to 0.2113."
+    },
+    {
+      "id": "P11",
+      "type": "single",
+      "concept": "The T = 2 proof (Section 10)",
+      "stem": "With two periods, the worker mean is \\( \\bar x_i = (x_{i1} + x_{i2})/2 \\). What is the demeaned value \\( \\tilde x_{i2} = x_{i2} - \\bar x_i \\)?",
+      "options": [
+        {"text": "\\( \\Delta x_i \\)", "correct": false, "feedback": "Not quite. Subtracting the mean removes only half of the change."},
+        {"text": "\\( \\Delta x_i / 2 \\)", "correct": true, "feedback": "Correct. \\( x_{i2} - (x_{i1} + x_{i2})/2 = (x_{i2} - x_{i1})/2 \\)."},
+        {"text": "\\( -\\Delta x_i / 2 \\)", "correct": false, "feedback": "Not quite. That is the demeaned value in the first period, \\( \\tilde x_{i1} \\)."},
+        {"text": "\\( \\bar x_i / 2 \\)", "correct": false, "feedback": "Not quite. The demeaned value depends on the change, not on the level of the mean."}
+      ],
+      "explanation": "Section 10, proof: with T = 2 the demeaned values are \\( \\mp \\Delta x_i / 2 \\), exact halves of the difference. This is why FE and FD without an intercept coincide."
+    },
+    {
+      "id": "P12",
+      "type": "tf",
+      "concept": "Dummy-variable fixed effects (Section 10)",
+      "stem": "Adding one indicator for each worker (2,198 dummies) to the wage regression gives the same union coefficient as the within transformation.",
+      "options": [
+        {"text": "True", "correct": true, "feedback": "Correct. Dummy-variable FE returns 0.2103, exactly the FE coefficient."},
+        {"text": "False", "correct": false, "feedback": "Not quite. The dummy-variable version recovers the FE coefficient exactly, 0.2103."}
+      ],
+      "explanation": "Section 10: demeaning, FD without an intercept, and dummy-variable FE are three recipes for the same estimate (0.2103)."
+    },
+    {
+      "id": "P13",
+      "type": "single",
+      "concept": "Two-way fixed effects (Section 11)",
+      "stem": "Fixed effects gave 0.2103 and first differences with an intercept gave 0.2113. What does two-way fixed effects, with worker and year effects, report?",
+      "options": [
+        {"text": "0.2103", "correct": false, "feedback": "Not quite. That is one-way FE, which leaves the common wage growth in the error term."},
+        {"text": "0.2113", "correct": true, "feedback": "Correct. With T = 2 the year effect plays exactly the role of the FD intercept."},
+        {"text": "0.2108", "correct": false, "feedback": "Not quite. TWFE does not average the two estimates; it reproduces one of them exactly."},
+        {"text": "0.0727", "correct": false, "feedback": "Not quite. That is the intercept of the FD regression, the common wage growth."}
+      ],
+      "explanation": "Section 11: TWFE equals FD with an intercept exactly (0.2113), because the year effect absorbs the common wage growth."
+    },
+    {
+      "id": "P14",
+      "type": "tf",
+      "concept": "Time-invariant regressors (Sections 5 and 11)",
+      "stem": "Because no worker in the sample changes schooling between 2010 and 2012, fixed effects estimate the schooling coefficient from the 73 workers who switch union status.",
+      "options": [
+        {"text": "True", "correct": false, "feedback": "Not quite. A variable that never changes within a worker is absorbed by the worker fixed effects; switching union status does not help."},
+        {"text": "False", "correct": true, "feedback": "Correct. Schooling has no within variation, so the worker effects absorb it."}
+      ],
+      "explanation": "Sections 5 and 11: schooling is 100 percent between variation, so FE drops it mechanically. This is a structural feature of within methods, not a coding error."
+    },
+    {
+      "id": "P15",
+      "type": "single",
+      "concept": "Random effects (Section 12)",
+      "stem": "What assumption does random effects add to the panel model?",
+      "options": [
+        {"text": "The worker effect is uncorrelated with the regressors.", "correct": true, "feedback": "Correct. Under this assumption RE can use both within and between variation."},
+        {"text": "The worker effect is the same for every worker.", "correct": false, "feedback": "Not quite. RE treats the worker effects as random draws that differ across workers."},
+        {"text": "Union status never changes within a worker.", "correct": false, "feedback": "Not quite. RE uses within variation too; it does not require stayers only."},
+        {"text": "The worker effect is removed before estimation, as in fixed effects.", "correct": false, "feedback": "Not quite. RE keeps the worker effect in the error and only quasi-demeans the data."}
+      ],
+      "explanation": "Section 12: RE treats the worker effect as a random draw uncorrelated with the regressors. It is efficient if this holds and inconsistent if it fails."
+    },
+    {
+      "id": "P16",
+      "type": "multi",
+      "concept": "Consistency and efficiency (Section 12)",
+      "stem": "Which statements about fixed and random effects are correct? (Select all that apply.)",
+      "options": [
+        {"text": "If the worker effects are uncorrelated with union status, random effects are more efficient than fixed effects.", "correct": true, "feedback": "Correct. RE then uses both kinds of variation."},
+        {"text": "Fixed effects are consistent only if the worker effects are uncorrelated with union status.", "correct": false, "feedback": "Not quite. FE is consistent under weaker assumptions; it removes the worker effects whatever their correlation."},
+        {"text": "An inconsistent estimator approaches the true value once the sample has enough workers.", "correct": false, "feedback": "Not quite. An inconsistent estimator stays away from the true value however much data we collect."},
+        {"text": "If the worker effects are correlated with union status, random effects are inconsistent.", "correct": true, "feedback": "Correct. RE then treats a systematic difference as noise."},
+        {"text": "Random effects use only the between variation of the data.", "correct": false, "feedback": "Not quite. RE combines between and within variation by GLS."}
+      ],
+      "explanation": "Section 12: RE is efficient under the no-correlation assumption and inconsistent without it; FE is consistent under weaker assumptions, which makes it the safer default."
+    },
+    {
+      "id": "P17",
+      "type": "single",
+      "concept": "The Hausman test (Section 13)",
+      "stem": "What null hypothesis does the Hausman test examine?",
+      "options": [
+        {"text": "The union premium is zero in both estimators.", "correct": false, "feedback": "Not quite. The test compares two estimators; it does not test the size of the premium."},
+        {"text": "Fixed effects is inconsistent.", "correct": false, "feedback": "Not quite. FE is consistent under both the null and the alternative."},
+        {"text": "Random effects is consistent, so FE and RE should be close.", "correct": true, "feedback": "Correct. A large difference between the two estimates casts doubt on the RE assumption."},
+        {"text": "The errors are heteroskedastic within workers.", "correct": false, "feedback": "Not quite. The textbook test assumes classical errors; it does not test for heteroskedasticity."}
+      ],
+      "explanation": "Section 13: under the null that RE is consistent, FE and RE should agree. A large difference, weighted by the variances, rejects the null."
+    },
+    {
+      "id": "P18",
+      "type": "single",
+      "concept": "Computing the Hausman statistic (Section 13)",
+      "stem": "With one regressor, the Hausman statistic is \\( H = \\hat d^2 / (V_{\\mathrm{FE}} - V_{\\mathrm{RE}}) \\). The FE and RE estimates differ by 0.1011, and their classical standard errors are 0.0509 and 0.0278. What is H?",
+      "options": [
+        {"text": "About 5.6", "correct": true, "feedback": "Correct. 0.1011² / (0.0509² − 0.0278²) = 0.01022 / 0.00182 ≈ 5.6."},
+        {"text": "About 3.0", "correct": false, "feedback": "Not quite. That adds the two variances; the formula subtracts them."},
+        {"text": "About 2.4", "correct": false, "feedback": "Not quite. That divides the difference by the square root of the variance difference; the formula uses squares."},
+        {"text": "About 1.8", "correct": false, "feedback": "Not quite. That uses the robust standard errors (0.0812 and 0.0299), which the test does not allow."}
+      ],
+      "explanation": "Section 13: H = 0.1011² / (0.0509² − 0.0278²) ≈ 5.62 with one degree of freedom (p = 0.018), so the textbook test rejects RE."
+    },
+    {
+      "id": "P19",
+      "type": "tf",
+      "concept": "A robust Hausman test? (Section 18)",
+      "stem": "Plugging robust standard errors into the Hausman formula gives a valid robust Hausman test.",
+      "options": [
+        {"text": "True", "correct": false, "feedback": "Not quite. Revisit what the Hausman formula requires under the null (Section 13). With robust variances, H = 1.79 has no valid chi-square distribution."},
+        {"text": "False", "correct": true, "feedback": "Correct. The plug-in number is not a valid test; the Mundlak test is the robust alternative."}
+      ],
+      "explanation": "Section 18: the plug-in value (H = 1.79, p = 0.180) reverses the verdict, but it is not a valid test. The robust check is the Mundlak test."
+    },
+    {
+      "id": "P20",
+      "type": "single",
+      "concept": "Correlated random effects (Section 14)",
+      "stem": "The random-effects coefficient on union is 0.1092. After adding the worker mean of union status to the random-effects model, what is the coefficient on union?",
+      "options": [
+        {"text": "It stays near 0.1092.", "correct": false, "feedback": "Not quite. The worker mean absorbs the between variation, so the coefficient moves to the within estimate."},
+        {"text": "Somewhere between 0.1092 and 0.2103.", "correct": false, "feedback": "Not quite. The result of Mundlak is exact, not a compromise."},
+        {"text": "The between estimate, 0.0662.", "correct": false, "feedback": "Not quite. The between relationship moves into the coefficient on the worker mean."},
+        {"text": "Exactly the fixed-effects value, 0.2103.", "correct": true, "feedback": "Correct. Once the worker mean is controlled for, only within variation is left in union status."}
+      ],
+      "explanation": "Section 14: in a balanced panel, the CRE coefficient on the time-varying regressor equals the FE coefficient exactly (0.2103)."
+    },
+    {
+      "id": "P21",
+      "type": "single",
+      "concept": "The Mundlak term (Section 14)",
+      "stem": "In a balanced panel, the Mundlak coefficient equals the between estimate minus the within estimate. With a between estimate of 0.0662 and a within estimate of 0.2103, what is it?",
+      "options": [
+        {"text": "+0.1441", "correct": false, "feedback": "Not quite. The order is between minus within, so the sign is negative here."},
+        {"text": "0.2765", "correct": false, "feedback": "Not quite. That adds the two estimates instead of subtracting them."},
+        {"text": "−0.1441", "correct": true, "feedback": "Correct. 0.0662 − 0.2103 = −0.1441."},
+        {"text": "−0.1011", "correct": false, "feedback": "Not quite. That uses the random-effects estimate (0.1092) instead of the between estimate."}
+      ],
+      "explanation": "Section 14: γ = between − within = 0.0662 − 0.2103 = −0.1441, which is what the CRE model reports."
+    },
+    {
+      "id": "P22",
+      "type": "single",
+      "concept": "The Mundlak proof (Section 14)",
+      "stem": "In the proof, why is \\( x_{it} - \\bar x_i \\) orthogonal to the constant and to \\( \\bar x_i \\)?",
+      "options": [
+        {"text": "Because the worker mean is assumed to be uncorrelated with the worker effect, as in random effects.", "correct": false, "feedback": "Not quite. The orthogonality is algebraic; it holds whatever the correlation with the worker effect."},
+        {"text": "Because the random-effects weight \\( \\theta \\) equals 0.6091.", "correct": false, "feedback": "Not quite. The argument works for any \\( \\theta \\)."},
+        {"text": "Because the deviations sum to zero within each worker, and both columns are constant within a worker.", "correct": true, "feedback": "Correct. Deviations from the worker mean sum to zero within each worker, so they are orthogonal to anything constant within a worker."},
+        {"text": "Because union status is a 0/1 indicator.", "correct": false, "feedback": "Not quite. The argument holds for any time-varying regressor."}
+      ],
+      "explanation": "Section 14, proof: in a balanced panel the within deviations sum to zero for each worker, so they are orthogonal to every column that is constant within a worker."
+    },
+    {
+      "id": "P23",
+      "type": "multi",
+      "concept": "The method comparison (Section 15)",
+      "stem": "Which statements describe the two groups of estimators in the method comparison? (Select all that apply.)",
+      "options": [
+        {"text": "Pooled OLS, between, and random effects report about 7 to 11 log points.", "correct": true, "feedback": "Correct. They are 0.075, 0.066, and 0.109."},
+        {"text": "The within methods have smaller standard errors than the cross-sectional methods.", "correct": false, "feedback": "Not quite. The cross-sectional standard errors (0.0231 to 0.0311) are much smaller than the within ones (0.0703 to 0.0812)."},
+        {"text": "First differences, fixed effects, two-way fixed effects, and CRE report about 21 log points.", "correct": true, "feedback": "Correct. They range from 0.2103 to 0.2113."},
+        {"text": "The cross-sectional methods ask how union and non-union workers compare.", "correct": true, "feedback": "Correct. They rest on comparisons across workers."},
+        {"text": "The within methods remove every source of confounding.", "correct": false, "feedback": "Not quite. They remove only confounders that are constant within a worker."}
+      ],
+      "explanation": "Section 15: the cross-sectional group reports 7 to 11 log points with small standard errors; the within group reports about 21 log points with larger ones."
+    },
+    {
+      "id": "P24",
+      "type": "single",
+      "concept": "Selection on unobservables (Sections 15 and 19)",
+      "stem": "The within estimates (about 0.21) are almost three times the cross-sectional ones (about 0.07). Which selection story fits this pattern?",
+      "options": [
+        {"text": "Workers with higher unobserved earning ability are less likely to be union members.", "correct": true, "feedback": "Correct. Negative selection makes union members look worse in cross-section, which pulls the cross-sectional estimate down."},
+        {"text": "Workers with higher unobserved earning ability are more likely to be union members.", "correct": false, "feedback": "Not quite. Here the cross-sectional estimates are below the within ones; ask which kind of selection makes union members look worse in a comparison across workers."},
+        {"text": "Union status is assigned at random across workers.", "correct": false, "feedback": "Not quite. With random assignment, the two groups of estimates would roughly agree."},
+        {"text": "Union members change jobs more often than other workers.", "correct": false, "feedback": "Not quite. The pattern concerns fixed traits that differ between members and non-members."}
+      ],
+      "explanation": "Sections 15 and 19: cross-sectional estimates below within ones are consistent with negative selection: workers with lower earning potential are more likely to hold union jobs."
+    },
+    {
+      "id": "P25",
+      "type": "single",
+      "concept": "Controls in the extended models (Section 16)",
+      "stem": "In pooled OLS with controls, each additional year of age raises log wages by about 0.02. What happens to the age coefficient under two-way fixed effects?",
+      "options": [
+        {"text": "It stays near +0.02.", "correct": false, "feedback": "Not quite. Within a worker, almost all aging is absorbed by the year effect."},
+        {"text": "It shrinks to about zero but keeps its sign.", "correct": false, "feedback": "Not quite. It turns negative, −0.0576."},
+        {"text": "It is absorbed, like schooling.", "correct": false, "feedback": "Not quite. Age still changes within some workers, so a coefficient can be estimated."},
+        {"text": "It changes sign, to −0.0576.", "correct": true, "feedback": "Correct. Once the year effect is in, the coefficient rests on a few workers with irregular interview timing."}
+      ],
+      "explanation": "Section 16: under TWFE the age coefficient is −0.0576. It is identified only by the 314 workers who aged by one or three years, so it is not an age profile of wages."
+    },
+    {
+      "id": "P26",
+      "type": "multi",
+      "concept": "The extended models (Section 16)",
+      "stem": "The tutorial adds age, schooling, female, and year effects to the models. Which statements about the results are correct? (Select all that apply.)",
+      "options": [
+        {"text": "The union premium of two-way fixed effects falls below 0.10 once controls are added.", "correct": false, "feedback": "Not quite. It is 0.2129, slightly above the 0.2113 of the basic model."},
+        {"text": "Adding controls lowers the pooled OLS union coefficient to 0.0571.", "correct": true, "feedback": "Correct. The controls absorb part of the cross-sectional confounding."},
+        {"text": "The schooling coefficient changes sign between pooled OLS and CRE.", "correct": false, "feedback": "Not quite. It is 0.1108 in both."},
+        {"text": "Schooling and female are absorbed by the worker fixed effects in two-way fixed effects.", "correct": true, "feedback": "Correct. Neither changes within a worker."},
+        {"text": "The random-effects union premium is close to the two-way fixed-effects one.", "correct": false, "feedback": "Not quite. RE reports 0.0875 against 0.2129."}
+      ],
+      "explanation": "Section 16: controls lower the pooled OLS union coefficient to 0.0571, but the within premium stays at 0.2129, and the time-invariant controls are absorbed in TWFE."
+    },
+    {
+      "id": "P27",
+      "type": "tf",
+      "concept": "Limits of fixed effects (Section 18)",
+      "stem": "Fixed effects remove all confounding from the union premium.",
+      "options": [
+        {"text": "True", "correct": false, "feedback": "Not quite. They remove only confounders that are constant within a worker; a shock that changes both union status and wages stays in the error term."},
+        {"text": "False", "correct": true, "feedback": "Correct. Time-varying confounders survive the within transformation."}
+      ],
+      "explanation": "Section 18: fixed effects remove only time-invariant confounders. The estimate also depends on the window: with all five waves, two-way FE falls to 0.040."
+    },
+    {
+      "id": "P28",
+      "type": "tf",
+      "concept": "Precision and credibility (Section 18)",
+      "stem": "Random effects has a much smaller standard error than fixed effects in this tutorial (0.0299 against 0.0812), yet it may still be the less credible estimate.",
+      "options": [
+        {"text": "True", "correct": true, "feedback": "Correct. Precision and credibility differ: RE is consistent only if the worker effects are uncorrelated with union status."},
+        {"text": "False", "correct": false, "feedback": "Not quite. A precise estimate of the wrong quantity is not an improvement (Section 18)."}
+      ],
+      "explanation": "Section 18: RE is far more precise than FE, but the gap between RE (0.109) and FE (0.210) suggests that its assumption is doubtful."
+    },
+    {
+      "id": "P29",
+      "type": "multi",
+      "concept": "Recommendations of the Discussion (Section 19)",
+      "stem": "Why does the tutorial recommend leading with the CRE (Mundlak) model? (Select all that apply.)",
+      "options": [
+        {"text": "It reproduces the fixed-effects coefficient on union.", "correct": true, "feedback": "Correct. In a balanced panel the CRE coefficient equals the FE one."},
+        {"text": "It keeps time-invariant variables such as schooling and gender in the regression.", "correct": true, "feedback": "Correct. Unlike FE, the RE framework does not absorb them."},
+        {"text": "It is always more precise than pooled OLS, because it uses more regressors.", "correct": false, "feedback": "Not quite. CRE has a standard error of 0.0703 against 0.0231 for pooled OLS."},
+        {"text": "It provides a specification test that can be made robust to heteroskedasticity and clustering.", "correct": true, "feedback": "Correct. The t-statistic on the Mundlak term serves as that test."}
+      ],
+      "explanation": "Section 19: CRE delivers the FE coefficient, keeps time-invariant covariates, and provides a robust specification test, at the cost of one extra regressor per time-varying covariate."
+    },
+    {
+      "id": "P30",
+      "type": "single",
+      "concept": "Joiners and leavers (Exercise 5)",
+      "stem": "Re-estimating two-way fixed effects on stayers plus joiners gives 0.3447, and on stayers plus leavers gives 0.0814. What does this suggest?",
+      "options": [
+        {"text": "Joining a union lowers wages, while leaving one raises them.", "correct": false, "feedback": "Not quite. The joiner estimate is positive and large, 0.3447."},
+        {"text": "The pooled estimate of about 0.21 averages two very different responses.", "correct": true, "feedback": "Correct. Joining is associated with a gain of 34 log points and leaving with a loss of only 8."},
+        {"text": "The within estimate is biased, because the stayers are included in both regressions.", "correct": false, "feedback": "Not quite. Stayers carry no within variation, so they do not drive the slope."},
+        {"text": "Leavers earn more than joiners in both years.", "correct": false, "feedback": "Not quite. The estimates compare changes, not wage levels."}
+      ],
+      "explanation": "Exercise 5: the 0.21 premium averages 0.345 for joiners and 0.081 for leavers, each based on fewer than 40 workers, so the symmetry built into the within model deserves scrutiny."
+    }
+  ],
+  "exam": [
+    {
+      "id": "E01",
+      "type": "single",
+      "concept": "Why panel data (Section 1.1)",
+      "stem": "Suppose a study compares the wages of union and non-union nurses in a single year. Which problem can a two-year panel of the same nurses address that this comparison cannot?",
+      "options": [
+        {"text": "Union members may differ from non-members in fixed traits, such as motivation, that also affect wages.", "correct": true, "feedback": "Correct. Comparing each nurse with herself or himself removes every trait that is constant over time."},
+        {"text": "Union status may change because of a wage shock that hits the same nurse in the same year.", "correct": false, "feedback": "Revisit which kinds of confounders a within comparison removes (Section 1.1)."},
+        {"text": "Wages may be measured with error in both years.", "correct": false, "feedback": "Revisit which kinds of confounders a within comparison removes (Section 1.1)."},
+        {"text": "The union premium may differ between nurses and other workers.", "correct": false, "feedback": "Revisit which kinds of confounders a within comparison removes (Section 1.1)."}
+      ],
+      "explanation": "Section 1.1: panel data remove time-invariant confounders by comparing the same person over time. Shocks that change over time and measurement error are not removed."
+    },
+    {
+      "id": "E02",
+      "type": "single",
+      "concept": "Between and within variance (Section 5)",
+      "stem": "Suppose a panel variable has a between standard deviation of 0.40 and a within standard deviation of 0.30. What share of its variance is within units?",
+      "options": [
+        {"text": "30 percent", "correct": false, "feedback": "Revisit how the between and within parts are combined into a share (Section 5)."},
+        {"text": "56 percent", "correct": false, "feedback": "Revisit how the between and within parts are combined into a share (Section 5)."},
+        {"text": "36 percent", "correct": true, "feedback": "Correct. 0.30² / (0.40² + 0.30²) = 0.09 / 0.25 = 0.36."},
+        {"text": "43 percent", "correct": false, "feedback": "Revisit how the between and within parts are combined into a share (Section 5)."}
+      ],
+      "explanation": "Section 5: shares are computed from variances: 0.09 / (0.16 + 0.09) = 36 percent."
+    },
+    {
+      "id": "E03",
+      "type": "tf",
+      "concept": "Fixed-effects standard errors (Sections 5 and 9)",
+      "stem": "Suppose two panels have the same number of workers, but in the second panel three times as many workers change union status. Other things equal, the fixed-effects standard error is smaller in the second panel.",
+      "options": [
+        {"text": "True", "correct": true, "feedback": "Correct. More switchers mean more within variation, which is what fixed effects use."},
+        {"text": "False", "correct": false, "feedback": "Revisit which workers carry the information that fixed effects use (Sections 5 and 9)."}
+      ],
+      "explanation": "Sections 5 and 9: fixed effects use only within variation, so the number of workers who change status, not the total sample size, drives their precision."
+    },
+    {
+      "id": "E04",
+      "type": "single",
+      "concept": "Who identifies the within estimators (Section 6)",
+      "stem": "Suppose a two-period panel of 500 firms has 409 firms that never export, 60 that always export, 19 that start exporting, and 12 that stop. How many firms identify the fixed-effects coefficient on exporting?",
+      "options": [
+        {"text": "91 firms", "correct": false, "feedback": "Revisit which units have within variation in the regressor (Section 6)."},
+        {"text": "31 firms", "correct": true, "feedback": "Correct. Only the 19 starters and 12 stoppers change export status."},
+        {"text": "500 firms", "correct": false, "feedback": "Revisit which units have within variation in the regressor (Section 6)."},
+        {"text": "469 firms", "correct": false, "feedback": "Revisit which units have within variation in the regressor (Section 6)."}
+      ],
+      "explanation": "Section 6: only units whose regressor changes over time contribute to the within slope: 19 + 12 = 31 firms."
+    },
+    {
+      "id": "E05",
+      "type": "multi",
+      "concept": "Pooled OLS (Section 7)",
+      "stem": "Suppose pooled OLS of log wages on a training indicator gives 0.12 (SE 0.02) in a two-year panel of workers. Which statements are correct? (Select all that apply.)",
+      "options": [
+        {"text": "With a t-statistic of 6, the estimate can be read as the causal effect of training.", "correct": false, "feedback": "Revisit what pooled OLS does and does not remove (Section 7)."},
+        {"text": "If unobserved ability affects both wages and the chance of taking training, the 0.12 mixes the training effect with the ability effect.", "correct": true, "feedback": "Correct. Pooled OLS cannot separate training from a trait that drives both."},
+        {"text": "Pooled OLS removes the worker traits that are constant over time.", "correct": false, "feedback": "Revisit what pooled OLS does and does not remove (Section 7)."},
+        {"text": "The estimate equals the between estimate, because both are cross-sectional.", "correct": false, "feedback": "Revisit how pooled OLS relates to the between estimator (Section 8)."},
+        {"text": "The estimate uses both differences between workers and changes within workers.", "correct": true, "feedback": "Correct. Pooled OLS uses all the variation and ignores the panel structure."}
+      ],
+      "explanation": "Section 7: pooled OLS uses all the variation and treats rows as independent. A significant coefficient can still be biased by selection on unobserved traits."
+    },
+    {
+      "id": "E06",
+      "type": "single",
+      "concept": "The between estimator (Section 8)",
+      "stem": "The between estimate of the union premium is 0.0662 and the pooled OLS estimate is 0.0750. Why are the two so close?",
+      "options": [
+        {"text": "Both remove the worker effects before they estimate the union premium from the data.", "correct": false, "feedback": "Revisit which variation each estimator uses (Sections 5 and 8)."},
+        {"text": "Both are identified by the workers who change union status.", "correct": false, "feedback": "Revisit which variation each estimator uses (Sections 5 and 8)."},
+        {"text": "Both report heteroskedasticity-robust standard errors.", "correct": false, "feedback": "Revisit which variation each estimator uses (Sections 5 and 8)."},
+        {"text": "Almost all union variance is between workers, so both rest mainly on comparisons across workers.", "correct": true, "feedback": "Correct. With 93.9 percent of the union variance between workers, the two view almost the same comparison."}
+      ],
+      "explanation": "Section 8: the between estimator uses only cross-sectional variation. Because 93.9 percent of the union variance is between workers, pooled OLS is close to it."
+    },
+    {
+      "id": "E07",
+      "type": "single",
+      "concept": "First differences (Section 9)",
+      "stem": "Which of these would first differences remove from the wage equation?",
+      "options": [
+        {"text": "A wage shock in 2012 that also led the worker to join a union.", "correct": false, "feedback": "Revisit which terms cancel when the two years are subtracted (Section 9)."},
+        {"text": "A rise in ability between 2010 and 2012 among the workers who joined a union.", "correct": false, "feedback": "Revisit which terms cancel when the two years are subtracted (Section 9)."},
+        {"text": "Measurement error that differs between the two survey years.", "correct": false, "feedback": "Revisit which terms cancel when the two years are subtracted (Section 9)."},
+        {"text": "A fixed ability that raises wages equally in both years.", "correct": true, "feedback": "Correct. A time-invariant effect cancels in the difference."}
+      ],
+      "explanation": "Section 9: differencing removes only what is constant over time. Changes in ability, wage shocks, and measurement error remain in the differenced error."
+    },
+    {
+      "id": "E08",
+      "type": "single",
+      "concept": "Reading the first-difference estimate (Section 9)",
+      "stem": "The first-difference estimate is 0.2113, with a 95 percent confidence interval of roughly [0.06, 0.37]. Which conclusion does this interval support?",
+      "options": [
+        {"text": "It is significantly larger than the pooled OLS estimate of 0.075 at the 5 percent level.", "correct": false, "feedback": "Revisit what the interval includes and excludes (Section 9)."},
+        {"text": "It differs from zero, but the interval does not rule out the pooled OLS value of 0.075.", "correct": true, "feedback": "Correct. The interval excludes zero but contains 0.075, so the upward revision is not statistically decisive on its own."},
+        {"text": "It is not significantly different from zero.", "correct": false, "feedback": "Revisit what the interval includes and excludes (Section 9)."},
+        {"text": "Each worker has a union premium somewhere between 0.06 and 0.37, the bounds of the interval.", "correct": false, "feedback": "Revisit what a confidence interval describes (Section 9)."}
+      ],
+      "explanation": "Section 9: the interval [0.06, 0.37] excludes zero but contains the pooled OLS estimate, so the size of the revision is large but not, on its own, statistically decisive."
+    },
+    {
+      "id": "E09",
+      "type": "single",
+      "concept": "The within transformation (Section 10)",
+      "stem": "Suppose a worker joins a union in the second of two periods, and her log wage rises from 3.0 to 3.4. After demeaning, what are her values of union status and log wage in the second period?",
+      "options": [
+        {"text": "Union 0.5 and log wage 0.2", "correct": true, "feedback": "Correct. The worker means are 0.5 and 3.2, so the second-period deviations are 0.5 and 0.2."},
+        {"text": "Union 1 and log wage 3.4", "correct": false, "feedback": "Revisit what demeaning subtracts from each observation (Section 10)."},
+        {"text": "Union 0.5 and log wage 3.2", "correct": false, "feedback": "Revisit what demeaning subtracts from each observation (Section 10)."},
+        {"text": "Union 1 and log wage 0.4", "correct": false, "feedback": "Revisit what demeaning subtracts from each observation (Section 10)."}
+      ],
+      "explanation": "Section 10: demeaning subtracts the worker mean: union 1 − 0.5 = 0.5 and log wage 3.4 − 3.2 = 0.2."
+    },
+    {
+      "id": "E10",
+      "type": "single",
+      "concept": "First differences and fixed effects when T = 2 (Sections 10 and 11)",
+      "stem": "Suppose a two-period panel gives a first-difference slope of 0.150 with an intercept and 0.142 without one. What will one-way fixed effects and two-way fixed effects report?",
+      "options": [
+        {"text": "One-way FE 0.142 and two-way FE 0.150", "correct": true, "feedback": "Correct. One-way FE equals FD without an intercept, and TWFE equals FD with one."},
+        {"text": "One-way FE 0.150 and two-way FE 0.142", "correct": false, "feedback": "Revisit the two identities that hold when T = 2 (Sections 10 and 11)."},
+        {"text": "Both report 0.150", "correct": false, "feedback": "Revisit the two identities that hold when T = 2 (Sections 10 and 11)."},
+        {"text": "Both report 0.142", "correct": false, "feedback": "Revisit the two identities that hold when T = 2 (Sections 10 and 11)."}
+      ],
+      "explanation": "Sections 10 and 11: with T = 2, one-way FE equals FD without an intercept, and TWFE equals FD with an intercept, because the year effect does the work of the intercept."
+    },
+    {
+      "id": "E11",
+      "type": "single",
+      "concept": "The T = 2 proof (Section 10)",
+      "stem": "With T = 2, the worker mean is \\( \\bar x_i = (x_{i1} + x_{i2})/2 \\), and \\( \\Delta x_i = x_{i2} - x_{i1} \\). In terms of \\( \\Delta x_i \\), what is \\( \\tilde x_{i1}^2 + \\tilde x_{i2}^2 \\), where \\( \\tilde x_{it} = x_{it} - \\bar x_i \\)?",
+      "options": [
+        {"text": "\\( \\Delta x_i^2 / 4 \\)", "correct": false, "feedback": "Revisit how the two periods enter the sum in the proof (Section 10)."},
+        {"text": "\\( \\Delta x_i^2 \\)", "correct": false, "feedback": "Revisit how the two periods enter the sum in the proof (Section 10)."},
+        {"text": "\\( \\Delta x_i^2 / 2 \\)", "correct": true, "feedback": "Correct. \\( 2 \\cdot (\\Delta x_i / 2)^2 = \\Delta x_i^2 / 2 \\)."},
+        {"text": "0", "correct": false, "feedback": "Revisit how the two periods enter the sum in the proof (Section 10)."}
+      ],
+      "explanation": "Section 10, proof: each period contributes \\( (\\Delta x_i/2)^2 \\), so the sum over the two periods is \\( \\Delta x_i^2 / 2 \\); the factor of 2 later cancels between numerator and denominator."
+    },
+    {
+      "id": "E12",
+      "type": "tf",
+      "concept": "Dummy-variable fixed effects (Section 10)",
+      "stem": "Suppose a panel has 100,000 workers. Dummy-variable fixed effects and absorbed fixed effects would then give different union coefficients.",
+      "options": [
+        {"text": "True", "correct": false, "feedback": "Revisit why software prefers absorbed fixed effects over explicit dummies (Section 10)."},
+        {"text": "False", "correct": true, "feedback": "Correct. The two give the same coefficient; absorption is preferred only because it is much cheaper to compute."}
+      ],
+      "explanation": "Section 10: explicit dummies and absorption are recipes for the same estimate. With 100,000 workers, dummies become computationally prohibitive, but the coefficient does not change."
+    },
+    {
+      "id": "E13",
+      "type": "single",
+      "concept": "Which shocks each estimator removes (Sections 9 to 11)",
+      "stem": "Suppose a recession lowers the wages of every worker in 2012. Which estimator removes this common shock from the union coefficient?",
+      "options": [
+        {"text": "One-way fixed effects, through its worker effects.", "correct": false, "feedback": "Revisit which terms each estimator removes from the wage equation (Sections 9 to 11)."},
+        {"text": "First differences without an intercept, through the subtraction of the two years.", "correct": false, "feedback": "Revisit which terms each estimator removes from the wage equation (Sections 9 to 11)."},
+        {"text": "Two-way fixed effects, through its year effects.", "correct": true, "feedback": "Correct. Year effects absorb shocks that hit every worker in the same period."},
+        {"text": "Random effects, through its GLS weights.", "correct": false, "feedback": "Revisit which terms each estimator removes from the wage equation (Sections 9 to 11)."}
+      ],
+      "explanation": "Sections 9 to 11: a shock that hits every worker in 2012 is absorbed by year effects (or by the intercept of the differenced regression). One-way FE and FD without an intercept leave it in the estimate, and random effects has no term for it."
+    },
+    {
+      "id": "E14",
+      "type": "tf",
+      "concept": "Log points and percent (Key concepts, concept 5)",
+      "stem": "A union coefficient of 0.21 in a log-wage regression corresponds to a wage difference of about 23 percent in levels.",
+      "options": [
+        {"text": "True", "correct": true, "feedback": "Correct. exp(0.21) − 1 ≈ 0.23."},
+        {"text": "False", "correct": false, "feedback": "Revisit how a difference in log wages translates into a percent difference in levels (Key concepts, concept 5)."}
+      ],
+      "explanation": "Key concepts, concept 5: 21 log points are about 23 percent in levels, because exp(0.21) − 1 ≈ 0.234. For small values a log point is roughly one percent."
+    },
+    {
+      "id": "E15",
+      "type": "single",
+      "concept": "Random effects (Section 12)",
+      "stem": "Random effects gives 0.1092, pooled OLS 0.0750, and fixed effects 0.2103. Why does random effects land much closer to pooled OLS than to fixed effects?",
+      "options": [
+        {"text": "It uses only the workers who change union status, like the within estimators.", "correct": false, "feedback": "Revisit how random effects combines the two kinds of variation (Section 12)."},
+        {"text": "It ignores the panel structure and treats every worker-year as independent, as pooled OLS does.", "correct": false, "feedback": "Revisit how random effects combines the two kinds of variation (Section 12)."},
+        {"text": "Its standard error is the smallest of the three.", "correct": false, "feedback": "Revisit how random effects combines the two kinds of variation (Section 12)."},
+        {"text": "It leans on the between comparison, because the within slice is thin.", "correct": true, "feedback": "Correct. RE weights between and within variation by their precision, and the within slice is thin."}
+      ],
+      "explanation": "Section 12: RE is a precision-weighted average of the between and within estimators. With only 6.1 percent of the union variance within workers, it leans toward the between comparison."
+    },
+    {
+      "id": "E16",
+      "type": "multi",
+      "concept": "Consistency and efficiency (Section 12)",
+      "stem": "Suppose unobserved ability raises wages and makes union membership less likely. Which statements are correct? (Select all that apply.)",
+      "options": [
+        {"text": "Random effects is inconsistent for the union premium.", "correct": true, "feedback": "Correct. The worker effect is then correlated with union status."},
+        {"text": "Fixed effects is biased because it ignores the between variation.", "correct": false, "feedback": "Revisit when each estimator is consistent (Section 12)."},
+        {"text": "Fixed effects and random effects would still differ in a very large sample.", "correct": true, "feedback": "Correct. RE converges to a biased value, so the gap does not vanish."},
+        {"text": "Pooled OLS is consistent, because it uses both between and within variation.", "correct": false, "feedback": "Revisit which estimators the correlation between ability and union status affects (Sections 7 and 12)."}
+      ],
+      "explanation": "Section 12: when the worker effect is correlated with the regressor, RE is inconsistent and more data does not close its gap with FE, which removes a time-invariant confounder."
+    },
+    {
+      "id": "E17",
+      "type": "single",
+      "concept": "The Hausman test (Section 13)",
+      "stem": "Suppose that, in a new panel, the robust standard error of the fixed-effects estimate is twice its classical one, while the robust and classical standard errors of random effects are almost equal. What does this suggest about a textbook Hausman test that rejects random effects?",
+      "options": [
+        {"text": "Its rejection is stronger than usual, because robust standard errors are larger.", "correct": false, "feedback": "Revisit the conditions under which the textbook Hausman test is valid (Section 13)."},
+        {"text": "Its assumption of classical errors is doubtful, so the rejection should be read with caution.", "correct": true, "feedback": "Correct. A large gap between robust and classical standard errors signals that the errors are not classical."},
+        {"text": "The two point estimates are unreliable, because their standard errors differ.", "correct": false, "feedback": "Revisit the conditions under which the textbook Hausman test is valid (Section 13)."},
+        {"text": "It is valid, because the Hausman test compares point estimates, not standard errors.", "correct": false, "feedback": "Revisit the conditions under which the textbook Hausman test is valid (Section 13)."}
+      ],
+      "explanation": "Section 13: the textbook test assumes classical errors. When robust and classical standard errors differ a lot, that assumption is doubtful, so a rejection should be read with caution and the Mundlak test preferred."
+    },
+    {
+      "id": "E18",
+      "type": "single",
+      "concept": "Computing the Hausman statistic (Section 13)",
+      "stem": "Suppose \\( \\hat\\beta_{\\mathrm{FE}} = 0.30 \\) and \\( \\hat\\beta_{\\mathrm{RE}} = 0.20 \\), with classical standard errors of 0.05 and 0.03, in a model with one regressor. What is the Hausman statistic \\( H = \\hat d^2 / (V_{\\mathrm{FE}} - V_{\\mathrm{RE}}) \\)?",
+      "options": [
+        {"text": "2.50", "correct": false, "feedback": "Revisit how the variances enter the Hausman statistic (Section 13)."},
+        {"text": "62.50", "correct": false, "feedback": "Revisit how the variances enter the Hausman statistic (Section 13)."},
+        {"text": "25.00", "correct": false, "feedback": "Revisit how the variances enter the Hausman statistic (Section 13)."},
+        {"text": "6.25", "correct": true, "feedback": "Correct. \\( 0.10^2 / (0.05^2 - 0.03^2) = 0.01 / 0.0016 = 6.25 \\)."}
+      ],
+      "explanation": "Section 13: with one regressor, H = 0.10² / (0.0025 − 0.0009) = 6.25, compared with a chi-square distribution with one degree of freedom."
+    },
+    {
+      "id": "E19",
+      "type": "tf",
+      "concept": "Reading a specification test (Sections 13 and 18)",
+      "stem": "Suppose a Hausman test gives p = 0.40. This result shows that the worker effects are uncorrelated with the regressors.",
+      "options": [
+        {"text": "True", "correct": false, "feedback": "Revisit what failing to reject a null hypothesis does and does not show (Sections 13 and 18)."},
+        {"text": "False", "correct": true, "feedback": "Correct. Failing to reject is not proof, especially when the test has little power."}
+      ],
+      "explanation": "Sections 13 and 18: a large p-value means the data do not reject RE, not that its assumption holds; with thin within variation the test has little power."
+    },
+    {
+      "id": "E20",
+      "type": "single",
+      "concept": "Correlated random effects (Section 14)",
+      "stem": "Suppose a CRE model on a balanced panel gives a coefficient of 0.35 on the time-varying regressor. What will one-way fixed effects report for the same regressor?",
+      "options": [
+        {"text": "0.35, the same coefficient", "correct": true, "feedback": "Correct. In a balanced panel the CRE coefficient equals the FE coefficient exactly."},
+        {"text": "Less than 0.35, because fixed effects discard the between variation", "correct": false, "feedback": "Revisit what the Mundlak term does to the coefficient on the regressor (Section 14)."},
+        {"text": "More than 0.35, because fixed effects remove the random effect", "correct": false, "feedback": "Revisit what the Mundlak term does to the coefficient on the regressor (Section 14)."},
+        {"text": "It cannot be known without the Mundlak coefficient", "correct": false, "feedback": "Revisit what the Mundlak term does to the coefficient on the regressor (Section 14)."}
+      ],
+      "explanation": "Section 14: once the worker mean is controlled for, only within variation is left in the regressor, so CRE and FE give the same coefficient in a balanced panel."
+    },
+    {
+      "id": "E21",
+      "type": "single",
+      "concept": "The Mundlak term (Section 14)",
+      "stem": "Suppose a balanced panel gives a between estimate of 0.32 and a within estimate of 0.10. What does the Mundlak term report?",
+      "options": [
+        {"text": "−0.22", "correct": false, "feedback": "Revisit how the Mundlak coefficient relates to the between and within estimates (Section 14)."},
+        {"text": "+0.22", "correct": true, "feedback": "Correct. Between minus within: 0.32 − 0.10 = 0.22."},
+        {"text": "0.42", "correct": false, "feedback": "Revisit how the Mundlak coefficient relates to the between and within estimates (Section 14)."},
+        {"text": "0.10", "correct": false, "feedback": "Revisit how the Mundlak coefficient relates to the between and within estimates (Section 14)."}
+      ],
+      "explanation": "Section 14: in a balanced panel, the Mundlak coefficient equals the between estimate minus the within estimate, here +0.22."
+    },
+    {
+      "id": "E22",
+      "type": "single",
+      "concept": "The Mundlak proof (Section 14)",
+      "stem": "Line 2 of the proof writes \\( x_{it} = 0 + 1 \\cdot \\bar x_i + (x_{it} - \\bar x_i) \\). In the OLS regression of \\( x_{it} \\) on a constant and \\( \\bar x_i \\), what is the residual?",
+      "options": [
+        {"text": "\\( \\bar x_i \\)", "correct": false, "feedback": "Revisit which part of the decomposition is the fitted value (Section 14, proof)."},
+        {"text": "\\( x_{it} - \\bar x_i \\)", "correct": true, "feedback": "Correct. The fitted value is the worker mean, and the residual is the within deviation."},
+        {"text": "\\( x_{it} \\)", "correct": false, "feedback": "Revisit which part of the decomposition is the fitted value (Section 14, proof)."},
+        {"text": "\\( \\bar x_i - x_{it} \\)", "correct": false, "feedback": "Revisit which part of the decomposition is the fitted value (Section 14, proof)."}
+      ],
+      "explanation": "Section 14, proof: the decomposition is exactly the OLS fit, with fitted value \\( \\bar x_i \\) and residual \\( x_{it} - \\bar x_i \\), which is why FWL then yields the within estimator."
+    },
+    {
+      "id": "E23",
+      "type": "multi",
+      "concept": "The method comparison (Section 15)",
+      "stem": "Suppose another two-period study of a job-training program reports: pooled OLS 0.05 (SE 0.01), random effects 0.06 (SE 0.012), and fixed effects 0.24 (SE 0.06). Which statements are correct? (Select all that apply.)",
+      "options": [
+        {"text": "The gap between the cross-sectional and the within estimates is consistent with selection on unobservables.", "correct": true, "feedback": "Correct. The two groups answer different questions, and their gap is the signature of selection."},
+        {"text": "The fixed-effects estimate is less precise than the random-effects estimate.", "correct": true, "feedback": "Correct. 0.06 is larger than 0.012."},
+        {"text": "The fixed-effects estimate is not significantly different from zero at the 5 percent level.", "correct": false, "feedback": "Revisit how a coefficient is read against its standard error (Sections 9 and 15)."},
+        {"text": "Random effects lies between pooled OLS and fixed effects, so it is the right compromise.", "correct": false, "feedback": "Revisit what the gap between the two groups implies for the random-effects assumption (Sections 12 and 15)."}
+      ],
+      "explanation": "Section 15: cross-sectional and within estimates fall into two groups; the within ones are noisier, and a large gap between them casts doubt on the random-effects assumption."
+    },
+    {
+      "id": "E24",
+      "type": "single",
+      "concept": "Selection on unobservables (Sections 15 and 19)",
+      "stem": "Suppose the cross-sectional estimates of a training effect are about 0.15, and the within estimates are about 0.05. Which selection story fits this pattern?",
+      "options": [
+        {"text": "Workers with higher unobserved ability are less likely to take training.", "correct": false, "feedback": "Revisit how the direction of selection shows up in the gap (Sections 15 and 19)."},
+        {"text": "Training is assigned at random across workers.", "correct": false, "feedback": "Revisit how the direction of selection shows up in the gap (Sections 15 and 19)."},
+        {"text": "Workers with higher unobserved ability are more likely to take training.", "correct": true, "feedback": "Correct. Positive selection inflates the cross-sectional comparison."},
+        {"text": "The within estimates are biased upward by the year effects.", "correct": false, "feedback": "Revisit how the direction of selection shows up in the gap (Sections 15 and 19)."}
+      ],
+      "explanation": "Sections 15 and 19: when cross-sectional estimates exceed within ones, the unobserved traits that raise the outcome also raise the chance of treatment: positive selection."
+    },
+    {
+      "id": "E25",
+      "type": "single",
+      "concept": "Controls in the extended models (Section 16)",
+      "stem": "Suppose that in a two-year panel every worker ages by exactly two years. What happens to the age coefficient under two-way fixed effects?",
+      "options": [
+        {"text": "It cannot be estimated, because the year effect absorbs the change in age completely.", "correct": true, "feedback": "Correct. With identical aging, age has no within variation left after the year effect."},
+        {"text": "It equals the pooled OLS coefficient, because the year effect removes nothing from the age variable.", "correct": false, "feedback": "Revisit what the year effect absorbs (Section 16)."},
+        {"text": "It equals twice the pooled OLS coefficient.", "correct": false, "feedback": "Revisit what the year effect absorbs (Section 16)."},
+        {"text": "It is estimated only from the few workers who change union status between the two years.", "correct": false, "feedback": "Revisit what the year effect absorbs (Section 16)."}
+      ],
+      "explanation": "Section 16: a change that is identical for every worker is collinear with the year effect. In the tutorial, only workers with irregular interview spacing leave any variation in age."
+    },
+    {
+      "id": "E26",
+      "type": "multi",
+      "concept": "The extended models (Section 16)",
+      "stem": "In the extended models with age, schooling, female, and year effects, the union coefficients are 0.0571 (pooled OLS), 0.2129 (TWFE), and 0.0875 (RE). Which statements are correct? (Select all that apply.)",
+      "options": [
+        {"text": "Two-way fixed effects report no schooling coefficient, which shows that schooling does not affect wages.", "correct": false, "feedback": "Revisit what the worker fixed effects do to a regressor that never changes within a worker (Section 16)."},
+        {"text": "Without the 2012 year effect, the CRE age coefficient would equal the TWFE one.", "correct": false, "feedback": "Revisit what the year effect does for the age coefficient in CRE (Section 16)."},
+        {"text": "The gap between the pooled OLS and the within union estimates survives the controls.", "correct": true, "feedback": "Correct. 0.2129 stays far above 0.0571."},
+        {"text": "The female coefficient of about −0.27 is stable across pooled OLS, RE, and CRE.", "correct": true, "feedback": "Correct. It is −0.2731 in all three."}
+      ],
+      "explanation": "Section 16: the within premium (0.2129) stays far above pooled OLS (0.0571) after the controls; schooling and female are absorbed in TWFE, and the time-invariant coefficients are stable in the models that keep them."
+    },
+    {
+      "id": "E27",
+      "type": "tf",
+      "concept": "What fixed effects remove (Sections 18 and 19)",
+      "stem": "Suppose a firm reorganization in 2012 both unionizes its workers and raises their wages. Fixed effects can remove the bias that this reorganization creates.",
+      "options": [
+        {"text": "True", "correct": false, "feedback": "Revisit which confounders the within transformation removes (Sections 18 and 19)."},
+        {"text": "False", "correct": true, "feedback": "Correct. The reorganization changes over time, so it survives the within transformation."}
+      ],
+      "explanation": "Sections 18 and 19: fixed effects remove only time-invariant confounders; the within estimate requires that nothing else affecting wages changes systematically for switchers."
+    },
+    {
+      "id": "E28",
+      "type": "tf",
+      "concept": "Properties of estimators (Sections 12 and 18)",
+      "stem": "Suppose estimator A has a standard error of 0.01 and estimator B one of 0.05 for the same coefficient. Estimator A can still be the one that converges to the wrong value as the number of workers grows.",
+      "options": [
+        {"text": "True", "correct": true, "feedback": "Correct. Precision and consistency are different properties; random effects against fixed effects is the example of the tutorial."},
+        {"text": "False", "correct": false, "feedback": "Revisit the difference between precision and consistency (Sections 12 and 18)."}
+      ],
+      "explanation": "Sections 12 and 18: RE is much more precise than FE here (0.0299 against 0.0812), yet it is inconsistent if the worker effects are correlated with union status."
+    },
+    {
+      "id": "E29",
+      "type": "multi",
+      "concept": "The two specification tests (Sections 13, 14, and 19)",
+      "stem": "Which statements about the specification tests of the tutorial are correct? (Select all that apply.)",
+      "options": [
+        {"text": "The two tests disagree mainly because they are computed on different samples of workers.", "correct": false, "feedback": "Revisit why the two tests can reach different verdicts (Section 19)."},
+        {"text": "The textbook Hausman test rejects random effects at the 5 percent level (p = 0.018).", "correct": true, "feedback": "Correct. With classical variances, H = 5.62."},
+        {"text": "The robust Mundlak tests do not reject at the 5 percent level (p = 0.072 and 0.106).", "correct": true, "feedback": "Correct. They are only borderline."},
+        {"text": "Part of the reason for the weak robust evidence is the small within share of union status.", "correct": true, "feedback": "Correct. Thin within variation gives the tests little power."},
+        {"text": "The Mundlak tests are less reliable than the Hausman test, because their p-values are larger.", "correct": false, "feedback": "Revisit what a p-value measures and which assumptions each test needs (Sections 13, 14, and 19)."}
+      ],
+      "explanation": "Section 19: the textbook test rejects RE, the robust Mundlak tests are borderline, and the disagreement stems mainly from their different assumptions about the errors, with low power from thin within variation."
+    },
+    {
+      "id": "E30",
+      "type": "single",
+      "concept": "More than two periods (Section 20)",
+      "stem": "Suppose a panel has five periods and the errors of the wage equation follow a random walk. Which within estimator does the tutorial point to as the more efficient one?",
+      "options": [
+        {"text": "Fixed effects", "correct": false, "feedback": "Revisit how the structure of the errors affects the choice between the two within estimators when T > 2 (Section 20)."},
+        {"text": "Neither, because with five periods the two coincide, as they do with two", "correct": false, "feedback": "Revisit how the structure of the errors affects the choice between the two within estimators when T > 2 (Section 20)."},
+        {"text": "Two-way fixed effects, because it equals first differences with year effects", "correct": false, "feedback": "Revisit how the structure of the errors affects the choice between the two within estimators when T > 2 (Section 20)."},
+        {"text": "First differences", "correct": true, "feedback": "Correct. With random-walk errors, differencing produces uncorrelated errors."}
+      ],
+      "explanation": "Section 20: with T > 2, the choice is substantive: first differences are more efficient when the errors follow a random walk, and fixed effects when they are serially uncorrelated."
+    }
+  ]
+}
