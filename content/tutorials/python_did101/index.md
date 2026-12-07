@@ -45,6 +45,10 @@ links:
   icon_pack: fas
   name: Web app
   url: web_app/index.html
+- icon: clipboard-check
+  icon_pack: fas
+  name: "Quiz"
+  url: quiz/index.html
 - icon: code
   icon_pack: fas
   name: "Python script"
@@ -1290,6 +1294,8 @@ This tutorial uses simulated data designed to illustrate DiD mechanics cleanly. 
 5. **Inference flexibility is a PyFixest strength.** Switching between iid, HC1, CRV1, and CRV3 requires only changing the `vcov` argument; no separate packages or commands are needed.
 
 6. **etable() and Great Tables replace manual table construction.** The `csw()` operator estimates multiple specifications in one call, and `etable()` produces publication-ready output. For custom formatting, Great Tables provides full control via `.tab_header()`, `.fmt_number()`, `.tab_style()`, and `.save()`.
+
+**Test your understanding.** The [tutorial quiz](quiz/index.html) checks the ideas of this post in two modes. Practice mode gives feedback on every answer right away, so it works well as a first review of the design. Exam mode uses a different set of 30 questions under a 45-minute countdown, and a score of 80 percent earns a printable certificate. The exercises below then take the same ideas back into code.
 
 
 ## 16. Exercises
