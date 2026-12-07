@@ -165,7 +165,7 @@ open voting. The next image is the reveal, and its notes begin with the words
 - **Title:** The lab: 39 states, 31 years, one treated state, and one estimand
 - **Image page:** 8 of 37
 
-**Notes:** The data are the panel of Abadie, Diamond, and Hainmueller (2010), the same file as the Stata edition. The panel is balanced, with 31 rows for each state. The original authors had already removed states with large tobacco programs or large tax increases, such as Arizona, Massachusetts, and Oregon. The four covariates are log GDP per capita, the share aged 15–24, the retail price of cigarettes, and beer consumption. Beer data start only in 1984, so the beer average over 1980–1988 rests on 1984–1988 alone. The method estimates what Proposition 99 did in California, not what it would do in Nevada or Texas.
+**Notes:** The data are the panel of Abadie, Diamond, and Hainmueller (2010), the same file as the Stata edition. The panel is balanced, with 31 rows for each state. The original authors had already removed states with large tobacco programs or large tax increases, such as Arizona, Massachusetts, and Oregon. The four covariates are log GDP per capita, the share aged 15–24, the retail price of cigarettes, and beer consumption. Beer consumption is averaged over 1984–1988, the years with observations before the policy. The method estimates what Proposition 99 did in California, not what it would do in Nevada or Texas.
 
 ---
 
@@ -194,7 +194,7 @@ The predictor weights are not fixed in advance. An outer search chooses them so 
 - **Title:** A list says what to match; a dictionary says when
 - **Image page:** 11 of 37
 
-**Notes:** The list answers what should synthetic California look like before the policy? The dictionary answers which years count for each column? Both endpoints are included. Beer starts in 1984 in the data, so its observed years in the baseline window are 1984–1988. A one-year window keeps the three sales snapshots separate. All end years precede the 1989 intervention.
+**Notes:** The list answers what should synthetic California look like before the policy? The dictionary answers which years count for each column? Both endpoints are included. The starter notebook renames the CSV’s `beer` column to `pc_beer` (beer consumption per capita). Its window is 1984–1988. `retprice` is the cigarette price, with its own 1980–1988 window. A one-year window keeps the three sales snapshots separate. All end years precede the 1989 intervention.
 
 ---
 
