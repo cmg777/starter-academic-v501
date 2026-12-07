@@ -157,6 +157,30 @@ $$\widehat{\mathrm{ATT}} = \frac{1}{T_1} \sum_{t=1989}^{2000} \hat{\tau}_t \qqua
 Equation 2 applies the optimal weights to the sales of the donors in each year. The gap then subtracts this synthetic path from actual sales in California. Equation 3 averages the 12 yearly gaps from 1989 to 2000 into one number, the ATT. In mlsynth, these objects are `res.counterfactual`, `res.gap`, and `res.att`. Exercise 2 of the post rebuilds the synthetic path by hand and matches `res.counterfactual` up to floating-point error.
 :::
 
+## A list says what to match; a dictionary says when
+
+- **`covariates`**: the column names to match across states.
+- **`covariate_windows`**: each column gets an inclusive `(first year, last year)`.
+
+```{.python}
+COVARIATES = [
+    "lnincome", "age15to24", "retprice", "beer",
+    "cigsale_1988", "cigsale_1980", "cigsale_1975",
+]
+WINDOWS = {
+    "lnincome": (1980, 1988),  "age15to24": (1980, 1988),
+    "retprice": (1980, 1988),  "beer": (1980, 1988),
+    "cigsale_1975": (1975, 1975), "cigsale_1980": (1980, 1980),
+    "cigsale_1988": (1988, 1988),
+}
+```
+
+[Income: average over 1980–1988. `(1988, 1988)`: sales in 1988 only.]{.takeaway .fragment}
+
+::: {.notes}
+The list answers what should synthetic California look like before the policy? The dictionary answers which years count for each column? Both endpoints are included. Beer starts in 1984 in the data, so its observed years in the baseline window are 1984–1988. A one-year window keeps the three sales snapshots separate. All end years precede the 1989 intervention.
+:::
+
 ## One configuration dictionary drives every mlsynth estimator
 
 ::: {style="font-size: 1.2em;"}
@@ -173,6 +197,8 @@ config = {
 res = VanillaSC(config).fit()       # res.att, res.donor_weights, res.gap
 ```
 :::
+
+[Open in Colab](https://colab.research.google.com/github/cmg777/starter-academic-v501/blob/master/content/tutorials/python_sc101/vanillasc_starter.ipynb){.sc101-colab target="_blank" rel="noopener" data-preview-link="false" style="display: inline-block; padding: 0.24em 0.65em; border: 1px solid #6a9bcc; border-radius: 0.35em; color: #e6ebf3; font-size: 0.74em;"}
 
 [One dictionary describes the data and the settings, and one call to `fit()` returns the result object.]{.takeaway .fragment}
 
