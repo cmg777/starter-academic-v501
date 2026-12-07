@@ -68,3 +68,32 @@ The `write-quiz` skill came from the macro102 book (v2.1). It is now a site skil
   - `audit-site.py` reports the same 6 pre-existing `python_dynamic_panel` problems;
   - i18n parity reports 0 missing.
 - **Caching:** the page has no content hash in its name, so Netlify revalidates it on every visit (see the CLAUDE.md caching gotcha). Edits reach returning visitors at once.
+
+## Follow-up: focus sounds (same day)
+
+The user asked for optional brain.fm-style background music during Practice and Exam.
+
+**Decisions (with the user):**
+- audio generated in the browser, in the shared engine so every quiz gets it;
+- three styles (Focus, Calm, Noise), pulse intensity, and volume;
+- off by default, and settings are not stored;
+- neutral wording: no health or performance claims;
+- the sound fades out when a quiz ends;
+- publish directly.
+
+**Design (`assets/_template.html`):**
+- The Web Audio chain is source → pulse (amplitude modulation) → master (volume and fades) → compressor.
+- **Focus:** four detuned triangle voices plus a sine bass. The chords glide every 9 s through Am7, Fmaj7, C and G, under a lowpass filter that sweeps slowly. Pulse: 14 Hz.
+- **Calm:** sine voices on a darker progression that changes every 14 s. Pulse: 8 Hz.
+- **Noise:** looped brown noise with a band-passed rain layer that drifts slowly. Pulse: 10 Hz.
+- **Background tabs:** chord changes are scheduled ten minutes ahead on the audio clock and refilled every minute, so they continue in a background tab.
+- **Controls:** a headphones button in the header and another in the sticky quiz bar open one panel, which is clamped inside the viewport. Escape or an outside click closes it, and keys pressed inside it never answer or move the quiz.
+- **End of a quiz:** `finish()` calls `window.quizFocus.quizEnded()`, which runs a 4-second fade. The graph is then torn down and the audio context is suspended.
+- **Unsupported browsers:** without Web Audio, the buttons stay hidden.
+
+**Levels:** measured with an analyser on the output.
+- About −26 dBFS RMS at the default volume of 40 percent, and −19 dBFS at 100 percent.
+- Peaks stay below 0.5, so nothing clips.
+- The pulse visibly deepens from Low to High in every style.
+
+**Tests:** `test_quiz.py` adds 21 focus checks; all 98 pass. The new viewport check found the panel 17 px off-screen at 375 px; that is fixed.

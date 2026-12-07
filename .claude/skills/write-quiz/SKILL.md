@@ -45,7 +45,15 @@ real defect.
     blue `#88b9de`, gold `#e9c184`), dark only like the site (no toggle), system font stack;
   - a header with "carlos-mendez.org · Tutorial quiz", the links "Back to the tutorial" (`../`) and
     "All tutorials" (`/tutorials/`), and the site copyright footer;
-  - the certificate and report name the tutorial and the issuer "Carlos Mendez · carlos-mendez.org".
+  - the certificate and report name the tutorial and the issuer "Carlos Mendez · carlos-mendez.org";
+  - **Focus sounds** (2026-12-07): optional background audio, synthesized in the browser with the Web
+    Audio API (no files, no licenses). A headphones button in the header and in the sticky quiz bar opens
+    one panel: Play/Pause, three styles (Focus: slowly changing chords with a 14 Hz amplitude pulse; Calm:
+    darker pads, 8 Hz; Noise: brown noise with a light rain layer, 10 Hz), pulse intensity (Low/Medium/High
+    = depth 0.2/0.4/0.65), and volume. Off by default, settings not stored, neutral wording (no health or
+    performance claims). It fades out over 4 seconds when a quiz ends (submit, finish, or time out).
+    Keys pressed inside the panel never drive the quiz. Levels: about −26 dBFS RMS at the default volume
+    of 40 percent and −19 dBFS at 100 percent, peaks below 0.5. `window.quizFocus.state()` is the test hook.
 
   Engine bugs found while testing are fixed in the template, after which every existing quiz is rebuilt
   and retested.
@@ -164,6 +172,7 @@ if round 1 is clean.
 ```
 - Every check must pass (exit 0), with no console errors.
 - Then **look** at the outputs (Read the PNGs): `welcome_dark_1280.png`, `welcome_dark_375.png`,
+  `focus_panel_dark_375.png`, `focus_bar_dark_1280.png`,
   `practice_feedback_dark_1280.png`, `fail_review_dark_1280.png` (no key visible in missed items),
   `exam_question_dark_375.png`, `certificate_render-1.png`, `report_render-1.png`, and `math_*.png`
   (formulas typeset, nothing clipped).
@@ -246,6 +255,6 @@ Then print:
 - A run changes no other files.
 
 ## Version
-- **Version:** 3.0 (site tutorials, 2026-12-07)
+- **Version:** 3.1 (site tutorials, 2026-12-07; 3.1 adds focus sounds)
 - **History:** metricsAI write-quiz v1.0 (2026-10-15) → macro102 v2.1 (2026-11-18, 21 chapters) →
   carlos-mendez.org tutorials v3.0 (pilot: python_sc101)

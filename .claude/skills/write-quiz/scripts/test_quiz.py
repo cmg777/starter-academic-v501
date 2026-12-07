@@ -2,7 +2,9 @@
 """End-to-end browser tests for a built tutorial quiz (content/tutorials/<slug>/quiz/index.html), any size.
 
 Drives the page with Playwright (Chromium) and checks: the site theme (dark only, no toggle), the
-tutorial navigation, the header, no em dash in the interface, start gating, Practice flow (feedback, locking, keyboard, finish, full review), Exam pass (certificate, full
+tutorial navigation, the header, no em dash in the interface, the focus sounds (off by default, the
+panel from the header and the quiz bar, play/pause, styles, pulse intensity, volume, keys isolated from the
+quiz, fade-out and release at the end), start gating, Practice flow (feedback, locking, keyboard, finish, full review), Exam pass (certificate, full
 key), the exact 80% boundary, Exam fail (NO key leaks), timer warnings + auto-submit (page.clock),
 attempt counter, blocked localStorage, KaTeX rendering, one-page certificate/report PDFs, and no
 horizontal scroll at 1280/375 px. Screenshots and PDFs go to --out for visual inspection.
@@ -173,6 +175,75 @@ with sync_playwright() as p:
     check(page.title() == "Quiz: " + META["tutorial_title"], f"document title ({page.title()})")
     check("{{" not in page.content(), "no unfilled template placeholders")
     check("\u2014" not in page.inner_text("body"), "no em dash in the visible interface (writing rules)")
+    ctx.close()
+
+    # ---------- Focus sounds (Web Audio; off by default; fades out when a quiz ends) ----------
+    def focus_state(page):
+        return page.evaluate("window.quizFocus.state()")
+
+    ctx, page = new_page(browser, 375)
+    check(page.is_visible("#focus-toggle") and page.is_hidden("#focus-panel"), "focus: header button shown, panel closed")
+    check(focus_state(page)["on"] is False and focus_state(page)["context"] == "none", "focus: silent by default, no audio context")
+    page.click("#focus-toggle")
+    check(page.is_visible("#focus-panel") and page.get_attribute("#focus-toggle", "aria-expanded") == "true", "focus: header button opens the panel")
+    no_hscroll(page, 375, "focus panel 375")
+    box = page.locator("#focus-panel").bounding_box()
+    check(box["x"] >= 0 and box["x"] + box["width"] <= 375, f"focus: panel inside the viewport at 375 ({box['x']:.0f}..{box['x'] + box['width']:.0f})")
+    page.click("#focus-play")
+    page.wait_for_timeout(2500)
+    s = focus_state(page)
+    check(s["on"] and s["context"] == "running" and s["playingNodes"] > 0 and s["masterGain"] > 0.05,
+          f"focus: Play starts the audio and fades in (context {s['context']}, gain {s['masterGain']:.3f})")
+    check("playing" in page.get_attribute("#focus-toggle", "class"), "focus: header button marks playback")
+    page.screenshot(path=str(OUT / "focus_panel_dark_375.png"))
+    for style, rate in (("calm", 8), ("noise", 10), ("focus", 14)):
+        page.click(f'#focus-style [data-style="{style}"]')
+        page.wait_for_timeout(1200)
+        s = focus_state(page)
+        check(s["on"] and s["style"] == style and s["pulseRate"] == rate and s["playingNodes"] > 0,
+              f"focus: style {style} plays with a {rate}-per-second pulse")
+    page.click('#focus-intensity [data-intensity="high"]')
+    check(focus_state(page)["pulseDepth"] == 0.65, "focus: pulse intensity high")
+    page.wait_for_timeout(2500)  # let the fade-in after the last style switch finish
+    g_before = focus_state(page)["masterGain"]
+    page.eval_on_selector("#focus-volume", "el => { el.value = 10; el.dispatchEvent(new Event('input', { bubbles: true })); }")
+    page.wait_for_timeout(700)
+    g_after = focus_state(page)["masterGain"]
+    check(abs(focus_state(page)["volume"] - 0.10) < 1e-9 and 0 < g_after < g_before / 3,
+          f"focus: the volume slider lowers the gain ({g_before:.3f} -> {g_after:.3f})")
+    page.keyboard.press("Escape")
+    check(page.is_hidden("#focus-panel") and focus_state(page)["on"], "focus: Escape closes the panel and the sound keeps playing")
+    page.fill("#name", NAME); page.click("#mode-practice"); page.click("#start")
+    page.wait_for_selector("#screen-quiz:not([hidden])")
+    check(page.is_visible("#bar-focus") and "playing" in page.get_attribute("#bar-focus", "class"), "focus: quiz bar button shown and marked as playing")
+    page.click("#bar-focus")
+    check(page.is_visible("#focus-panel"), "focus: quiz bar button opens the panel")
+    cur = page.evaluate("__quiz.getState()")["current"]
+    page.focus("#focus-volume"); page.keyboard.press("ArrowRight"); page.keyboard.press("b")
+    st_q = page.evaluate("__quiz.getState()")
+    check(st_q["current"] == cur and not st_q["answers"][cur], "focus: keys inside the panel do not answer or move the quiz")
+    page.mouse.click(5, 600)
+    check(page.is_hidden("#focus-panel"), "focus: an outside click closes the panel")
+    page.click("#finish"); page.click("#modal-confirm"); page.wait_for_selector("#screen-results:not([hidden])")
+    s = focus_state(page)
+    check(not s["on"], "focus: the sound stops when the quiz ends")
+    page.wait_for_timeout(4600)
+    s = focus_state(page)
+    check(s["masterGain"] < 1e-3 and s["playingNodes"] == 0 and s["context"] == "suspended",
+          f"focus: fade-out completes and the audio is released (gain {s['masterGain']:.4f}, {s['context']})")
+    ctx.close()
+
+    ctx, page = new_page(browser, 1280)
+    page.click("#focus-toggle"); page.click("#focus-play"); page.wait_for_timeout(300)
+    page.click("#focus-play"); page.wait_for_timeout(1200)
+    s = focus_state(page)
+    check(not s["on"] and s["playingNodes"] == 0, "focus: Pause stops the sound")
+    page.click("#focus-play"); page.wait_for_timeout(600)
+    check(focus_state(page)["on"] and focus_state(page)["playingNodes"] > 0, "focus: Play resumes after a pause")
+    page.keyboard.press("Escape")
+    start(page, "exam")
+    page.click("#bar-focus"); page.mouse.move(2, 2); page.wait_for_timeout(300)
+    page.screenshot(path=str(OUT / "focus_bar_dark_1280.png"))
     ctx.close()
 
     # ---------- Start gating ----------

@@ -122,6 +122,28 @@ html:not([data-theme="dark"]) .book-nav a { border-color: #c9a03f; color: #3f6f9
 .lang-menu button[aria-checked="true"] { font-weight: 600; }
 .lang-menu button[aria-checked="true"] .fa-check { visibility: visible; }
 #lang-toggle { width: auto; min-width: 38px; padding: 0 10px; gap: 5px; }
+
+/* ===== Focus sounds (generated in the browser with the Web Audio API; off by default) ===== */
+.focus-btn { position: relative; }
+.focus-btn.playing { color: var(--accent-3); border-color: var(--accent-3); }
+.focus-btn.playing::after { content: ""; position: absolute; top: 5px; right: 5px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent-3); animation: focusdot 1.6s ease-in-out infinite; }
+@keyframes focusdot { 50% { opacity: .35; } }
+.bar-right { display: flex; align-items: center; gap: 8px; }
+.bar-right .icon-btn { width: 36px; height: 36px; }
+.focus-panel { position: fixed; z-index: 140; width: min(330px, calc(100vw - 24px)); padding: 14px 16px 16px; border-radius: 14px; border: 1px solid var(--border); background: var(--panel); box-shadow: var(--shadow); color: var(--text); }
+.fp-head { display: flex; align-items: center; gap: .55rem; font-weight: 700; }
+.fp-head i { color: var(--accent-3); }
+.fp-head .fp-close { margin-left: auto; width: 30px; height: 30px; border: 0; border-radius: 8px; background: transparent; color: var(--text-muted); cursor: pointer; font-size: 1rem; }
+.fp-head .fp-close:hover, .fp-head .fp-close:focus-visible { background: var(--panel-2); color: var(--accent); }
+.fp-note { margin: .45rem 0 .8rem; font-size: .82rem; line-height: 1.45; color: var(--text-muted); }
+.fp-play { width: 100%; }
+.fp-label { display: block; margin: .9rem 0 .4rem; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }
+.focus-panel .seg { display: flex; width: 100%; }
+.focus-panel .seg button { flex: 1; }
+.fp-desc { margin: .45rem 0 0; font-size: .8rem; line-height: 1.4; color: var(--text-soft); min-height: 2.3em; }
+.fp-volume { display: flex; align-items: center; gap: .6rem; }
+.fp-volume i { color: var(--text-muted); font-size: .85rem; }
+.fp-volume input { flex: 1; accent-color: var(--accent); }
 .lang-code { font-size: .7rem; font-weight: 700; letter-spacing: .03em; }
 .mt-notice { border-bottom: 1px solid var(--border); background: var(--panel-2); color: var(--text-muted); font-size: .8rem; }
 .mt-notice-inner { max-width: 880px; margin: 0 auto; padding: 6px 16px; display: flex; align-items: center; gap: .45rem; }
@@ -454,6 +476,9 @@ html[data-theme="dark"] .toast.warn i { color: #a14a00; }
       <span class="brand-sub" id="brand-sub">Tutorial quiz</span>
     </a>
     <div class="header-actions">
+      <button type="button" class="icon-btn focus-btn" id="focus-toggle" title="Focus sounds" aria-label="Focus sounds" aria-haspopup="dialog" aria-expanded="false" aria-controls="focus-panel" hidden>
+        <i class="fa-solid fa-headphones" aria-hidden="true"></i>
+      </button>
       <div class="lang-wrap notranslate" translate="no">
         <button type="button" class="icon-btn" id="lang-toggle" title="Translate this page" aria-label="Translate this page" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu">
           <i class="fa-solid fa-globe" aria-hidden="true"></i><span class="lang-code" id="lang-code" hidden></span>
@@ -481,8 +506,13 @@ html[data-theme="dark"] .toast.warn i { color: #a14a00; }
       <span class="mode-badge" id="bar-mode">Practice</span>
       <span class="who-name notranslate" translate="no" id="bar-name"></span>
     </div>
-    <div class="timer notranslate" translate="no" id="timer" role="timer" aria-label="Time remaining">
-      <i class="fa-regular fa-clock" aria-hidden="true"></i><span id="timer-text">00:00</span>
+    <div class="bar-right">
+      <button type="button" class="icon-btn focus-btn" id="bar-focus" title="Focus sounds" aria-label="Focus sounds" aria-haspopup="dialog" aria-expanded="false" aria-controls="focus-panel" hidden>
+        <i class="fa-solid fa-headphones" aria-hidden="true"></i>
+      </button>
+      <div class="timer notranslate" translate="no" id="timer" role="timer" aria-label="Time remaining">
+        <i class="fa-regular fa-clock" aria-hidden="true"></i><span id="timer-text">00:00</span>
+      </div>
     </div>
     <div class="bar-progress">
       <div class="progress" role="progressbar" aria-label="Progress" aria-valuemin="0" id="progress"><div class="progress-fill" id="progress-fill"></div></div>
@@ -637,6 +667,35 @@ html[data-theme="dark"] .toast.warn i { color: #a14a00; }
 </main>
 
 <footer class="site-footer">© 2018–<span id="footer-year">2026</span> Carlos Mendez. All rights reserved. · <a href="/">carlos-mendez.org</a></footer>
+
+<!-- Focus sounds panel (opened from the header or the quiz bar). Audio is synthesized in the browser. -->
+<div class="focus-panel" id="focus-panel" role="dialog" aria-labelledby="fp-title" hidden>
+  <div class="fp-head">
+    <i class="fa-solid fa-headphones" aria-hidden="true"></i><span id="fp-title">Focus sounds</span>
+    <button type="button" class="fp-close" id="focus-close" aria-label="Close focus sounds"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+  </div>
+  <p class="fp-note">Optional background audio to help you concentrate. It is off until you turn it on, and your browser generates it, so nothing is downloaded.</p>
+  <button type="button" class="btn btn-primary fp-play" id="focus-play" aria-pressed="false"><i class="fa-solid fa-play" aria-hidden="true"></i><span id="focus-play-label">Play</span></button>
+  <span class="fp-label" id="fp-style-label">Sound</span>
+  <div class="seg" role="group" aria-labelledby="fp-style-label" id="focus-style">
+    <button type="button" data-style="focus" aria-pressed="true">Focus</button>
+    <button type="button" data-style="calm" aria-pressed="false">Calm</button>
+    <button type="button" data-style="noise" aria-pressed="false">Noise</button>
+  </div>
+  <p class="fp-desc" id="focus-desc"></p>
+  <span class="fp-label" id="fp-pulse-label">Pulse intensity</span>
+  <div class="seg" role="group" aria-labelledby="fp-pulse-label" id="focus-intensity">
+    <button type="button" data-intensity="low" aria-pressed="false">Low</button>
+    <button type="button" data-intensity="medium" aria-pressed="true">Medium</button>
+    <button type="button" data-intensity="high" aria-pressed="false">High</button>
+  </div>
+  <label class="fp-label" for="focus-volume">Volume</label>
+  <div class="fp-volume">
+    <i class="fa-solid fa-volume-low" aria-hidden="true"></i>
+    <input type="range" id="focus-volume" min="0" max="100" step="1" value="40">
+    <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
+  </div>
+</div>
 
 <!-- Printable block: the only thing that prints. Never contains questions or answers. -->
 <div id="print-area" class="notranslate" translate="no"><div class="print-empty">Finish the exam to print your report or certificate.</div></div>
@@ -1182,6 +1241,7 @@ html[data-theme="dark"] .toast.warn i { color: #a14a00; }
       statuses, timeUsedSec, finishedAt: new Date(state.finishedAt).toISOString(),
     };
     state.phase = "results";
+    if (window.quizFocus) window.quizFocus.quizEnded();  // focus sounds fade out at the end of a quiz
     renderResults();
     if (auto) toast("Time is up. Your answers were submitted automatically.", "warn");
   }
@@ -1411,6 +1471,283 @@ html[data-theme="dark"] .toast.warn i { color: #a14a00; }
   });
 
   initWelcome();
+})();
+</script>
+<script>
+/* ---------- Focus sounds ----------
+   Optional background audio, synthesized live with the Web Audio API (no files, no licenses).
+   Three styles share one chain: source -> pulse (amplitude modulation) -> master (volume, fades)
+   -> compressor -> speakers. The pulse is a steady tremolo whose rate depends on the style and whose
+   depth is the "Pulse intensity" setting. Off by default; settings are not stored. The quiz calls
+   window.quizFocus.quizEnded() when a quiz ends, which fades the sound out. */
+(function () {
+  "use strict";
+  var AC = window.AudioContext || window.webkitAudioContext;
+  var $ = function (id) { return document.getElementById(id); };
+  var toggles = [$("focus-toggle"), $("bar-focus")];
+  var panel = $("focus-panel");
+  if (!AC || !panel) return;  // no Web Audio: the controls stay hidden
+  toggles.forEach(function (b) { if (b) b.hidden = false; });
+
+  var STYLES = {
+    focus: { rate: 14, desc: "Warm chords that change slowly, with a steady pulse. Good for reading and calculating." },
+    calm:  { rate: 8,  desc: "Slower, darker pads with a gentle pulse, for a quieter background." },
+    noise: { rate: 10, desc: "Soft brown noise with a light rain layer and no melody." }
+  };
+  var DEPTH = { low: 0.2, medium: 0.4, high: 0.65 };
+  var CHORDS = {   // MIDI notes; four voices plus a bass root
+    focus: [[57, 60, 64, 67, 45], [53, 57, 60, 64, 41], [48, 55, 59, 64, 48], [55, 59, 62, 67, 43]],
+    calm:  [[50, 53, 57, 60, 38], [46, 50, 53, 57, 34], [43, 50, 53, 58, 43], [45, 48, 52, 57, 45]]
+  };
+  var CHORD_SEC = { focus: 9, calm: 14 };
+  var VOLUME_SCALE = 1.2, FADE_IN = 2, FADE_STYLE = 0.6, FADE_END = 4;
+
+  var st = { on: false, style: "focus", intensity: "medium", volume: 0.4 };
+  var ctx = null, master = null, pulse = null, lfoAmt = null, graph = null, refill = null, offTimer = null, token = 0;
+
+  var hz = function (m) { return 440 * Math.pow(2, (m - 69) / 12); };
+  var now = function () { return ctx.currentTime; };
+
+  function ensureContext() {
+    if (ctx) return;
+    ctx = new AC();
+    var comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -18; comp.ratio.value = 3;
+    master = ctx.createGain(); master.gain.value = 0;
+    pulse = ctx.createGain();
+    var lfo = ctx.createOscillator(); lfo.type = "sine";
+    lfoAmt = ctx.createGain();
+    lfo.connect(lfoAmt); lfoAmt.connect(pulse.gain);
+    pulse.connect(master); master.connect(comp); comp.connect(ctx.destination);
+    lfo.start();
+    pulse.lfo = lfo;
+  }
+
+  function setPulse(ramp) {
+    var d = DEPTH[st.intensity], t = now();
+    pulse.lfo.frequency.setTargetAtTime(STYLES[st.style].rate, t, ramp ? 0.3 : 0.01);
+    pulse.gain.setTargetAtTime(1 - d / 2, t, ramp ? 0.3 : 0.01);   // gain swings between 1 - d and 1
+    lfoAmt.gain.setTargetAtTime(d / 2, t, ramp ? 0.3 : 0.01);
+  }
+
+  function noiseBuffer(kind, sec) {
+    var n = Math.floor(ctx.sampleRate * sec), buf = ctx.createBuffer(2, n, ctx.sampleRate);
+    for (var c = 0; c < 2; c++) {
+      var d = buf.getChannelData(c), last = 0;
+      for (var i = 0; i < n; i++) {
+        var w = Math.random() * 2 - 1;
+        if (kind === "brown") { last = (last + 0.02 * w) / 1.02; d[i] = last * 3.5; } else d[i] = w;
+      }
+      var fade = Math.floor(ctx.sampleRate * 0.05);   // soften the loop seam
+      for (var j = 0; j < fade; j++) { var g = j / fade; d[j] *= g; d[n - 1 - j] *= g; }
+    }
+    return buf;
+  }
+
+  function loopNoise(g, kind, filterType, freq, gain) {
+    var src = ctx.createBufferSource(); src.buffer = noiseBuffer(kind, 6); src.loop = true;
+    var f = ctx.createBiquadFilter(); f.type = filterType; f.frequency.value = freq;
+    var v = ctx.createGain(); v.gain.value = gain;
+    src.connect(f); f.connect(v); v.connect(pulse); src.start();
+    g.nodes.push(src, f, v);
+    return v;
+  }
+
+  function buildChords(style) {
+    var g = { nodes: [], voices: [] };
+    var sine = style === "calm";
+    var filter = ctx.createBiquadFilter(); filter.type = "lowpass";
+    filter.frequency.value = sine ? 700 : 1300; filter.Q.value = 0.6;
+    var sweep = ctx.createOscillator(); sweep.frequency.value = 0.04;   // the filter opens and closes slowly
+    var sweepAmt = ctx.createGain(); sweepAmt.gain.value = sine ? 180 : 420;
+    sweep.connect(sweepAmt); sweepAmt.connect(filter.frequency); sweep.start();
+    filter.connect(pulse);
+    g.nodes.push(filter, sweep, sweepAmt);
+    var first = CHORDS[style][0];
+    first.forEach(function (m, k) {
+      var bass = k === 4, v = ctx.createGain();
+      v.gain.value = bass ? 0.11 : 0.055;
+      var dest = v;
+      if (ctx.createStereoPanner && !bass) {
+        var p = ctx.createStereoPanner(); p.pan.value = [-0.5, -0.15, 0.15, 0.5][k]; v.connect(p); p.connect(filter); g.nodes.push(p);
+      } else v.connect(filter);
+      var oscs = (bass ? [0] : [-6, 6]).map(function (cents) {
+        var o = ctx.createOscillator();
+        o.type = bass || sine ? "sine" : "triangle";
+        o.frequency.value = hz(m); o.detune.value = cents;
+        o.connect(dest); o.start();
+        g.nodes.push(o);
+        return o;
+      });
+      g.nodes.push(v);
+      g.voices.push(oscs);
+    });
+    loopNoise(g, "white", "bandpass", sine ? 900 : 1800, sine ? 0.004 : 0.006);   // a little air
+    return g;
+  }
+
+  /* Chord changes are scheduled ahead on the audio clock, so they continue in a background tab
+     (where timers slow down). A refill timer keeps ten minutes of changes queued. */
+  function scheduleChords(g, style) {
+    var seq = CHORDS[style], step = CHORD_SEC[style], horizon = 600;
+    g.next = g.next || now() + step; g.idx = g.idx || 1;
+    while (g.next < now() + horizon) {
+      var chord = seq[g.idx % seq.length];
+      g.voices.forEach(function (oscs, k) {
+        oscs.forEach(function (o) { o.frequency.setTargetAtTime(hz(chord[k]), g.next, step / 6); });
+      });
+      g.next += step; g.idx += 1;
+    }
+  }
+
+  function build() {
+    graph = st.style === "noise" ? (function () {
+      var g = { nodes: [] };
+      loopNoise(g, "brown", "lowpass", 900, 0.7);
+      var rain = loopNoise(g, "white", "bandpass", 3200, 0.035);
+      var drift = ctx.createOscillator(); drift.frequency.value = 0.07;   // the rain swells and fades slowly
+      var driftAmt = ctx.createGain(); driftAmt.gain.value = 0.015;
+      drift.connect(driftAmt); driftAmt.connect(rain.gain); drift.start();
+      g.nodes.push(drift, driftAmt);
+      return g;
+    })() : buildChords(st.style);
+    if (graph.voices) {
+      var style = st.style, g = graph;
+      scheduleChords(g, style);
+      refill = setInterval(function () { if (graph === g) scheduleChords(g, style); }, 60000);
+    }
+    setPulse(false);
+  }
+
+  function teardown() {
+    if (refill) { clearInterval(refill); refill = null; }
+    if (!graph) return;
+    graph.nodes.forEach(function (n) { try { if (n.stop) n.stop(); } catch (e) {} try { n.disconnect(); } catch (e) {} });
+    graph = null;
+  }
+
+  function fadeTo(value, sec) {
+    var t = now();
+    master.gain.cancelScheduledValues(t);
+    master.gain.setValueAtTime(master.gain.value, t);
+    master.gain.linearRampToValueAtTime(value, t + sec);
+  }
+
+  function play() {
+    ensureContext();
+    clearTimeout(offTimer); token += 1;
+    if (ctx.resume) ctx.resume();
+    if (!graph) build();
+    st.on = true;
+    fadeTo(st.volume * VOLUME_SCALE, FADE_IN);
+    render();
+  }
+
+  function stop(sec) {
+    if (!ctx || !st.on) return;
+    st.on = false;
+    var my = ++token;
+    fadeTo(0, sec);
+    offTimer = setTimeout(function () {
+      if (my !== token) return;   // turned on again during the fade
+      teardown();
+      if (ctx.suspend) ctx.suspend();
+    }, sec * 1000 + 100);
+    render();
+  }
+
+  function setStyle(style) {
+    if (!STYLES[style] || style === st.style) return;
+    st.style = style;
+    if (st.on) {
+      var my = ++token;
+      fadeTo(0, FADE_STYLE);
+      setTimeout(function () {
+        if (my !== token || !st.on) return;
+        teardown(); build();
+        fadeTo(st.volume * VOLUME_SCALE, FADE_IN);
+      }, FADE_STYLE * 1000 + 50);
+    }
+    render();
+  }
+
+  function setIntensity(level) {
+    if (!DEPTH[level]) return;
+    st.intensity = level;
+    if (ctx) setPulse(true);
+    render();
+  }
+
+  function setVolume(v) {
+    st.volume = Math.max(0, Math.min(1, v));
+    if (ctx && st.on) { master.gain.cancelScheduledValues(now()); master.gain.setTargetAtTime(st.volume * VOLUME_SCALE, now(), 0.08); }
+  }
+
+  /* ---------- Panel ---------- */
+  var opener = null;
+  function render() {
+    toggles.forEach(function (b) { if (b) { b.classList.toggle("playing", st.on); b.title = st.on ? "Focus sounds (playing)" : "Focus sounds"; } });
+    $("focus-play").setAttribute("aria-pressed", String(st.on));
+    $("focus-play").querySelector("i").className = st.on ? "fa-solid fa-pause" : "fa-solid fa-play";
+    $("focus-play-label").textContent = st.on ? "Pause" : "Play";
+    panel.querySelectorAll("[data-style]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.style === st.style)); });
+    panel.querySelectorAll("[data-intensity]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.intensity === st.intensity)); });
+    $("focus-desc").textContent = STYLES[st.style].desc;
+    if (window.quizRetranslate) window.quizRetranslate();
+  }
+
+  function place() {
+    if (!opener) return;
+    var r = opener.getBoundingClientRect();
+    panel.style.top = Math.round(r.bottom + 8) + "px";
+    // Align with the button, but keep the whole panel inside the viewport (12 px margins).
+    var maxRight = Math.max(12, window.innerWidth - panel.offsetWidth - 12);
+    panel.style.right = Math.min(maxRight, Math.max(12, Math.round(window.innerWidth - r.right))) + "px";
+  }
+
+  /* Focus returns to the opening button only on Escape or the close button, never after an outside
+     click, so the page does not jump back to the header in the middle of a quiz. */
+  function open(btn, show, returnFocus) {
+    panel.hidden = !show;
+    opener = show ? btn : null;
+    toggles.forEach(function (b) { if (b) b.setAttribute("aria-expanded", String(show && b === btn)); });
+    if (show) { place(); render(); $("focus-play").focus({ preventScroll: true }); }
+    else if (returnFocus && btn && btn.offsetParent !== null) btn.focus({ preventScroll: true });
+  }
+
+  toggles.forEach(function (b) {
+    if (!b) return;
+    b.addEventListener("click", function (e) { e.stopPropagation(); open(b, panel.hidden || opener !== b); });
+  });
+  $("focus-close").addEventListener("click", function () { open(opener, false, true); });
+  $("focus-play").addEventListener("click", function () { if (st.on) stop(0.8); else play(); });
+  panel.querySelectorAll("[data-style]").forEach(function (b) { b.addEventListener("click", function () { setStyle(b.dataset.style); }); });
+  panel.querySelectorAll("[data-intensity]").forEach(function (b) { b.addEventListener("click", function () { setIntensity(b.dataset.intensity); }); });
+  $("focus-volume").addEventListener("input", function (e) { setVolume(Number(e.target.value) / 100); });
+  // Keys inside the panel must not drive the quiz (arrow keys move the slider, letters stay here).
+  panel.addEventListener("keydown", function (e) {
+    e.stopPropagation();
+    if (e.key === "Escape") { e.preventDefault(); open(opener, false, true); }
+  });
+  panel.addEventListener("click", function (e) { e.stopPropagation(); });
+  document.addEventListener("click", function () { if (!panel.hidden) open(opener, false); });
+  window.addEventListener("resize", place);
+  window.addEventListener("scroll", place, { passive: true });
+  // The header button scrolls away during a quiz; the quiz bar button stays in view.
+  new MutationObserver(function () {
+    if (opener && opener.offsetParent === null) open(opener, false);
+  }).observe(document.getElementById("quiz-bar"), { attributes: true, attributeFilter: ["hidden"] });
+
+  window.quizFocus = Object.freeze({
+    quizEnded: function () { stop(FADE_END); },
+    state: function () {
+      return { on: st.on, style: st.style, intensity: st.intensity, volume: st.volume,
+               context: ctx ? ctx.state : "none", playingNodes: graph ? graph.nodes.length : 0,
+               pulseRate: STYLES[st.style].rate, pulseDepth: DEPTH[st.intensity],
+               masterGain: master ? master.gain.value : 0 };
+    }
+  });
+  render();
 })();
 </script>
 <script>

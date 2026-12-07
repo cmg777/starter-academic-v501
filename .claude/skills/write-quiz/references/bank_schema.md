@@ -91,3 +91,5 @@ moving items), normalize the file and renumber ids in display order with (from t
 - The page uses the site palette, dark only like the site, with "Back to the tutorial" and "All
   tutorials" links, and a Google Translate globe (English, Spanish, Japanese; English is authoritative).
 - The certificate and the report name the tutorial and the issuer "Carlos Mendez · carlos-mendez.org".
+- Optional focus sounds (Focus, Calm, Noise; pulse intensity; volume), generated in the browser, off by
+  default, and faded out when a quiz ends. They do not depend on the bank.
