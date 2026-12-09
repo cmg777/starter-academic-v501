@@ -34,7 +34,7 @@ featured: false
 # links:
 # - name: ""
 #   url: ""
-url_pdf: "http://em.rdcu.be/wf/click?upn=lMZy1lernSJ7apc5DgYM8YThSI5bKW06znW3BanO-2FRs-3D_u6a2PqF3vslNNtSRbhxJPcJKxO5EKzOsf0-2FWiizN57d4csF7ReMur5e40TbX48DbSe9kEMCwFpvvFpLcuaVB-2BpdC3fLCbsP0iKcsxIs1dv1yrPsGDCNh5bhgvI8-2F-2Bxwz7upjDgycqPbhObNqkT41uqY3dPiXr5vBoY1xwT88MA3-2FbdJgwoBl1Gnzli13mkmlJj0kqTs-2BllVfCTB356mLjjKR2VBZCUgKbyVpYgu1vXjwTwdOyzd5FTbU8eaRsWyORje7WCPpGEKCUAvbeTCSPa2rfdkmnkQIrsmYBSqfSZ8aaWzHwIkMU3hxbIU6nHGQ"
+url_pdf: "https://link.springer.com/article/10.1007/s41685-020-00144-w"
 url_preprint: "https://mpra.ub.uni-muenchen.de/95972/1/MPRA_paper_95972.pdf"
 url_code: ''
 url_dataset: 'https://rpubs.com/quarcs-lab/efficiency-clusters-indonesia-1990-2010'
