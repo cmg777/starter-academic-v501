@@ -4,7 +4,7 @@ authors:
 - admin
 - Mistuhiko Kataoka
 date: "2020-08-16T00:00:00Z"
-doi: "https://doi.org/10.1111/rode.12726"
+doi: "10.1111/rode.12726"
 
 # Schedule page publish date (NOT publication's date).
 publishDate: "2020-08-16T00:00:00Z"

@@ -1,5 +1,6 @@
 ---
 title: "ラテンアメリカにおける生産性格差と収束クラブ"
+slug: "latin-america-convergence-clubs-jasid-2019"
 event: 2019年度 JAHSS・JASID 国際合同大会
 event_url: https://www.jasidjahss2019.org/
 location: 日本、東京、東京大学（駒場キャンパス）

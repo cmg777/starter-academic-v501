@@ -1,5 +1,6 @@
 ---
 title: "Diferencias de productividad y clubes de convergencia en América Latina"
+slug: "latin-america-convergence-clubs-jasid-2019"
 event: Conferencia Conjunta Internacional 2019 de JAHSS y JASID
 event_url: https://www.jasidjahss2019.org/
 location: Universidad de Tokio (Campus Komaba), Tokio, Japón

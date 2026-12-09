@@ -29,3 +29,14 @@ domain). Five of the decks were opened on `.netlify.app` and load.
 Publisher share links (Taylor & Francis eprints, Wiley share, Springer
 SharedIt) were left in place: they give free reading and fall back to the
 article page rather than breaking.
+
+## Follow-up: DOI buttons and a clashing talk URL
+- Five articles had the full `https://doi.org/` URL in `doi:`, which Wowchemy
+  prefixes again, so the DOI button pointed to `doi.org/https://doi.org/…`.
+  `doi:` now holds the bare DOI (RDE 2021, RSPP 2020 ×2, JAPE 2021, GeoJournal
+  2021). GeoJournal also carried the JAPE DOI by mistake; it now has
+  10.1007/s10708-021-10377-7, the DOI in its own Springer PDF link.
+- The JASID 2019 and BCDE 2020 talks share a title, so both got the same
+  title-based URL and only BCDE 2020 was reachable. JASID 2019 now has
+  `slug: latin-america-convergence-clubs-jasid-2019` (EN/ES/JA); BCDE 2020
+  keeps its URL.

@@ -5,7 +5,7 @@ authors:
 - admin
 
 date: "2020-08-17T00:00:00Z"
-doi: "https://doi.org/10.1111/rsp3.12356"
+doi: "10.1111/rsp3.12356"
 
 # Schedule page publish date (NOT publication's date).
 publishDate: "2020-08-17T00:00:00Z"
