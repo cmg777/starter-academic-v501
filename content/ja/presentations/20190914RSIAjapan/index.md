@@ -32,7 +32,7 @@ image:
 links:
 url_code: "https://rpubs.com/econdata777/clusters-efficiency-indonesia-1990-2010"
 url_pdf: "https://mpra.ub.uni-muenchen.de/95972/1/MPRA_paper_95972.pdf"
-url_slides: "https://jsrsai2019-efficiency-indonesia.netlify.com/#1"
+url_slides: "https://jsrsai2019-efficiency-indonesia.netlify.app/#1"
 url_video: ""
 
 

@@ -35,7 +35,7 @@ url_code: ''
 url_dataset: ''
 url_poster: ''
 url_project: ''
-url_slides: 'https://bolivia-cities-convergence-jasid2018.netlify.com/#1'
+url_slides: 'https://bolivia-cities-convergence-jasid2018.netlify.app/#1'
 url_source: ''
 url_video: ''
 

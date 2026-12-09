@@ -32,7 +32,7 @@ image:
 links:
 url_code: ""
 url_pdf: "https://mpra.ub.uni-muenchen.de/87571/1/MPRA_paper_87571.pdf"
-url_slides: "https://bolivia-cities-convergence-jasid2018.netlify.com/#1"
+url_slides: "https://bolivia-cities-convergence-jasid2018.netlify.app/#1"
 url_video: ""
 
 # Markdown Slides (optional).

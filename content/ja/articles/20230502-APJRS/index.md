@@ -36,7 +36,7 @@ url_code: ''
 #url_dataset: 'https://rpubs.com/quarcs-lab/efficiency-clusters-indonesia-1990-2010'
 url_poster: ''
 url_project: ''
-#url_slides: 'https://jaae2019-convergence-efficiency-indonesia.netlify.com/#1'
+#url_slides: 'https://jaae2019-convergence-efficiency-indonesia.netlify.app/#1'
 #url_source: 'https://doi.org/10.1007/s41685-020-00144-w'
 url_video: ''
 

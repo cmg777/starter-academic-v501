@@ -32,7 +32,7 @@ image:
 links:
 url_code: ""
 url_pdf: ""
-url_slides: "https://jaae2019-convergence-efficiency-indonesia.netlify.com/#1"
+url_slides: "https://jaae2019-convergence-efficiency-indonesia.netlify.app/#1"
 url_video: ""
 
 # Markdown Slides (optional).

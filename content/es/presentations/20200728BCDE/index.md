@@ -31,7 +31,7 @@ image:
 
 links:
 url_code: 
-url_pdf: "https://carlos-mendez.rbind.io/pdf/manuscript-20191113-project2019h-cla-convergence-latin-america.pdf"
+url_pdf: ""
 url_slides: "https://bcde2020.netlify.app/"
 url_video: "https://www.loom.com/share/50476253d13845849915bfda47375f6a"
 

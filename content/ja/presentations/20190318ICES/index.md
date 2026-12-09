@@ -32,7 +32,7 @@ image:
 links:
 url_code: ""
 url_pdf: "https://mpra.ub.uni-muenchen.de/92245/1/MPRA_paper_92245.pdf"
-url_slides: "https://convergence-environmental-efficiency-japan-ices2019.netlify.com/#1"
+url_slides: "https://convergence-environmental-efficiency-japan-ices2019.netlify.app/#1"
 url_video: ""
 
 # Markdown Slides (optional).

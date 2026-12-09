@@ -31,8 +31,8 @@ image:
 
 links:
 url_code: ""
-url_pdf: "https://carlos-mendez.rbind.io/pdf/manuscript-20191117-project2019i-convergence-clubs-indonesia-provinces.pdf"
-url_slides: "https://slides-project2019i-convergence-clubs-indonesia-provinces.netlify.com/#1"
+url_pdf: "https://mpra.ub.uni-muenchen.de/99322/1/MPRA_paper_99322.pdf"
+url_slides: "https://slides-project2019i-convergence-clubs-indonesia-provinces.netlify.app/#1"
 url_video: ""
 
 

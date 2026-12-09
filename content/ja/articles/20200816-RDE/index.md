@@ -38,12 +38,12 @@ featured: false
 # - name: ""
 #   url: ""
 url_pdf: "https://doi.org/10.1111/rode.12726"
-url_preprint: "https://carlos-mendez.rbind.io/pdf/manuscript-20191117-project2019i-convergence-clubs-indonesia-provinces.pdf"
+url_preprint: "https://mpra.ub.uni-muenchen.de/99322/1/MPRA_paper_99322.pdf"
 url_code: ''
 url_dataset: ''
 url_poster: ''
 url_project: ''
-url_slides: 'https://slides-project2019i-convergence-clubs-indonesia-provinces.netlify.com/#1'
+url_slides: 'https://slides-project2019i-convergence-clubs-indonesia-provinces.netlify.app/#1'
 url_source: ''
 url_video: ''
 

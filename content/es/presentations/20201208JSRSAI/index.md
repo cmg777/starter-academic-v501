@@ -32,7 +32,7 @@ image:
 
 links:
 url_code:
-url_pdf: "https://carlos-mendez.rbind.io/pdf/manuscript-project2019L.pdf"
+url_pdf: "https://mpra.ub.uni-muenchen.de/102510/1/MPRA_paper_102510.pdf"
 url_slides: "https://project2019l-slides-jsrsai2020.netlify.app/"
 url_video: ""
 
