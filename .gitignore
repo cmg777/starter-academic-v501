@@ -140,3 +140,15 @@ content/tutorials/r_estimateW/references/
 
 # setup_env.py writes a machine-specific QUARTO_PYTHON pointer next to the tutorial
 content/tutorials/*/references/_environment.local
+
+# r_did_ring: analysis.R writes raw_data.csv and data_prepared.csv next to itself.
+# The published copies live in content/tutorials/r_did_ring/data/; the top-level
+# copies were byte-identical duplicates (removed 2026-12-09). The reference
+# archive's linden_rockoff.dta duplicated the top-level copy the tutorial loads.
+content/tutorials/r_did_ring/raw_data.csv
+content/tutorials/r_did_ring/data_prepared.csv
+content/tutorials/r_did_ring/references/data/linden_rockoff.dta
+
+# Legacy content/post/ held third-party reference material for three tutorials
+# after the move to content/tutorials/ (removed 2026-12-09). Keep it out.
+content/post/

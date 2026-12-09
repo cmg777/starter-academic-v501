@@ -84,8 +84,8 @@ Butts's replication archive in `references/`.
 | File | Rows | Cols | Description |
 |------|-----:|-----:|-------------|
 | `linden_rockoff.dta` | 170,239 | 51 | Original Stata file from Butts's replication archive; loaded by the script via GitHub raw URL with local-file fallback. |
-| `raw_data.csv` | 170,517 | 51 | CSV export of the full Linden-Rockoff data. |
-| `data_prepared.csv` | 9,094 | 56 | Analysis sample: `offender == 1`, distance rescaled to miles, derived columns added. |
+| `raw_data.csv` | 170,517 | 51 | CSV export of the full Linden-Rockoff data. `analysis.R` writes it here; the published copy is in `data/` (not committed at the top level, to avoid a duplicate). |
+| `data_prepared.csv` | 9,094 | 56 | Analysis sample: `offender == 1`, distance rescaled to miles, derived columns added. `analysis.R` writes it here; the published copy is in `data/`. |
 
 ## R packages
 
