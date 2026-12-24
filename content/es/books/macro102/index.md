@@ -4,7 +4,7 @@ authors:
 - admin
 # Catalog addition date; the source gives copyright 2026, not a publication day.
 date: "2026-10-17T00:00:00Z"
-book_updated: "2026-12-24T17:10:52+09:00"
+book_updated: "2026-12-24T17:13:52+09:00"
 external_link: ""
 image:
   caption: ""
