@@ -4,7 +4,7 @@ authors:
 - admin
 # Catalog addition date; the source gives copyright 2026, not a publication day.
 date: "2026-10-17T00:00:00Z"
-book_updated: "2026-12-24T17:04:38+09:00"
+book_updated: "2026-12-24T17:09:34+09:00"
 external_link: ""
 image:
   caption: ""
@@ -115,7 +115,7 @@ The text and the code are only the beginning. Each of the 21 chapters now comes 
 - **[AI Gemini Notebook](https://quarcs-lab.github.io/macro102-hub/tutors.html).** This shared notebook has the 21 chapters as its sources. It answers your questions from them, with citations to check. You need a Google account to use it.
 - **[For AI](https://quarcs-lab.github.io/macro102-hub/for-ai.html).** This page connects ChatGPT, Claude and other assistants to the book, so they answer through its chapters and models first.
 
-The [companion website](https://quarcs-lab.github.io/macro102-hub/) gathers these materials in one place. Its home page is also in Spanish and Japanese. AI tools helped to make many of them. The preface explains which tools and how they were used.
+The [companion website](https://quarcs-lab.github.io/macro102-hub/) gathers these materials in one place. Its home page is also in Spanish and Japanese. AI tools helped to make many of the materials, and the preface explains which tools and how they were used.
 
 ## How to work through a chapter
 
@@ -123,7 +123,9 @@ The [companion website](https://quarcs-lab.github.io/macro102-hub/) gathers thes
 2. Follow the **notebook** link to Google Colab and choose **Runtime → Run all**. Run the code, change parameters and try the exercises. The main chapters require no local installation.
 3. Use the chapter’s **slides** for a lecture or a structured review of the same material. The links below open the actual chapter decks.
 4. Compare the model’s predictions with the data and explain what changed.
-5. Take the **quiz**: first the practice set, then the exam set. If you are new to Python, begin with Appendix A; use Appendix C when you need a mathematics refresher.
+5. Take the **quiz**: first the practice set, then the exam set.
+
+If you are new to Python, begin with Appendix A; use Appendix C when you need a mathematics refresher.
 
 ## Chapters and their materials
 

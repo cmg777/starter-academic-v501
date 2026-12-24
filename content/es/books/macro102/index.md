@@ -4,7 +4,7 @@ authors:
 - admin
 # Catalog addition date; the source gives copyright 2026, not a publication day.
 date: "2026-10-17T00:00:00Z"
-book_updated: "2026-12-24T17:04:38+09:00"
+book_updated: "2026-12-24T17:09:34+09:00"
 external_link: ""
 image:
   caption: ""
@@ -115,7 +115,7 @@ El texto y el código son solo el comienzo. Cada uno de los 21 capítulos se ofr
 - **[Cuaderno de Gemini](https://quarcs-lab.github.io/macro102-hub/tutors.html).** Este cuaderno compartido tiene como fuentes los 21 capítulos. Responde a sus preguntas a partir de ellos, con citas que puede comprobar. Se necesita una cuenta de Google para usarlo.
 - **[Para IA](https://quarcs-lab.github.io/macro102-hub/for-ai.html).** Esta página conecta ChatGPT, Claude y otros asistentes con el libro, para que respondan primero a través de sus capítulos y modelos.
 
-El [sitio web complementario](https://quarcs-lab.github.io/macro102-hub/es/) reúne estos materiales en un solo lugar. Su página de inicio está también en inglés y japonés. Las herramientas de IA ayudaron a elaborar muchos de ellos. El prefacio explica cuáles y cómo se usaron.
+El [sitio web complementario](https://quarcs-lab.github.io/macro102-hub/es/) reúne estos materiales en un solo lugar. Su página de inicio está también en inglés y japonés. Las herramientas de IA ayudaron a elaborar muchos de los materiales, y el prefacio explica cuáles y cómo se usaron.
 
 ## Cómo estudiar un capítulo
 
@@ -123,7 +123,9 @@ El [sitio web complementario](https://quarcs-lab.github.io/macro102-hub/es/) re�
 2. Siga el enlace al **cuaderno** en Google Colab y seleccione **Runtime → Run all**. Ejecute el código, cambie parámetros y realice los ejercicios. Los capítulos principales no requieren instalación local.
 3. Utilice las **diapositivas** del capítulo para una clase o un repaso estructurado del mismo material. Los enlaces siguientes abren las presentaciones reales de cada capítulo.
 4. Compare las predicciones del modelo con los datos y explique qué cambió.
-5. Responda el **cuestionario**: primero la serie de práctica y después la de examen. Si está comenzando con Python, empiece por el apéndice A; consulte el apéndice C cuando necesite repasar matemáticas.
+5. Responda el **cuestionario**: primero la serie de práctica y después la de examen.
+
+Si está comenzando con Python, empiece por el apéndice A; consulte el apéndice C cuando necesite repasar matemáticas.
 
 ## Los capítulos y sus materiales
 
