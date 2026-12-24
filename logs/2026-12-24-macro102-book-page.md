@@ -7,7 +7,7 @@ Brought the page (`content/books/macro102/`, EN/ES/JA) up to date with the book 
   and interactive slides, quizzes, Data Apps and Figure Apps, the AI Gemini Notebook and the For AI page.
 - New items for the PWT/WEO/GMD Snapshots, Bolivia in the Data, the Macro Digest and the Macro Tracker.
 - Buttons: added AI Videos, AI Gemini Notebook, For AI, Macro Digest and Macro Tracker.
-- Chapter tables: added Video, Podcast and Quiz columns.
+- Chapter tables: added a column with the video, the podcast and the quiz.
 - `book_updated` set to the time of this update.
 
 ## Fixed
