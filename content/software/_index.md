@@ -1,6 +1,6 @@
 ---
 title: "Software"
-subtitle: "Open-source Python packages for regional, spatial and panel-data analysis."
+subtitle: "Open-source Python packages for regional, spatial and panel-data analysis, and for teaching macroeconomics."
 cms_exclude: true
 icon: cube
 filters:
@@ -15,4 +15,6 @@ filters:
         label: "Panel data"
       - value: causal
         label: "Causal inference"
+      - value: macroeconomics
+        label: "Macroeconomics"
 ---

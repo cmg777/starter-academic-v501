@@ -1,6 +1,6 @@
 ---
 title: "ソフトウェア"
-subtitle: "地域・空間・パネルデータ分析のためのオープンソースPythonパッケージ。"
+subtitle: "地域・空間・パネルデータ分析と、マクロ経済学の教育のためのオープンソースPythonパッケージ。"
 cms_exclude: true
 icon: cube
 filters:
@@ -15,4 +15,6 @@ filters:
         label: "パネルデータ"
       - value: causal
         label: "因果推論"
+      - value: macroeconomics
+        label: "マクロ経済学"
 ---
