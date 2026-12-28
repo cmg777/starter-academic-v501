@@ -4,7 +4,7 @@ authors:
 - admin
 # Catalog addition date; the source gives copyright 2026, not a publication day.
 date: "2026-10-17T00:00:00Z"
-book_updated: "2026-12-24T17:13:52+09:00"
+book_updated: "2026-12-28T22:15:09+09:00"
 external_link: ""
 image:
   caption: ""
@@ -65,7 +65,7 @@ links:
     url: "https://quarcs-lab.github.io/macro102-site/apps/gmd-snapshots.html"
     icon_pack: fas
     icon: camera
-  - name: "Figure Apps"
+  - name: "Model Apps"
     url: "https://quarcs-lab.github.io/macro102-hub/figure-apps.html"
     icon_pack: fas
     icon: sliders-h
@@ -111,7 +111,7 @@ The text and the code are only the beginning. Each of the 21 chapters now comes 
 - **[AI podcasts](https://quarcs-lab.github.io/macro102-hub/podcasts.html).** A host and an economist talk through the chapter in about 20 minutes, with a transcript to read along. The episodes are also in [Japanese](https://quarcs-lab.github.io/macro102-hub/podcasts-ja.html), each with a study page.
 - **Lecture slides and interactive slides.** Every chapter and appendix has a lecture deck with live charts. Every chapter also has a version with polls and other activities to answer from a phone or a computer.
 - **Quizzes.** The practice set explains each answer at once. The exam set has new questions, and a score of 80 percent earns a certificate.
-- **[Data Apps](https://quarcs-lab.github.io/macro102-hub/data-apps.html) and [Figure Apps](https://quarcs-lab.github.io/macro102-hub/figure-apps.html).** These pages hold the interactive charts of the chapters without any code. Every chapter has a Data App, and 17 chapters have a Figure App for their models.
+- **[Data Apps](https://quarcs-lab.github.io/macro102-hub/data-apps.html) and [Model Apps](https://quarcs-lab.github.io/macro102-hub/figure-apps.html).** These pages hold the interactive charts of the chapters without any code. Every chapter has a Data App, and 17 chapters have a Model App.
 - **[AI Gemini Notebook](https://quarcs-lab.github.io/macro102-hub/tutors.html).** This shared notebook has the 21 chapters as its sources. It answers your questions from them, with citations to check. You need a Google account to use it.
 - **[For AI](https://quarcs-lab.github.io/macro102-hub/for-ai.html).** This page connects ChatGPT, Claude and other assistants to the book, so they answer through its chapters and models first.
 
