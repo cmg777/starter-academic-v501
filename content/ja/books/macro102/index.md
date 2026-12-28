@@ -4,7 +4,7 @@ authors:
 - admin
 # Catalog addition date; the source gives copyright 2026, not a publication day.
 date: "2026-10-17T00:00:00Z"
-book_updated: "2026-12-24T17:13:52+09:00"
+book_updated: "2026-12-28T22:15:09+09:00"
 external_link: ""
 image:
   caption: ""
@@ -65,7 +65,7 @@ links:
     url: "https://quarcs-lab.github.io/macro102-site/apps/gmd-snapshots.html"
     icon_pack: fas
     icon: camera
-  - name: "図表アプリ"
+  - name: "モデルアプリ"
     url: "https://quarcs-lab.github.io/macro102-hub/figure-apps.html"
     icon_pack: fas
     icon: sliders-h
@@ -111,7 +111,7 @@ links:
 - **[AIポッドキャスト](https://quarcs-lab.github.io/macro102-hub/podcasts.html)。** 司会者と経済学者が約20分で章の内容を語り合います。文字起こしを読みながら聴けます。[日本語版](https://quarcs-lab.github.io/macro102-hub/podcasts-ja.html)もあり、各回に学習ページが付いています。
 - **講義スライドと対話型スライド。** すべての章と付録に、操作できる図を含む講義スライドがあります。各章には、スマートフォンやパソコンから投票などの活動に参加できる対話型スライドもあります。
 - **クイズ。** 練習問題ではすぐに解説を読めます。試験問題は別の新しい問題で、80パーセント以上の得点で修了証を得られます。
-- **[データアプリ](https://quarcs-lab.github.io/macro102-hub/data-apps.html)と[図表アプリ](https://quarcs-lab.github.io/macro102-hub/figure-apps.html)。** 各章の対話型の図を、コードなしで操作できるページです。データアプリは全章に、モデルの図表アプリは17の章にあります。
+- **[データアプリ](https://quarcs-lab.github.io/macro102-hub/data-apps.html)と[モデルアプリ](https://quarcs-lab.github.io/macro102-hub/figure-apps.html)。** 各章の対話型の図を、コードなしで操作できるページです。データアプリは全章に、モデルアプリは17の章にあります。
 - **[AI Gemini Notebook](https://quarcs-lab.github.io/macro102-hub/tutors.html)。** 全21章を情報源とする共有ノートブックです。質問すると、本書の内容に基づいて、確認できる引用付きで答えます。利用にはGoogleアカウントが必要です。
 - **[AI連携（For AI）](https://quarcs-lab.github.io/macro102-hub/for-ai.html)。** ChatGPTやClaudeなどのAIアシスタントを本書につなぐページです。アシスタントは、まず本書の章とモデルに沿って答えます。
 
