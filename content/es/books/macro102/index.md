@@ -65,7 +65,7 @@ links:
     url: "https://quarcs-lab.github.io/macro102-site/apps/gmd-snapshots.html"
     icon_pack: fas
     icon: camera
-  - name: "Apps de figuras"
+  - name: "Apps de modelos"
     url: "https://quarcs-lab.github.io/macro102-hub/figure-apps.html"
     icon_pack: fas
     icon: sliders-h
@@ -115,7 +115,7 @@ El texto y el código son solo el comienzo. Cada uno de los 21 capítulos se ofr
 - **[Pódcasts de IA](https://quarcs-lab.github.io/macro102-hub/podcasts.html).** Un presentador y un economista conversan sobre el capítulo durante unos 20 minutos, con una transcripción para seguir la lectura. Los episodios también están en [japonés](https://quarcs-lab.github.io/macro102-hub/podcasts-ja.html), cada uno con su página de estudio.
 - **Diapositivas de clase y diapositivas interactivas.** Cada capítulo y cada apéndice tiene una presentación con gráficos interactivos. Cada capítulo tiene además una versión con encuestas y otras actividades para responder desde un teléfono o una computadora.
 - **Cuestionarios.** La serie de práctica explica cada respuesta de inmediato. La serie de examen tiene preguntas nuevas, y un puntaje de 80 por ciento otorga un certificado.
-- **[Apps de datos](https://quarcs-lab.github.io/macro102-hub/data-apps.html) y [Apps de figuras](https://quarcs-lab.github.io/macro102-hub/figure-apps.html).** Estas páginas reúnen los gráficos interactivos de los capítulos sin mostrar código. Cada capítulo tiene una app de datos, y 17 capítulos tienen una app de figuras para sus modelos.
+- **[Apps de datos](https://quarcs-lab.github.io/macro102-hub/data-apps.html) y [Apps de modelos](https://quarcs-lab.github.io/macro102-hub/figure-apps.html).** Estas páginas reúnen los gráficos interactivos de los capítulos sin mostrar código. Cada capítulo tiene una app de datos, y 17 capítulos tienen una app de modelos.
 - **[Cuaderno de Gemini](https://quarcs-lab.github.io/macro102-hub/tutors.html).** Este cuaderno compartido tiene como fuentes los 21 capítulos. Responde a sus preguntas a partir de ellos, con citas que puede comprobar. Se necesita una cuenta de Google para usarlo.
 - **[Para IA](https://quarcs-lab.github.io/macro102-hub/for-ai.html).** Esta página conecta ChatGPT, Claude y otros asistentes con el libro, para que respondan primero a través de sus capítulos y modelos.
 
