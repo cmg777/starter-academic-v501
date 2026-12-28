@@ -4,7 +4,7 @@ authors:
 - admin
 # Catalog addition date; the source gives copyright 2026, not a publication day.
 date: "2026-10-17T00:00:00Z"
-book_updated: "2026-12-24T17:13:52+09:00"
+book_updated: "2026-12-29T06:36:37+09:00"
 external_link: ""
 image:
   caption: ""
@@ -69,6 +69,10 @@ links:
     url: "https://quarcs-lab.github.io/macro102-hub/figure-apps.html"
     icon_pack: fas
     icon: sliders-h
+  - name: "Pythonライブラリ"
+    url: "https://quarcs-lab.github.io/pymacro102/"
+    icon_pack: fab
+    icon: python
   - name: "Spotify番組"
     url: "https://open.spotify.com/show/5MpdN8gos8te393uEr4ooK"
     icon_pack: fab
@@ -99,7 +103,7 @@ links:
 - **データを調べる。** 個々の観測値を確認し、期間を拡大し、国や変数を比較できます。FRED、世界銀行、IMF、OECD、Penn World Tableなどの公開データを使い、付録Bでは自分でデータを取得する方法を学びます。
 - **さまざまな国の経済を調べる。** [PWT Snapshots](https://quarcs-lab.github.io/macro102-site/apps/pwt-snapshots.html)、[WEO Snapshots](https://quarcs-lab.github.io/macro102-site/apps/weo-snapshots.html)、[GMD Snapshots](https://quarcs-lab.github.io/macro102-site/apps/gmd-snapshots.html)は、ほぼすべての国の長期、短期、そして記録に残る歴史をグラフで示します。[Bolivia in the Data](https://quarcs-lab.github.io/macro102-site/apps/bolivia-data.html)では、発展途上国の一例としてボリビアを描いた状態で、本書のデータの図を開けます。
 - **変化する経済を追う。** 毎週更新の[Macro Digest](https://quarcs-lab.github.io/macro102-hub/digest.html)は、最近のニュースを本書のモデルで読み解きます。[Macro Tracker](https://quarcs-lab.github.io/macro102-hub/tracker.html)は、米国、ユーロ圏、日本、中国、ボリビア、チリの最近の指標をグラフで示します。
-- **モデルを操作する。** スライダーでパラメーターを変更し、ショックを加え、Pythonで方程式を編集できます。生産と成長、労働市場とインフレ、金融政策、金融危機、国内経済と国際経済のつながりを探究します。
+- **モデルを操作する。** スライダーでパラメーターを変更し、ショックを加え、Pythonで方程式を編集できます。生産と成長、労働市場とインフレ、金融政策、金融危機、国内経済と国際経済のつながりを探究します。Pythonライブラリ[pymacro102](https://quarcs-lab.github.io/pymacro102/)では、本書の主なモデルを関数として利用できます。1行のコードで対話型の図を描くことも、方程式を自分で入力することもできます。
 - **論拠とコードを一緒に理解する。** 各章では仮定から予測までモデルを組み立て、図ごとに目的・描画コード・読み取るべき点を示します。「Your turn」の課題ではデータやモデルを変更し、結果を解釈します。
 - **AIを批判的に活用する。** AIはコードの説明や修正に役立ちますが、動くプログラムでも経済的な問いを取り違えていることがあります。序文では、出力を確かめ、データから得られる根拠を自分で判断することを勧めています。
 

@@ -4,7 +4,7 @@ authors:
 - admin
 # Catalog addition date; the source gives copyright 2026, not a publication day.
 date: "2026-10-17T00:00:00Z"
-book_updated: "2026-12-24T17:13:52+09:00"
+book_updated: "2026-12-29T06:36:37+09:00"
 external_link: ""
 image:
   caption: ""
@@ -69,6 +69,10 @@ links:
     url: "https://quarcs-lab.github.io/macro102-hub/figure-apps.html"
     icon_pack: fas
     icon: sliders-h
+  - name: "Python Library"
+    url: "https://quarcs-lab.github.io/pymacro102/"
+    icon_pack: fab
+    icon: python
   - name: "Spotify Show"
     url: "https://open.spotify.com/show/5MpdN8gos8te393uEr4ooK"
     icon_pack: fab
@@ -99,7 +103,7 @@ The point is to learn from both a model’s successes and its limits. The Solow 
 - **Investigate the data.** Hover over observations, zoom into a period, compare countries and change variables. Public data sources include FRED, the World Bank, the IMF, the OECD and the Penn World Table; Appendix B explains how to retrieve data yourself.
 - **Look up any economy.** The [PWT Snapshots](https://quarcs-lab.github.io/macro102-site/apps/pwt-snapshots.html), [WEO Snapshots](https://quarcs-lab.github.io/macro102-site/apps/weo-snapshots.html) and [GMD Snapshots](https://quarcs-lab.github.io/macro102-site/apps/gmd-snapshots.html) chart the long run, the short run and the recorded history of almost any country. [Bolivia in the Data](https://quarcs-lab.github.io/macro102-site/apps/bolivia-data.html) opens the data charts of the book with one developing economy already drawn.
 - **Follow the economy as it changes.** The weekly [Macro Digest](https://quarcs-lab.github.io/macro102-hub/digest.html) reads recent news through the models of the book. The [Macro Tracker](https://quarcs-lab.github.io/macro102-hub/tracker.html) charts recent indicators for the United States, the euro area, Japan, China, Bolivia and Chile.
-- **Operate the models.** Move sliders to change parameters, introduce a shock or edit an equation in Python. Explore production and growth, the labor market and inflation, monetary policy, financial crises, and the links between domestic and international economies.
+- **Operate the models.** Move sliders to change parameters, introduce a shock or edit an equation in Python. Explore production and growth, the labor market and inflation, monetary policy, financial crises, and the links between domestic and international economies. The Python library [pymacro102](https://quarcs-lab.github.io/pymacro102/) offers the main models of the book as ready-made functions: one line of code draws an interactive graph, and you can also type the equations yourself.
 - **See the reasoning and the code together.** Chapters build a model from assumptions to predictions, then walk through figures with a purpose, the code that produces them and guidance on what to notice. “Your turn” exercises invite you to change the data or model and interpret the result.
 - **Use AI critically.** An assistant can help explain or modify code, but a program that runs can still answer the wrong economic question. The preface asks readers to check the output and judge the evidence themselves.
 
