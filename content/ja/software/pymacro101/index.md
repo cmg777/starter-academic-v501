@@ -27,6 +27,10 @@ links:
     url: "https://quarcs-lab.github.io/pymacro101/models/"
     icon_pack: fas
     icon: layer-group
+  - name: "実際のデータ"
+    url: "https://quarcs-lab.github.io/pymacro101/facts/gallery.html"
+    icon_pack: fas
+    icon: chart-line
   - name: "教員向け"
     url: "https://quarcs-lab.github.io/pymacro101/teachers.html"
     icon_pack: fas
@@ -45,7 +49,7 @@ links:
     icon: github
 
 # Update with each new version of pymacro101 (the same lines as in content/software/pymacro101):
-#   1. the numbers of models and lessons, in the first paragraph
+#   1. the numbers of models, lessons, and data functions, in the first paragraph and in "Real data"
 #   2. the version and the commit, in "Installation"
 #   3. the PyPI button and "pip install pymacro101", once the library is on PyPI
 
@@ -56,11 +60,15 @@ url_video: ""
 
 **動かして学ぶマクロ経済モデルを、Pythonで。**
 
-`pymacro101` は、マクロ経済学の入門コースのためのPythonライブラリです。どのグラフにも、モデルの数値ごとにスライダーが付いています。学生は経済を動かし、何が起こるかを観察します。このライブラリには、**20のモデル**、**19のレッスン**、そして実際の国々のデータが収められています。すべてのレッスンはGoogle Colabで開きます。必要なのはブラウザだけで、Pythonの経験は要りません。なお、レッスンとウェブサイトは英語です。
+`pymacro101` は、マクロ経済学の入門コースのためのPythonライブラリです。どのグラフにも、モデルの数値ごとにスライダーが付いています。学生は経済を動かし、何が起こるかを観察します。このライブラリには、**20のモデル**、**20のレッスン**、そして**実際の国々のデータを扱う49の関数**が収められています。すべてのレッスンはGoogle Colabで開きます。必要なのはブラウザだけで、Pythonの経験は要りません。なお、レッスンとウェブサイトは英語です。
 
 ## まず経済学を発見する
 
 各レッスンは、方程式ではなく、問いや短い物語から始まります。学生はまず、何が起こるかを**予測**します。次に、スライダーまたは1行のコードで**試し**ます。最後に、答えを自分の予測と**比べ**ます。こうして、方程式を学ぶ前に経済学を発見できます。
+
+## 変化を1ステップずつ見る
+
+ほとんどのモデルでは、変化を[ステップごと](https://quarcs-lab.github.io/pymacro101/graphs-and-tables.html#steps)に説明することもできます。学生はスライダーを1つ動かし、**Step by step**、続いて **Next** を押します。すると、線のシフト、線に沿った動き、新しい均衡などが、1つずつグラフに示されます。年を追うモデルでは、ステップは1年ごとに続きます。こうして学生は、結果だけでなく、経済がそこに至るまでの道筋も確認できます。
 
 ## 2つの使い方
 
@@ -74,7 +82,7 @@ url_video: ""
 
 **[はじめの一歩](https://quarcs-lab.github.io/pymacro101/lessons/start-here.html)**：経済についての4つの大きな問いと、国が1年間に生産するもの。
 
-**[長期の成長](https://quarcs-lab.github.io/pymacro101/lessons/try-the-production-model.html)**：生産、貯蓄、アイデア。なぜ豊かな国があるのでしょうか。ほかの国は追いつけるのでしょうか。
+**[長期の成長](https://quarcs-lab.github.io/pymacro101/lessons/try-the-production-model.html)**：生産、貯蓄、アイデア。なぜ豊かな国があるのでしょうか。ほかの国は追いつけるのでしょうか。[連動する4つのグラフの物語](https://quarcs-lab.github.io/pymacro101/lessons/boats-or-ideas.html)では、船とアイデアのどちらの贈り物が長く役立つかを考えます。
 
 **[雇用・貨幣・物価](https://quarcs-lab.github.io/pymacro101/lessons/try-the-model-of-jobs.html)**：失業、賃金、ローン、インフレーション。
 
@@ -86,7 +94,7 @@ url_video: ""
 
 **[経済全体](https://quarcs-lab.github.io/pymacro101/lessons/run-the-whole-economy.html)**：すべての部分を1つにまとめ、ゲームも用意しています。学生は20年間、中央銀行の役を務めます。毎年、新しいニュースが届きます。
 
-**[実際のデータ](https://quarcs-lab.github.io/pymacro101/data.html)**：Penn World Table、Maddison Project Database、世界開発指標（World Development Indicators）などの公開データとモデルを並べて比べられます。
+**[実際のデータ](https://quarcs-lab.github.io/pymacro101/facts/)**：インフレーションから通貨危機まで、テーマごとに1つの関数があります。学生は国と年を選びます。[ギャラリー](https://quarcs-lab.github.io/pymacro101/facts/gallery.html)では、49のグラフをすべて見られます。データは、Penn World Table、Maddison Project Database、世界開発指標（World Development Indicators）などの[公開データ](https://quarcs-lab.github.io/pymacro101/data.html)に基づいています。
 
 ## 使用例
 
@@ -96,6 +104,12 @@ url_video: ""
 import pymacro101 as pm
 
 pm.saving(k=1).plot()   # saving, wear, and the way to the resting point
+```
+
+数値を1つ変えると、その後に起こることをグラフが説明します。
+
+```python
+pm.saving(k=1).change(s=0.3).plot(steps=True)   # people save more: what happens next?
 ```
 
 同じモデルを自分で書き、各ステップを確認します。
@@ -116,19 +130,24 @@ islandia.steps()
 実際の国々を見たり、中央銀行になったりできます。
 
 ```python
-pm.growth(country="South Korea", other="Ghana").plot()   # income since 1870
-pm.economy(surprises=7).plot("game")                     # 20 years as the central bank
+# inflation in three countries
+pm.facts.inflation(["Bolivia", "Peru", "Japan"], since=1992).plot()
+
+# 20 years as the central bank
+pm.economy(surprises=7).plot("game")
 ```
+
+どの関数にも、[リファレンス](https://quarcs-lab.github.io/pymacro101/reference/)のページと専用の短いColabノートブックがあります。
 
 ## インストール
 
 Google Colabでは、お使いのコンピュータに何もインストールする必要はありません。各レッスンの最初のセルがライブラリを読み込みます。ご自身のコンピュータで使う場合は、Python 3.11以上が必要です。
 
 ```bash
-pip install git+https://github.com/quarcs-lab/pymacro101@e2e29b58f002ceda820690929f2d6f55cb8f2bc4
+pip install git+https://github.com/quarcs-lab/pymacro101@f24b053172c3ce775870bf95934194e3548098d5
 ```
 
-このコマンドは、すべてのレッスンが読み込むものと同じバージョン0.24.0をインストールします。そのため、授業で使うグラフの数値は変わりません。最新版を使う場合は、`@` とそれ以降をすべて省いてください。
+このコマンドは、すべてのレッスンが読み込むものと同じバージョン0.26.0をインストールします。そのため、授業で使うグラフの数値は変わりません。最新版を使う場合は、`@` とそれ以降をすべて省いてください。
 
 ## 授業での活用
 

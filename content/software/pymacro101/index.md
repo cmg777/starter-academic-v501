@@ -27,6 +27,10 @@ links:
     url: "https://quarcs-lab.github.io/pymacro101/models/"
     icon_pack: fas
     icon: layer-group
+  - name: "Real Data"
+    url: "https://quarcs-lab.github.io/pymacro101/facts/gallery.html"
+    icon_pack: fas
+    icon: chart-line
   - name: "For Teachers"
     url: "https://quarcs-lab.github.io/pymacro101/teachers.html"
     icon_pack: fas
@@ -45,7 +49,7 @@ links:
     icon: github
 
 # Update with each new version of pymacro101 (also in content/es and content/ja):
-#   1. the numbers of models and lessons, in the first paragraph
+#   1. the numbers of models, lessons, and data functions, in the first paragraph and in "Real data"
 #   2. the version and the commit, in "Installation"
 #   3. the PyPI button and "pip install pymacro101", once the library is on PyPI
 
@@ -56,11 +60,15 @@ url_video: ""
 
 **Macroeconomic models that you can move, in Python.**
 
-`pymacro101` is a Python library for a first course in macroeconomics. Every graph has a slider for each number of the model, so students move an economy and watch what happens. The library brings together **20 models**, **19 lessons**, and data from real countries. All lessons open in Google Colab. Students need only a browser, and no experience with Python.
+`pymacro101` is a Python library for a first course in macroeconomics. Every graph has a slider for each number of the model, so students move an economy and watch what happens. The library brings together **20 models**, **20 lessons**, and **49 functions with data from real countries**. All lessons open in Google Colab. Students need only a browser, and no experience with Python.
 
 ## Discover the economics first
 
 Each lesson begins with a question or a small story, not with an equation. Students first **predict** what will happen. Then they **try** it, with a slider or with one line of code. At the end, they **compare** the answer with their prediction. In this way, they can discover the economics before they study the equations.
+
+## See each step of a change
+
+Most models can also explain a change [step by step](https://quarcs-lab.github.io/pymacro101/graphs-and-tables.html#steps). Students move one slider, press **Step by step**, and then press **Next**. The graph shows one step at a time, such as a line shift, a movement along a line, and the new equilibrium. When a model has years, the steps continue year by year. So students see the result, and they also see how the economy arrives there.
 
 ## Two ways to work
 
@@ -74,7 +82,7 @@ Each model comes in two forms. Both give the same numbers and the same graphs.
 
 **[First steps](https://quarcs-lab.github.io/pymacro101/lessons/start-here.html)**: four big questions about the economy, and what a country produces in one year.
 
-**[Growth in the long run](https://quarcs-lab.github.io/pymacro101/lessons/try-the-production-model.html)**: production, saving, and ideas. Why are some countries rich, and can the others catch up?
+**[Growth in the long run](https://quarcs-lab.github.io/pymacro101/lessons/try-the-production-model.html)**: production, saving, and ideas. Why are some countries rich, and can the others catch up? A [story in four linked graphs](https://quarcs-lab.github.io/pymacro101/lessons/boats-or-ideas.html) asks which gift lasts longer, boats or ideas.
 
 **[Jobs, money, and prices](https://quarcs-lab.github.io/pymacro101/lessons/try-the-model-of-jobs.html)**: unemployment, wages, loans, and inflation.
 
@@ -86,7 +94,7 @@ Each model comes in two forms. Both give the same numbers and the same graphs.
 
 **[The whole economy](https://quarcs-lab.github.io/pymacro101/lessons/run-the-whole-economy.html)**: all parts together, with a game. The student is the central bank for 20 years, and news arrives each year.
 
-**[Real data](https://quarcs-lab.github.io/pymacro101/data.html)**: the models stand beside data from public sources, such as the Penn World Table, the Maddison Project Database, and the World Development Indicators.
+**[Real data](https://quarcs-lab.github.io/pymacro101/facts/)**: one function for each topic, from inflation to currency crises. Students choose the countries and the years. A [gallery](https://quarcs-lab.github.io/pymacro101/facts/gallery.html) shows all 49 graphs. The data come from [public sources](https://quarcs-lab.github.io/pymacro101/data.html), such as the Penn World Table, the Maddison Project Database, and the World Development Indicators.
 
 ## At a glance
 
@@ -96,6 +104,12 @@ Draw a model in one line, and then move its sliders:
 import pymacro101 as pm
 
 pm.saving(k=1).plot()   # saving, wear, and the way to the resting point
+```
+
+Change one number, and let the graph explain what follows:
+
+```python
+pm.saving(k=1).change(s=0.3).plot(steps=True)   # people save more: what happens next?
 ```
 
 Write the same model yourself, and see each step:
@@ -116,19 +130,24 @@ islandia.steps()
 Look at real countries, or become the central bank:
 
 ```python
-pm.growth(country="South Korea", other="Ghana").plot()   # income since 1870
-pm.economy(surprises=7).plot("game")                     # 20 years as the central bank
+# inflation in three countries
+pm.facts.inflation(["Bolivia", "Peru", "Japan"], since=1992).plot()
+
+# 20 years as the central bank
+pm.economy(surprises=7).plot("game")
 ```
+
+Each function has a page in the [reference](https://quarcs-lab.github.io/pymacro101/reference/), with a small Colab notebook of its own.
 
 ## Installation
 
 In Google Colab, there is nothing to install on your computer. The first cell of each lesson loads the library. On your own computer, you need Python 3.11 or newer:
 
 ```bash
-pip install git+https://github.com/quarcs-lab/pymacro101@e2e29b58f002ceda820690929f2d6f55cb8f2bc4
+pip install git+https://github.com/quarcs-lab/pymacro101@f24b053172c3ce775870bf95934194e3548098d5
 ```
 
-This command installs version 0.24.0, the same version that all lessons load. So the graphs of a course keep their numbers. For the newest version, leave out the `@` and everything after it.
+This command installs version 0.26.0, the same version that all lessons load. So the graphs of a course keep their numbers. For the newest version, leave out the `@` and everything after it.
 
 ## In the classroom
 

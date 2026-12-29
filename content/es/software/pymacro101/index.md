@@ -27,6 +27,10 @@ links:
     url: "https://quarcs-lab.github.io/pymacro101/models/"
     icon_pack: fas
     icon: layer-group
+  - name: "Datos reales"
+    url: "https://quarcs-lab.github.io/pymacro101/facts/gallery.html"
+    icon_pack: fas
+    icon: chart-line
   - name: "Para docentes"
     url: "https://quarcs-lab.github.io/pymacro101/teachers.html"
     icon_pack: fas
@@ -45,7 +49,7 @@ links:
     icon: github
 
 # Update with each new version of pymacro101 (the same lines as in content/software/pymacro101):
-#   1. the numbers of models and lessons, in the first paragraph
+#   1. the numbers of models, lessons, and data functions, in the first paragraph and in "Real data"
 #   2. the version and the commit, in "Installation"
 #   3. the PyPI button and "pip install pymacro101", once the library is on PyPI
 
@@ -56,11 +60,15 @@ url_video: ""
 
 **Modelos macroeconómicos que usted puede mover, en Python.**
 
-`pymacro101` es una biblioteca de Python para un primer curso de macroeconomía. Cada gráfico tiene un control deslizante para cada número del modelo, de modo que los estudiantes mueven una economía y observan lo que ocurre. La biblioteca reúne **20 modelos**, **19 lecciones** y datos de países reales. Todas las lecciones se abren en Google Colab. Los estudiantes solo necesitan un navegador, y ninguna experiencia con Python. Las lecciones y el sitio web están en inglés.
+`pymacro101` es una biblioteca de Python para un primer curso de macroeconomía. Cada gráfico tiene un control deslizante para cada número del modelo, de modo que los estudiantes mueven una economía y observan lo que ocurre. La biblioteca reúne **20 modelos**, **20 lecciones** y **49 funciones con datos de países reales**. Todas las lecciones se abren en Google Colab. Los estudiantes solo necesitan un navegador, y ninguna experiencia con Python. Las lecciones y el sitio web están en inglés.
 
 ## Primero, descubrir la economía
 
 Cada lección comienza con una pregunta o una pequeña historia, no con una ecuación. Los estudiantes primero **predicen** lo que ocurrirá. Luego lo **prueban**, con un control deslizante o con una línea de código. Al final, **comparan** la respuesta con su predicción. De este modo, pueden descubrir la economía antes de estudiar las ecuaciones.
+
+## Ver cada paso de un cambio
+
+La mayoría de los modelos también puede explicar un cambio [paso a paso](https://quarcs-lab.github.io/pymacro101/graphs-and-tables.html#steps). Los estudiantes mueven un control deslizante, pulsan **Step by step** y luego **Next**. El gráfico muestra un paso a la vez, como el desplazamiento de una curva, el movimiento a lo largo de una curva y el nuevo equilibrio. Cuando un modelo tiene años, los pasos continúan año tras año. Así, los estudiantes ven el resultado, y también ven cómo llega la economía hasta allí.
 
 ## Dos formas de trabajar
 
@@ -74,7 +82,7 @@ Cada modelo se presenta en dos formas. Ambas dan los mismos números y los mismo
 
 **[Primeros pasos](https://quarcs-lab.github.io/pymacro101/lessons/start-here.html)**: cuatro grandes preguntas sobre la economía, y lo que un país produce en un año.
 
-**[Crecimiento a largo plazo](https://quarcs-lab.github.io/pymacro101/lessons/try-the-production-model.html)**: producción, ahorro e ideas. ¿Por qué algunos países son ricos, y pueden alcanzarlos los demás?
+**[Crecimiento a largo plazo](https://quarcs-lab.github.io/pymacro101/lessons/try-the-production-model.html)**: producción, ahorro e ideas. ¿Por qué algunos países son ricos, y pueden alcanzarlos los demás? Una [historia en cuatro gráficos conectados](https://quarcs-lab.github.io/pymacro101/lessons/boats-or-ideas.html) pregunta qué regalo dura más, los barcos o las ideas.
 
 **[Empleo, dinero y precios](https://quarcs-lab.github.io/pymacro101/lessons/try-the-model-of-jobs.html)**: desempleo, salarios, préstamos e inflación.
 
@@ -86,7 +94,7 @@ Cada modelo se presenta en dos formas. Ambas dan los mismos números y los mismo
 
 **[La economía completa](https://quarcs-lab.github.io/pymacro101/lessons/run-the-whole-economy.html)**: todas las partes juntas, con un juego. El estudiante es el banco central durante 20 años, y cada año llegan noticias.
 
-**[Datos reales](https://quarcs-lab.github.io/pymacro101/data.html)**: los modelos se comparan con datos de fuentes públicas, como la Penn World Table, la base de datos del Proyecto Maddison y los Indicadores del Desarrollo Mundial.
+**[Datos reales](https://quarcs-lab.github.io/pymacro101/facts/)**: una función para cada tema, desde la inflación hasta las crisis cambiarias. Los estudiantes eligen los países y los años. Una [galería](https://quarcs-lab.github.io/pymacro101/facts/gallery.html) muestra los 49 gráficos. Los datos provienen de [fuentes públicas](https://quarcs-lab.github.io/pymacro101/data.html), como la Penn World Table, la base de datos del Proyecto Maddison y los Indicadores del Desarrollo Mundial.
 
 ## De un vistazo
 
@@ -96,6 +104,12 @@ Dibuje un modelo en una línea y luego mueva sus controles deslizantes:
 import pymacro101 as pm
 
 pm.saving(k=1).plot()   # saving, wear, and the way to the resting point
+```
+
+Cambie un número y deje que el gráfico explique lo que sigue:
+
+```python
+pm.saving(k=1).change(s=0.3).plot(steps=True)   # people save more: what happens next?
 ```
 
 Escriba usted mismo el modelo y vea cada paso:
@@ -116,19 +130,24 @@ islandia.steps()
 Observe países reales, o conviértase en el banco central:
 
 ```python
-pm.growth(country="South Korea", other="Ghana").plot()   # income since 1870
-pm.economy(surprises=7).plot("game")                     # 20 years as the central bank
+# inflation in three countries
+pm.facts.inflation(["Bolivia", "Peru", "Japan"], since=1992).plot()
+
+# 20 years as the central bank
+pm.economy(surprises=7).plot("game")
 ```
+
+Cada función tiene una página en la [referencia](https://quarcs-lab.github.io/pymacro101/reference/), con su propio cuaderno breve de Colab.
 
 ## Instalación
 
 En Google Colab no hay nada que instalar en su computadora. La primera celda de cada lección carga la biblioteca. En su propia computadora necesita Python 3.11 o superior:
 
 ```bash
-pip install git+https://github.com/quarcs-lab/pymacro101@e2e29b58f002ceda820690929f2d6f55cb8f2bc4
+pip install git+https://github.com/quarcs-lab/pymacro101@f24b053172c3ce775870bf95934194e3548098d5
 ```
 
-Este comando instala la versión 0.24.0, la misma que cargan todas las lecciones. Así, los gráficos de un curso conservan sus números. Para obtener la versión más reciente, omita la `@` y todo lo que sigue.
+Este comando instala la versión 0.26.0, la misma que cargan todas las lecciones. Así, los gráficos de un curso conservan sus números. Para obtener la versión más reciente, omita la `@` y todo lo que sigue.
 
 ## En el aula
 
