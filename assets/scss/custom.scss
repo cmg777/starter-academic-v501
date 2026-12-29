@@ -1321,6 +1321,15 @@ body,
   margin-top: 0.6rem;
 }
 
+/* Two columns: center the last card when the number of courses is odd */
+@media (min-width: 768px) {
+  .course-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 0.75rem);
+  }
+}
+
 /* Mobile: single column */
 @media (max-width: 767.98px) {
   .course-grid {
