@@ -4,7 +4,7 @@ authors:
 - admin
 # Catalog addition date; the source gives copyright 2026, not a publication day.
 date: "2026-10-17T00:00:00Z"
-book_updated: "2026-12-29T06:36:37+09:00"
+book_updated: "2026-12-30T14:03:10+09:00"
 external_link: ""
 image:
   caption: ""
@@ -14,8 +14,8 @@ tags:
 - python
 - macroeconomics
 - data-science
-title: "Ciencia de datos y modelos macroeconómicos"
-subtitle: "Una guía en Python con apoyo de IA para la macroeconomía intermedia"
+title: "Macroeconomía intermedia"
+subtitle: "Un enfoque interactivo con Python"
 links:
   - name: "Sitio web"
     url: "https://quarcs-lab.github.io/macro102-hub"
@@ -79,9 +79,9 @@ links:
     icon: spotify
 ---
 
-¿Por qué ha mejorado tanto el nivel de vida y por qué algunos países siguen siendo mucho más ricos que otros? ¿Qué ocurre con la producción, el desempleo y la inflación durante una recesión? **Ciencia de datos y modelos macroeconómicos** aborda estas preguntas poniendo datos reales y modelos operativos al alcance del lector.
+¿Por qué ha mejorado tanto el nivel de vida y por qué algunos países siguen siendo mucho más ricos que otros? ¿Qué ocurre con la producción, el desempleo y la inflación durante una recesión? **Macroeconomía intermedia** aborda estas preguntas poniendo datos reales y modelos operativos al alcance del lector.
 
-Este libro abierto en línea de **Carlos Mendez**, cuyo título original es *Data Science and Macroeconomic Models: An AI-powered Python companion to intermediate macroeconomics*, acompaña con Python a *Macroeconomics* (2024), de Charles I. Jones. Sus **21 capítulos** siguen los títulos y el orden del texto de Jones, mientras que **nueve apéndices** avanzan desde las herramientas prácticas hasta el crecimiento económico y la estimación avanzada de modelos. Puede leer el razonamiento económico en Jones y después utilizar el cuaderno correspondiente para investigar la evidencia y explorar el modelo. Es un complemento independiente, con código y gráficos propios, sin afiliación ni respaldo del autor o de la editorial del texto.
+Este libro abierto en línea de **Carlos Mendez**, cuyo título original es *Intermediate Macroeconomics: An Interactive Python Approach*, acompaña con Python a *Macroeconomics* (2024), de Charles I. Jones. Sus **21 capítulos** siguen los títulos y el orden del texto de Jones, mientras que **nueve apéndices** avanzan desde las herramientas prácticas hasta el crecimiento económico y la estimación avanzada de modelos. Puede leer el razonamiento económico en Jones y después utilizar el cuaderno correspondiente para investigar la evidencia y explorar el modelo. Es un complemento independiente, con código y gráficos propios, sin afiliación ni respaldo del autor o de la editorial del texto.
 
 ## El ciclo del libro
 

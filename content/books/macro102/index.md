@@ -4,18 +4,18 @@ authors:
 - admin
 # Catalog addition date; the source gives copyright 2026, not a publication day.
 date: "2026-10-17T00:00:00Z"
-book_updated: "2026-12-29T06:36:37+09:00"
+book_updated: "2026-12-30T14:03:10+09:00"
 external_link: ""
 image:
   caption: ""
   focal_point: Smart
-summary: "Investigate economic growth, differences in prosperity, and business cycles with this Python companion to intermediate macroeconomics. Its 21 chapters and nine appendices combine real data, interactive models, computational notebooks, and lecture slides. Every chapter also has a video overview, an AI podcast, and a quiz. Change parameters, explore shocks, and compare model predictions with evidence to connect economic reasoning with hands-on analysis."
+summary: "Investigate economic growth, differences in prosperity, and business cycles with this interactive Python book on intermediate macroeconomics. Its 21 chapters and nine appendices combine real data, interactive models, computational notebooks, and lecture slides. Every chapter also has a video overview, an AI podcast, and a quiz. Change parameters, explore shocks, and compare model predictions with evidence to connect economic reasoning with hands-on analysis."
 tags:
 - python
 - macroeconomics
 - data-science
-title: "Data Science and Macroeconomic Models"
-subtitle: "An AI-powered Python companion to intermediate macroeconomics"
+title: "Intermediate Macroeconomics"
+subtitle: "An Interactive Python Approach"
 links:
   - name: "Website"
     url: "https://quarcs-lab.github.io/macro102-hub"
@@ -79,9 +79,9 @@ links:
     icon: spotify
 ---
 
-Why have living standards risen so much, and why are some countries still much richer than others? What happens to output, unemployment and inflation when an economy enters a downturn? **Data Science and Macroeconomic Models** approaches these questions by putting real data and working models in readers’ hands.
+Why have living standards risen so much, and why are some countries still much richer than others? What happens to output, unemployment and inflation when an economy enters a downturn? **Intermediate Macroeconomics** approaches these questions by putting real data and working models in readers’ hands.
 
-Written by **Carlos Mendez**, this open online book is subtitled *An AI-powered Python companion to intermediate macroeconomics*. It accompanies Charles I. Jones’s *Macroeconomics* (2024). Its **21 chapters** follow the textbook’s titles and order, while **nine appendices** progress from practical tools to economic growth and advanced model estimation. Read the economic reasoning in Jones, then use the matching notebook to investigate the evidence and operate the model yourself. The book is an independent companion, with its own code and figures, and is not affiliated with or endorsed by the textbook’s author or publisher.
+Written by **Carlos Mendez**, this open online book is subtitled *An Interactive Python Approach*. It accompanies Charles I. Jones’s *Macroeconomics* (2024). Its **21 chapters** follow the textbook’s titles and order, while **nine appendices** progress from practical tools to economic growth and advanced model estimation. Read the economic reasoning in Jones, then use the matching notebook to investigate the evidence and operate the model yourself. The book is an independent companion, with its own code and figures, and is not affiliated with or endorsed by the textbook’s author or publisher.
 
 ## The cycle of the book
 

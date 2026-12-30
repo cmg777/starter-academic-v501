@@ -4,7 +4,7 @@ authors:
 - admin
 # Catalog addition date; the source gives copyright 2026, not a publication day.
 date: "2026-10-17T00:00:00Z"
-book_updated: "2026-12-29T06:36:37+09:00"
+book_updated: "2026-12-30T14:03:10+09:00"
 external_link: ""
 image:
   caption: ""
@@ -14,8 +14,8 @@ tags:
 - python
 - macroeconomics
 - data-science
-title: "データサイエンスとマクロ経済モデル"
-subtitle: "AIを活用した中級マクロ経済学のためのPython実践ガイド"
+title: "中級マクロ経済学"
+subtitle: "インタラクティブなPythonアプローチ"
 links:
   - name: "ウェブサイト"
     url: "https://quarcs-lab.github.io/macro102-hub"
@@ -79,9 +79,9 @@ links:
     icon: spotify
 ---
 
-生活水準はなぜ大きく向上したのでしょうか。それでも国によって豊かさに大きな差があるのはなぜでしょうか。景気後退時に生産・失業・インフレはどう変わるのでしょうか。**データサイエンスとマクロ経済モデル**は、実際のデータと操作できるモデルを通して、これらの問いに取り組みます。
+生活水準はなぜ大きく向上したのでしょうか。それでも国によって豊かさに大きな差があるのはなぜでしょうか。景気後退時に生産・失業・インフレはどう変わるのでしょうか。**中級マクロ経済学**は、実際のデータと操作できるモデルを通して、これらの問いに取り組みます。
 
-**カルロス・メンデス**による本書の原題は *Data Science and Macroeconomic Models: An AI-powered Python companion to intermediate macroeconomics* です。Charles I. Jonesの *Macroeconomics*（2024年）をPythonで学ぶための無料公開のオンライン書籍で、**全21章**は同じ章題・順序を採用しています。さらに、**9つの付録**では実践的な基礎から経済成長、モデル推定の発展的な内容へと進みます。Jonesの教科書で経済的な論拠を学び、対応するノートブックでデータとモデルを自分で探究できます。本書は独自のコードと図を備えた独立した補助教材であり、教科書の著者・出版社との提携や公認はありません。
+**カルロス・メンデス**による本書の原題は *Intermediate Macroeconomics: An Interactive Python Approach* です。Charles I. Jonesの *Macroeconomics*（2024年）をPythonで学ぶための無料公開のオンライン書籍で、**全21章**は同じ章題・順序を採用しています。さらに、**9つの付録**では実践的な基礎から経済成長、モデル推定の発展的な内容へと進みます。Jonesの教科書で経済的な論拠を学び、対応するノートブックでデータとモデルを自分で探究できます。本書は独自のコードと図を備えた独立した補助教材であり、教科書の著者・出版社との提携や公認はありません。
 
 ## 本書の学習サイクル
 

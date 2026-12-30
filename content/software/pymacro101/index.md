@@ -155,7 +155,7 @@ Teachers can use one graph for five minutes, or a full lesson for one class. The
 
 ## A companion to two books
 
-The library belongs to **Introductory Macroeconomics: An Interactive Python Approach**, a book that is in preparation. It also draws [some model graphs](https://quarcs-lab.github.io/pymacro101/macro102.html) of [Data Science and Macroeconomic Models](/books/macro102/) with sliders. That book is the next step, for a course in intermediate macroeconomics.
+The library belongs to **Introductory Macroeconomics: An Interactive Python Approach**, a book that is in preparation. It also draws [some model graphs](https://quarcs-lab.github.io/pymacro101/macro102.html) of [Intermediate Macroeconomics](/books/macro102/) with sliders. That book is the next step, for a course in intermediate macroeconomics.
 
 ## Acknowledgement
 
