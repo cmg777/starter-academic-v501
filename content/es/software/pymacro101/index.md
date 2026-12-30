@@ -144,10 +144,10 @@ Cada función tiene una página en la [referencia](https://quarcs-lab.github.io/
 En Google Colab no hay nada que instalar en su computadora. La primera celda de cada lección carga la biblioteca. En su propia computadora necesita Python 3.11 o superior:
 
 ```bash
-pip install git+https://github.com/quarcs-lab/pymacro101@f24b053172c3ce775870bf95934194e3548098d5
+pip install git+https://github.com/quarcs-lab/pymacro101@1c6784c8de89ec0634bacf88ec7f5ebaf344eb2a
 ```
 
-Este comando instala la versión 0.26.0, la misma que cargan todas las lecciones. Así, los gráficos de un curso conservan sus números. Para obtener la versión más reciente, omita la `@` y todo lo que sigue.
+Este comando instala la versión 0.26.1, la misma que cargan todas las lecciones. Así, los gráficos de un curso conservan sus números. Para obtener la versión más reciente, omita la `@` y todo lo que sigue.
 
 ## En el aula
 

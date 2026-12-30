@@ -144,10 +144,10 @@ Each function has a page in the [reference](https://quarcs-lab.github.io/pymacro
 In Google Colab, there is nothing to install on your computer. The first cell of each lesson loads the library. On your own computer, you need Python 3.11 or newer:
 
 ```bash
-pip install git+https://github.com/quarcs-lab/pymacro101@f24b053172c3ce775870bf95934194e3548098d5
+pip install git+https://github.com/quarcs-lab/pymacro101@1c6784c8de89ec0634bacf88ec7f5ebaf344eb2a
 ```
 
-This command installs version 0.26.0, the same version that all lessons load. So the graphs of a course keep their numbers. For the newest version, leave out the `@` and everything after it.
+This command installs version 0.26.1, the same version that all lessons load. So the graphs of a course keep their numbers. For the newest version, leave out the `@` and everything after it.
 
 ## In the classroom
 
