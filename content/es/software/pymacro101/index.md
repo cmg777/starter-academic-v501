@@ -155,7 +155,7 @@ Los docentes pueden usar un gráfico durante cinco minutos, o una lección compl
 
 ## Un complemento para dos libros
 
-La biblioteca pertenece a **Introductory Macroeconomics: An Interactive Data Science Approach**, un libro en preparación. También dibuja, con controles deslizantes, [algunos gráficos de los modelos](https://quarcs-lab.github.io/pymacro101/macro102.html) de [Ciencia de datos y modelos macroeconómicos](/es/books/macro102/). Ese libro es el siguiente paso, para un curso de macroeconomía intermedia.
+La biblioteca pertenece a **Introductory Macroeconomics: An Interactive Data Science Approach**, un libro en preparación. También dibuja, con controles deslizantes, [algunos gráficos de los modelos](https://quarcs-lab.github.io/pymacro101/macro102.html) de [Macroeconomía intermedia](/es/books/macro102/). Ese libro es el siguiente paso, para un curso de macroeconomía intermedia.
 
 ## Agradecimiento
 

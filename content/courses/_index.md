@@ -47,7 +47,7 @@ I currently teach the following graduate-level courses:
   <div class="course-icon"><i class="fas fa-landmark"></i></div>
   <h3>Macroeconomics for Public Policy</h3>
   <p>Website: <a href="https://quarcs-lab.github.io/pymacro101/">Introductory Macroeconomics (pymacro101)</a></p>
-  <p>Website: <a href="https://quarcs-lab.github.io/macro102-hub">Data Science and Macroeconomic Models</a></p>
+  <p>Website: <a href="https://quarcs-lab.github.io/macro102-hub">Intermediate Macroeconomics</a></p>
   <p class="course-submit"><a class="btn homework-btn homework-btn-sm" href="#" rel="nofollow noopener" target="_blank" data-k="aHR0cHM6Ly9kb2NzLmdvb2dsZS5jb20vZm9ybXMvZC9lLzFGQUlwUUxTZTRvT29xU1pQWlhoUFdTb3Q3bWpmcllzWVZiaWFxZFNWU3Z6R3FPM1g1Y3dGdnRnL3ZpZXdmb3JtP3VzcD1wcF91cmwmZW50cnkuMTc4MzUzMDM3PU1hY3JvZWNvbm9taWNzK2ZvcitQdWJsaWMrUG9saWN5"><i class="fas fa-file-upload"></i> Submit homework</a></p>
 </div>
 
