@@ -155,7 +155,7 @@ pip install git+https://github.com/quarcs-lab/pymacro101@f24b053172c3ce775870bf9
 
 ## 2冊の書籍とともに
 
-このライブラリは、現在準備中の書籍 **Introductory Macroeconomics: An Interactive Data Science Approach** に付属するものです。また、[中級マクロ経済学](/ja/books/macro102/)の[モデルのグラフの一部](https://quarcs-lab.github.io/pymacro101/macro102.html)を、スライダー付きで描きます。こちらの書籍は次の段階にあたり、中級マクロ経済学のコースに対応しています。
+このライブラリは、現在準備中の書籍 **Introductory Macroeconomics: An Interactive Python Approach** に付属するものです。また、[中級マクロ経済学](/ja/books/macro102/)の[モデルのグラフの一部](https://quarcs-lab.github.io/pymacro101/macro102.html)を、スライダー付きで描きます。こちらの書籍は次の段階にあたり、中級マクロ経済学のコースに対応しています。
 
 ## 謝辞
 
