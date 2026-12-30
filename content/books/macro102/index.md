@@ -15,7 +15,7 @@ tags:
 - macroeconomics
 - data-science
 title: "Intermediate Macroeconomics"
-subtitle: "An Interactive Data Science Approach"
+subtitle: "An Interactive Python Approach"
 links:
   - name: "Website"
     url: "https://quarcs-lab.github.io/macro102-hub"
@@ -81,7 +81,7 @@ links:
 
 Why have living standards risen so much, and why are some countries still much richer than others? What happens to output, unemployment and inflation when an economy enters a downturn? **Intermediate Macroeconomics** approaches these questions by putting real data and working models in readers’ hands.
 
-Written by **Carlos Mendez**, this open online book is subtitled *An Interactive Data Science Approach*. It accompanies Charles I. Jones’s *Macroeconomics* (2024). Its **21 chapters** follow the textbook’s titles and order, while **nine appendices** progress from practical tools to economic growth and advanced model estimation. Read the economic reasoning in Jones, then use the matching notebook to investigate the evidence and operate the model yourself. The book is an independent companion, with its own code and figures, and is not affiliated with or endorsed by the textbook’s author or publisher.
+Written by **Carlos Mendez**, this open online book is subtitled *An Interactive Python Approach*. It accompanies Charles I. Jones’s *Macroeconomics* (2024). Its **21 chapters** follow the textbook’s titles and order, while **nine appendices** progress from practical tools to economic growth and advanced model estimation. Read the economic reasoning in Jones, then use the matching notebook to investigate the evidence and operate the model yourself. The book is an independent companion, with its own code and figures, and is not affiliated with or endorsed by the textbook’s author or publisher.
 
 ## The cycle of the book
 
